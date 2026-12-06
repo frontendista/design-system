@@ -1,0 +1,175 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import { getRoleVariable } from "$/lib/colors";
+import { control, dialog, focus, marker } from "$/styles/shared.styles";
+import { styles } from "./color-reference.styles";
+import { extra, rows, steps, tokens } from "./scales";
+
+const groups = ["Surface", "Border", "Fill", "Content"];
+const copyFields = ["Role", "Base", "sRGB", "Display P3"];
+---
+
+<section aria-label="Color reference" data-color-reference {...stylex.attrs(styles.reference)}>
+	<div {...stylex.attrs(styles.scaleHeading)}>
+		<h2 {...stylex.attrs(styles.heading)}>Color scales</h2>
+		<p {...stylex.attrs(styles.text)}>{tokens.length} semantic roles</p>
+	</div>
+	<div
+		role="toolbar"
+		aria-label="Color scales"
+		aria-description="Use the arrow keys to move between swatches."
+		data-chart
+		{...stylex.attrs(styles.chart)}
+	>
+		<div aria-hidden="true" {...stylex.attrs(styles.row, styles.legend)}>
+			{groups.map((group, index) => (
+				<span
+					{...stylex.attrs(
+						styles.group,
+						index === 0 && styles.firstColumn,
+						index === groups.length - 1 && styles.twoColumns,
+					)}
+				>
+					{group}
+				</span>
+			))}
+			{steps.map((step, index) => (
+				<span {...stylex.attrs(index === 0 && styles.firstColumn)}>{step}</span>
+			))}
+		</div>
+		{rows.map(({ scale, swatches }, row) => (
+			<div role="group" aria-label={scale} {...stylex.attrs(styles.row)}>
+				<strong {...stylex.attrs(styles.scaleName)}>{scale}</strong>
+				{swatches.map(({ token, label }, column) => (
+					<button
+						type="button"
+						aria-label={label}
+						tabindex={row === 0 && column === 0 ? 0 : -1}
+						aria-haspopup="dialog"
+						title={`${label} · colors.${token.name}`}
+						data-token={token.name}
+						{...stylex.attrs(
+							control.reset,
+							control.press,
+							control.transition,
+							styles.chip(getRoleVariable(token.name)),
+							styles.chipHover,
+						)}
+					></button>
+				))}
+			</div>
+		))}
+	</div>
+	<p {...stylex.attrs(styles.text, styles.hint)}>
+		Surfaces, borders and fills each have a default, hover and pressed state. Use 900 for regular
+		content and 1000 for strong content.
+	</p>
+	<h2 {...stylex.attrs(styles.heading)}>Additional roles</h2>
+	<div {...stylex.attrs(styles.extras)}>
+		{extra.map((token) => (
+			<button
+				type="button"
+				aria-haspopup="dialog"
+				data-token={token.name}
+				{...stylex.attrs(
+					marker,
+					control.reset,
+					control.press,
+					control.transition,
+					styles.extra,
+					focus.ring,
+				)}
+			>
+				<span {...stylex.attrs(styles.chip(getRoleVariable(token.name)), styles.extraChip)}></span>
+				<code {...stylex.attrs(styles.code, styles.extraName)}>{token.name}</code>
+			</button>
+		))}
+	</div>
+	<dialog
+		aria-labelledby="token-title"
+		closedby="any"
+		{...stylex.attrs(dialog.base, styles.dialog)}
+	>
+		<div data-sample {...stylex.attrs(styles.sample)}>
+			<form method="dialog">
+				<button
+					type="submit"
+					aria-label="Close"
+					{...stylex.attrs(
+						control.reset,
+						control.press,
+						control.transition,
+						focus.ring,
+						styles.close,
+					)}
+				>
+					<svg viewBox="0 0 16 16" aria-hidden="true" {...stylex.attrs(styles.icon)}>
+						<path d="M3 3l10 10M13 3 3 13" />
+					</svg>
+				</button>
+			</form>
+		</div>
+		<div {...stylex.attrs(styles.info)}>
+			<h2 id="token-title" {...stylex.attrs(styles.heading)}></h2>
+			<p data-purpose {...stylex.attrs(styles.text, styles.purpose)}></p>
+			{copyFields.map((label, index) => (
+				<div data-copy {...stylex.attrs(marker, styles.copy)}>
+					<span>{label}</span>
+					<code id={`token-value-${index}`} {...stylex.attrs(styles.code, styles.copyValue)}></code>
+					<button
+						type="button"
+						aria-describedby={`token-value-${index}`}
+						aria-label={`Copy ${label === "Role" || label === "Base" ? label.toLowerCase() : label}`}
+						{...stylex.attrs(control.reset, styles.copyButton, focus.ring)}
+					>
+						<svg
+							viewBox="0 0 16 16"
+							aria-hidden="true"
+							{...stylex.attrs(styles.icon, styles.copyIcon)}
+						>
+							<rect x="5.5" y="5.5" width="9" height="9" rx="1.5" />
+							<path d="M10.5 3V2.5a1 1 0 0 0-1-1h-7a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1H3" />
+						</svg>
+					</button>
+				</div>
+			))}
+			<p role="status" data-feedback {...stylex.attrs(styles.text, styles.feedback)}></p>
+			<div data-pairs></div>
+		</div>
+	</dialog>
+	{tokens.map(({ name, dark, light, purpose, pairs, group }) => (
+		<template
+			id={`token-${name}`}
+			data-color={getRoleVariable(name)}
+			data-purpose={purpose}
+			data-light-base={light.base}
+			data-light-srgb={light.srgb}
+			data-light-p3={light.p3}
+			data-dark-base={dark.base}
+			data-dark-srgb={dark.srgb}
+			data-dark-p3={dark.p3}
+		>
+			{pairs.length > 0 && (
+				<details open={pairs.length <= 3} {...stylex.attrs(styles.pairs)}>
+					<summary {...stylex.attrs(styles.pairsSummary, focus.ring)}>
+						{group} ({pairs.length})
+					</summary>
+					<ul {...stylex.attrs(styles.pairList)}>
+						{pairs.map(([role, minimum]) => (
+							<li {...stylex.attrs(styles.pair)}>
+								<code {...stylex.attrs(styles.code)}>{role}</code>Min. {minimum}:1
+							</li>
+						))}
+					</ul>
+				</details>
+			)}
+		</template>
+	))}
+</section>
+<script>
+	import { setupInspector } from "./inspector";
+
+	const container = document.querySelector<HTMLElement>("[data-color-reference]");
+	if (container) setupInspector(container);
+</script>

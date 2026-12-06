@@ -1,0 +1,24 @@
+packages:
+  - design
+
+# Release age in minutes.
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+minimumReleaseAgeExclude: []
+
+trustPolicy: no-downgrade
+# Record the reason for each exact name@version.
+trustPolicyExclude: []
+
+blockExoticSubdeps: true
+
+allowBuilds: {}
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+
+verifyStoreIntegrity: true
+strictStorePkgContentCheck: true
+
+saveExact: true
+savePrefix: ""

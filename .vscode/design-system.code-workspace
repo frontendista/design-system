@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "✨ @frontendista/design-system",
+			"path": "../",
+		},
+		{
+			"name": "@frontendista/design",
+			"path": "../design",
+		},
+	],
+	"settings": {},
+}

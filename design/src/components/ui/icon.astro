@@ -1,0 +1,31 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import { icons } from "$/lib/icons";
+import { styles } from "./icon.styles";
+
+interface Props {
+	name: string;
+	size?: number;
+	/** StyleX styles of the parent. They override the styles of the icon. */
+	xstyle?: stylex.StyleXStyles;
+}
+
+const { name, size = 18, xstyle } = Astro.props;
+---
+
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	width={size}
+	height={size}
+	viewBox="0 0 24 24"
+	fill="none"
+	stroke="currentColor"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	stroke-width="1.7"
+	aria-hidden="true"
+	{...stylex.attrs(styles.icon, xstyle)}
+>
+	<path d={icons[name]} />
+</svg>

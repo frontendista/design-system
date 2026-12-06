@@ -1,0 +1,164 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import Icon from "$/components/ui/icon.astro";
+import { getRoleVariable } from "$/lib/colors";
+import { styles } from "./artwork.styles";
+
+interface Props {
+	kind: string;
+}
+
+const { kind } = Astro.props;
+const background = {
+	colors: styles.glow,
+	typography: styles.surface,
+	components: styles.dots,
+	brand: styles.surface,
+}[kind];
+// The illustration uses the same solid fills as the interactive scales.
+const spectrum = [
+	"success",
+	"successHover",
+	"infoHover",
+	"info",
+	"infoActive",
+	"accentActive",
+	"accent",
+	"accentHover",
+	"danger",
+	"dangerHover",
+	"warning",
+	"warningHover",
+];
+---
+
+<div aria-hidden="true" {...stylex.attrs(styles.art, background)}>
+	{kind === "colors" && (
+		<svg viewBox="0 0 460 200" {...stylex.attrs(styles.drawing)}>
+			<defs>
+				<linearGradient id="depth" x1="0" x2="0.8" y1="0" y2="1">
+					<stop stop-color="white" stop-opacity=".17" />
+					<stop offset=".34" stop-color="white" stop-opacity="0" />
+					<stop offset="1" stop-opacity=".28" />
+				</linearGradient>
+				<linearGradient id="edge">
+					<stop stop-opacity=".45" />
+					<stop offset=".38" stop-opacity="0" />
+				</linearGradient>
+			</defs>
+			{spectrum.map((color, i) => (
+				<g
+					transform={`translate(${96 + i * 22} ${101 + Math.sin((i - 2) * 0.49) * -16}) rotate(${(i - 5.5) * 2.85 + 14})`}
+				>
+					<rect x="-33" y="-62" width="71" height="124" rx="8" fill={getRoleVariable(color)} />
+					<rect x="-33" y="-62" width="71" height="124" rx="8" fill="url(#depth)" />
+					{i !== spectrum.length - 1 && (
+						<rect
+							x="-33"
+							y="-62"
+							width="71"
+							height="124"
+							rx="8"
+							transform="rotate(180 2.5 0)"
+							fill="url(#edge)"
+						/>
+					)}
+					<rect
+						x="-33"
+						y="-62"
+						width="71"
+						height="124"
+						rx="8"
+						stroke="white"
+						stroke-opacity=".28"
+						fill="none"
+					/>
+				</g>
+			))}
+		</svg>
+	)}
+	{kind === "typography" && (
+		<svg
+			viewBox="0 0 460 200"
+			fill="none"
+			preserveAspectRatio="xMidYMid slice"
+			{...stylex.attrs(styles.drawing)}
+		>
+			<g stroke="currentColor" opacity=".3">
+				<path d="M0 50H460M0 161H460" />
+				<path stroke-dasharray="4 4" d="M0 87H460M0 126H460M133 0V200M326 0V200" />
+			</g>
+			<text
+				x="225"
+				y="161"
+				text-anchor="middle"
+				fill="currentColor"
+				font-family="Times New Roman, Liberation Serif, serif"
+				font-size="168"
+				letter-spacing="-8"
+			>
+				Aa
+			</text>
+			<g stroke={getRoleVariable("accentContent")} fill={getRoleVariable("surface")}>
+				{[133, 326].map((x) =>
+					[50, 161].map((y) => <rect x={x - 3} y={y - 3} width="6" height="6" />),
+				)}
+			</g>
+		</svg>
+	)}
+	{kind === "components" && (
+		<div {...stylex.attrs(styles.collage)}>
+			<div {...stylex.attrs(styles.row)}>
+				<span {...stylex.attrs(styles.item, styles.create)}>
+					<Icon name="plus" size={18} />
+					Create
+				</span>
+				<span {...stylex.attrs(styles.item, styles.toggle)}></span>
+				<span {...stylex.attrs(styles.item, styles.check)}>
+					<Icon name="check" size={19} xstyle={styles.checkIcon} />
+				</span>
+			</div>
+			<div {...stylex.attrs(styles.row, styles.rowOffset)}>
+				<span {...stylex.attrs(styles.item, styles.keys)}>
+					<Icon name="sun" size={18} xstyle={styles.key} />
+					<Icon name="moon" size={18} xstyle={[styles.key, styles.keySelected]} />
+				</span>
+				<span {...stylex.attrs(styles.item, styles.tag)}>
+					<i {...stylex.attrs(styles.tagDot)}></i>Online
+				</span>
+				<span {...stylex.attrs(styles.item, styles.initials)}>PS</span>
+			</div>
+		</div>
+	)}
+	{kind === "brand" && (
+		<svg
+			viewBox="0 0 460 200"
+			fill="none"
+			preserveAspectRatio="xMidYMid slice"
+			{...stylex.attrs(styles.drawing)}
+		>
+			<defs>
+				<pattern id="grid" width="32" height="32" x="6" y="4" patternUnits="userSpaceOnUse">
+					<path d="M32 0H0V32" stroke="currentColor" opacity=".14" />
+				</pattern>
+				<linearGradient id="ribbon" x1="0" x2="1" y1="0" y2="0.5">
+					<stop stop-color={getRoleVariable("accentHover")} />
+					<stop offset=".52" stop-color={getRoleVariable("accent")} />
+					<stop offset="1" stop-color={getRoleVariable("accentActive")} />
+				</linearGradient>
+			</defs>
+			<rect width="460" height="200" fill="url(#grid)" />
+			<g stroke="currentColor" opacity=".27" stroke-width=".8">
+				<path d="M0 32H460M0 64H460M0 76H460M0 108H460M0 120H460M0 168H460M148 200 223 0M188 200 263 0M256 200 331 0" />
+				<circle cx="230" cy="100" r="68" />
+				<circle cx="230" cy="100" r="107" />
+			</g>
+			<path
+				transform="translate(160 20) scale(4)"
+				fill="url(#ribbon)"
+				d="M12 3h27l-3 8H9zM8 14h22l-3 8H5zM4 25h10l-4.5 12H0z"
+			/>
+		</svg>
+	)}
+</div>

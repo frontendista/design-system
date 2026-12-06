@@ -1,0 +1,184 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import Icon from "$/components/ui/icon.astro";
+import { icons } from "$/lib/icons";
+import { pages } from "$/lib/pages";
+import { control, focus, marker } from "$/styles/shared.styles";
+import { styles } from "./guide.styles";
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+const typeStyles = [
+	["Display", 56, 64, "Design system"],
+	["Heading 1", 40, 48, "Foundations"],
+	["Heading 2", 28, 36, "Component library"],
+	["Body", 16, 24, "A small change to the details can make a big difference."],
+	["Caption", 14, 20, "Last updated today"],
+	["Code", 14, 20, "colors.accentContent"],
+] as const;
+const motionSamples = [
+	["Press", 120],
+	["Hover", 160],
+	["Panel", 240],
+] as const;
+const action = [control.reset, control.press, control.transition, styles.action, focus.ring];
+---
+
+{slug === "typography" && (
+	<>
+		<div>
+			{typeStyles.map(([label, size, leading, sample], index) => (
+				<div {...stylex.attrs(styles.row, styles.typeRow)}>
+					<div {...stylex.attrs(styles.typeLabel)}>
+						{label}
+						<code {...stylex.attrs(styles.code, styles.typeSize)}>
+							{size} / {leading} px
+						</code>
+					</div>
+					<span
+						{...stylex.attrs(
+							styles.typeSample(`${size}px`, leading / size),
+							index < 3 && styles.typeHeading,
+							index === typeStyles.length - 1 && styles.typeCode,
+						)}
+					>
+						{sample}
+					</span>
+				</div>
+			))}
+		</div>
+		<p {...stylex.attrs(styles.note)}>
+			These samples use system fonts. The first number gives the font size and the second gives the
+			line height.
+		</p>
+	</>
+)}
+{slug === "spacing" && (
+	<div>
+		{[4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96].map((size) => (
+			<div {...stylex.attrs(styles.row, styles.spaceRow)}>
+				<code {...stylex.attrs(styles.code, styles.label)}>{size} px</code>
+				<span {...stylex.attrs(styles.spaceBar(`${size}px`))}></span>
+				<code {...stylex.attrs(styles.code, styles.end)}>{size / 16} rem</code>
+			</div>
+		))}
+		<p {...stylex.attrs(styles.note)}>The rem values assume a root font size of 16 px.</p>
+	</div>
+)}
+{slug === "motion" && (
+	<>
+		<div {...stylex.attrs(marker)}>
+			{motionSamples.map(([label, ms]) => (
+				<div {...stylex.attrs(styles.row, styles.motionRow)}>
+					{label}
+					<div {...stylex.attrs(styles.track)}>
+						<span {...stylex.attrs(styles.knob(`${ms}ms`))}></span>
+					</div>
+					<code {...stylex.attrs(styles.code, styles.label)}>{ms} ms</code>
+				</div>
+			))}
+			<button type="button" aria-pressed="false" data-move {...stylex.attrs(...action)}>
+				Move samples
+			</button>
+		</div>
+		<p {...stylex.attrs(styles.note)}>
+			Use short transitions for frequent actions. These samples move instantly when reduced motion
+			is on.
+		</p>
+	</>
+)}
+{slug === "brand" && (
+	<>
+		<div {...stylex.attrs(styles.card, styles.lockup)}>
+			<img src="/icon.svg" width="72" height="72" alt="" {...stylex.attrs(styles.lockupSymbol)} />
+			frontendista
+		</div>
+		<a
+			href="/icon.svg"
+			download="frontendista-symbol-preview.svg"
+			{...stylex.attrs(control.plainLink, ...action)}
+		>
+			<Icon name="download" />
+			Download symbol preview (SVG)
+		</a>
+		<p {...stylex.attrs(styles.note)}>
+			This is a draft mark for the design site. The wordmark uses a system font.
+		</p>
+	</>
+)}
+{slug === "icons" && (
+	<>
+		<div data-icon-gallery {...stylex.attrs(styles.gallery)}>
+			{Object.keys(icons).map((name) => (
+				<button
+					type="button"
+					{...stylex.attrs(
+						control.reset,
+						control.press,
+						control.transition,
+						styles.card,
+						styles.cardHover,
+						styles.galleryItem,
+						focus.ring,
+					)}
+				>
+					<Icon name={name} size={24} />
+					{name || "book"}
+				</button>
+			))}
+		</div>
+		<output data-copy-status {...stylex.attrs(styles.status)}></output>
+	</>
+)}
+{slug === "components" && (
+	<div {...stylex.attrs(styles.catalog)}>
+		{pages
+			.filter((page) => page.section === "Components" && page.slug !== slug)
+			.map((item) => (
+				<a
+					href={item.href}
+					{...stylex.attrs(
+						control.plainLink,
+						control.transition,
+						styles.card,
+						styles.cardHover,
+						styles.catalogItem,
+						focus.ring,
+					)}
+				>
+					<div {...stylex.attrs(styles.catalogTitle)}>
+						<Icon name={item.slug} size={22} />
+						<h2 {...stylex.attrs(styles.catalogName)}>{item.name}</h2>
+						<Icon name="arrow" size={18} />
+					</div>
+					<p {...stylex.attrs(styles.catalogText)}>{item.description}</p>
+				</a>
+			))}
+	</div>
+)}
+<script>
+	const move = document.querySelector<HTMLButtonElement>("[data-move]");
+	move?.addEventListener("click", () => {
+		move.ariaPressed = String(move.ariaPressed !== "true");
+	});
+	const status = document.querySelector<HTMLOutputElement>("[data-copy-status]");
+	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-icon-gallery] button")) {
+		button.addEventListener("click", async () => {
+			const icon = button.querySelector("svg")?.cloneNode(true);
+			if (!(icon instanceof SVGElement) || !status) return;
+			// The StyleX classes of the site are not part of the icon.
+			icon.removeAttribute("class");
+			icon.removeAttribute("style");
+			try {
+				await navigator.clipboard.writeText(icon.outerHTML);
+				status.textContent = `Copied ${button.textContent.trim()} SVG`;
+			} catch {
+				status.textContent = "Clipboard access is unavailable.";
+			}
+		});
+	}
+</script>

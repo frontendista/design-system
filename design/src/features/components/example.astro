@@ -1,0 +1,262 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import { control, focus, marker } from "$/styles/shared.styles";
+import { styles } from "./example.styles";
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+const guidance: Record<string, string> = {
+	avatar: "Use initials when a profile has no photo. Include the full name for screen readers.",
+	badge: "Keep the text short. Use a word for each state so the meaning is clear without color.",
+	button:
+		"Use a verb for the action. Select Bookmark to fill the icon. Select it again to clear it.",
+	checkbox:
+		"Use checkboxes for independent choices in a form. Select the box or its label to change the value.",
+	input: "Keep the label visible while typing. Use a hint to explain what the field expects.",
+	select:
+		"Use a select when only one value can apply. Start with the current value and let the user change it.",
+	switch:
+		"Use a switch for a setting that changes immediately. Keep its label the same in both states.",
+	tabs: "Group related views on one page. Use the left and right arrow keys to move between tabs.",
+	tooltip:
+		"Use a short hint to explain an icon. Show it on hover and keyboard focus. Press Escape to dismiss it.",
+};
+
+const tabs = [
+	["Overview", "The production site is online."],
+	["Build", "All 14 checks passed."],
+	["Activity", "Pavel updated the color palette."],
+] as const;
+const button = [control.reset, styles.center, styles.button, focus.ring];
+---
+
+<div {...stylex.attrs(styles.demo)}>
+	{slug === "avatar" && (
+		<div {...stylex.attrs(styles.center, styles.row)}>
+			<span role="img" aria-label="Pavel Sušický" {...stylex.attrs(styles.avatar, styles.accent)}>
+				PS
+			</span>
+			<span role="img" aria-label="Jana Malá" {...stylex.attrs(styles.avatar, styles.info)}>
+				JM
+			</span>
+			<span role="img" aria-label="Tomáš Novák" {...stylex.attrs(styles.avatar, styles.success)}>
+				TN
+			</span>
+		</div>
+	)}
+	{slug === "badge" && (
+		<div {...stylex.attrs(styles.center, styles.row)}>
+			<span {...stylex.attrs(styles.center, styles.badge, styles.success)}>Ready</span>
+			<span {...stylex.attrs(styles.center, styles.badge, styles.warning)}>Pending</span>
+			<span {...stylex.attrs(styles.center, styles.badge, styles.danger)}>Failed</span>
+		</div>
+	)}
+	{slug === "button" && (
+		<button
+			type="button"
+			aria-pressed="false"
+			data-bookmark
+			{...stylex.attrs(marker, ...button, styles.bookmark)}
+		>
+			<svg
+				aria-hidden="true"
+				viewBox="0 0 24 24"
+				{...stylex.attrs(styles.icon, styles.bookmarkIcon)}
+			>
+				<path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5z" />
+			</svg>
+			Bookmark
+		</button>
+	)}
+	{slug === "checkbox" && (
+		<fieldset {...stylex.attrs(styles.fieldset)}>
+			<legend {...stylex.attrs(styles.legend)}>Notifications</legend>
+			<label {...stylex.attrs(styles.center, styles.choice)}>
+				<input
+					type="checkbox"
+					checked
+					{...stylex.attrs(
+						styles.control,
+						styles.checkbox,
+						styles.checked,
+						styles.checkMark,
+						focus.ring,
+					)}
+				/>
+				Email updates
+			</label>
+			<label {...stylex.attrs(styles.center, styles.choice)}>
+				<input
+					type="checkbox"
+					{...stylex.attrs(
+						styles.control,
+						styles.checkbox,
+						styles.checked,
+						styles.checkMark,
+						focus.ring,
+					)}
+				/>
+				Weekly summary
+			</label>
+		</fieldset>
+	)}
+	{slug === "switch" && (
+		<label {...stylex.attrs(styles.center, styles.choice)}>
+			Automatic updates
+			<input
+				type="checkbox"
+				role="switch"
+				checked
+				{...stylex.attrs(
+					styles.control,
+					styles.checkbox,
+					styles.checked,
+					styles.switch,
+					focus.ring,
+				)}
+			/>
+		</label>
+	)}
+	{slug === "input" && (
+		<div {...stylex.attrs(styles.field)}>
+			<label for="project-name">Project name</label>
+			<input
+				id="project-name"
+				type="text"
+				placeholder="My portfolio"
+				maxlength="32"
+				aria-describedby="hint"
+				{...stylex.attrs(styles.control, styles.textField, focus.ring)}
+			/>
+			<small id="hint" {...stylex.attrs(styles.hint)}>
+				Use up to 32 characters.
+			</small>
+		</div>
+	)}
+	{slug === "select" && (
+		<label {...stylex.attrs(styles.field)}>
+			Region
+			<select {...stylex.attrs(styles.control, styles.textField, styles.select, focus.ring)}>
+				<option>Prague, Czechia</option>
+				<option>London, UK</option>
+				<option>Tokyo, Japan</option>
+			</select>
+		</label>
+	)}
+	{slug === "tabs" && (
+		<div data-tabs {...stylex.attrs(styles.tabs)}>
+			<div role="tablist" aria-label="Project" {...stylex.attrs(styles.tabList)}>
+				{tabs.map(([label], i) => (
+					<button
+						type="button"
+						role="tab"
+						id={`tab-${i}`}
+						aria-controls={`panel-${i}`}
+						aria-selected={i === 0}
+						tabindex={i === 0 ? 0 : -1}
+						{...stylex.attrs(...button, styles.tab)}
+					>
+						{label}
+					</button>
+				))}
+			</div>
+			{tabs.map(([, message], i) => (
+				<div
+					role="tabpanel"
+					id={`panel-${i}`}
+					aria-labelledby={`tab-${i}`}
+					tabindex="0"
+					hidden={i !== 0}
+					{...stylex.attrs(styles.tabPanel, focus.ring)}
+				>
+					{message}
+				</div>
+			))}
+		</div>
+	)}
+	{slug === "tooltip" && (
+		<div data-hint {...stylex.attrs(marker, styles.tooltipAnchor)}>
+			<button
+				type="button"
+				aria-label="Copy link"
+				aria-describedby="copy-tip"
+				{...stylex.attrs(...button, styles.control, styles.iconButton)}
+			>
+				<svg aria-hidden="true" viewBox="0 0 24 24" {...stylex.attrs(styles.icon)}>
+					<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2" />
+				</svg>
+			</button>
+			<span role="tooltip" id="copy-tip" {...stylex.attrs(styles.floating, styles.tooltip)}>
+				Copy link to this page
+			</span>
+			<output {...stylex.attrs(styles.floating, styles.result)}></output>
+		</div>
+	)}
+</div>
+
+<div {...stylex.attrs(styles.guidance)}>
+	<h2 {...stylex.attrs(styles.guidanceHeading)}>Usage</h2>
+	<p {...stylex.attrs(styles.guidanceText)}>{guidance[slug]}</p>
+</div>
+
+<script>
+	const bookmark = document.querySelector<HTMLButtonElement>("[data-bookmark]");
+	bookmark?.addEventListener("click", () => {
+		bookmark.ariaPressed = String(bookmark.ariaPressed !== "true");
+	});
+
+	const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-tabs] [role=tab]"));
+	function selectTab(index: number) {
+		for (const [i, tab] of tabs.entries()) {
+			tab.ariaSelected = String(i === index);
+			tab.tabIndex = i === index ? 0 : -1;
+			const panel = document.getElementById(tab.getAttribute("aria-controls") ?? "");
+			if (panel) panel.hidden = i !== index;
+		}
+		tabs[index]?.focus();
+	}
+	for (const [i, tab] of tabs.entries()) {
+		tab.addEventListener("click", () => selectTab(i));
+		tab.addEventListener("keydown", (event) => {
+			const targets = new Map([
+				["ArrowLeft", (i + tabs.length - 1) % tabs.length],
+				["ArrowRight", (i + 1) % tabs.length],
+				["Home", 0],
+				["End", tabs.length - 1],
+			]);
+			const target = targets.get(event.key);
+			if (target !== undefined) {
+				event.preventDefault();
+				selectTab(target);
+			}
+		});
+	}
+
+	// `data-dismissed` on the container hides the tooltip until the next focus or hover.
+	const hint = document.querySelector<HTMLElement>("[data-hint]");
+	const copy = hint?.querySelector("button");
+	const result = hint?.querySelector("output");
+	if (hint && copy && result) {
+		const reset = () => {
+			hint.removeAttribute("data-dismissed");
+			result.value = "";
+		};
+		copy.addEventListener("focus", reset);
+		copy.addEventListener("pointerenter", reset);
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape") hint.setAttribute("data-dismissed", "");
+		});
+		copy.addEventListener("click", async () => {
+			try {
+				await navigator.clipboard.writeText(location.href);
+				result.value = "Link copied";
+			} catch {
+				result.value = "Copy the URL from the address bar.";
+			}
+		});
+	}
+</script>

@@ -1,0 +1,22 @@
+/*
+ * Selects the theme of the color tokens. The tokens use `light-dark()`, so each
+ * element uses the colors of its `color-scheme`.
+ *
+ * - Without `data-theme`, the page follows the system theme.
+ * - `data-theme="dark"` or `data-theme="light"` sets the theme of an element
+ *   and its descendants.
+ *
+ * Do not set `color-scheme` in other styles: a rule with the same specificity
+ * can override the theme.
+ */
+:root {
+	color-scheme: dark light;
+}
+
+[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+[data-theme="light"] {
+	color-scheme: light;
+}

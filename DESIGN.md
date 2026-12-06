@@ -1,0 +1,442 @@
+<div align="center">
+
+# Brand identity
+
+The source of all brand and design decisions.
+
+</div>
+
+## Contents
+
+1. [Brand](#brand)
+2. [Logo](#logo)
+3. [Design aesthetic](#design-aesthetic)
+4. [Color](#color)
+5. [Typography](#typography)
+6. [Spacing](#spacing)
+7. [Shape](#shape)
+8. [Iconography and imagery](#iconography-and-imagery)
+9. [Motion](#motion)
+
+<div align="center">
+
+## Brand
+
+### Name
+
+_The name of the brand and its website._
+
+**frontendista**, at **frontendista.cz**.
+
+### Purpose
+
+_What the brand does and why it exists, in one sentence._
+
+The **internet identity** of software developer **Pavel Sušický**. All **applications and art** by Pavel Sušický use this brand.
+
+### Audience
+
+_Who the brand speaks to._
+
+**No target audience.** The brand is for anyone who finds it. It expresses personal identity and does not try to appeal to a group.
+
+### Personality
+
+_Three adjectives that the brand is, and three that it is not._
+
+The brand is **thoughtful**, **precise**, and **crafted**.
+
+The brand is not **corporate**, **careless**, or **generic**.
+
+### Voice and tone
+
+_How the brand writes: word choice, formality, and capitalization._
+
+**Warm and casual.** First person (**"I"**, not "we"). Relaxed words, **light humor** where it fits. **Sentence case** everywhere.
+
+</div>
+
+## Logo
+
+### Primary logo
+
+_The full logo: symbol and wordmark together._
+
+TODO: Missing
+
+### Logomark / symbol
+
+_The symbol alone, for small spaces._
+
+TODO: Missing
+
+### Favicon
+
+_The icon in the browser tab._
+
+TODO: Missing
+
+### App icon
+
+_The icon on home screens and in app stores._
+
+TODO: Missing
+
+## Design aesthetic
+
+### Primary aesthetic
+
+_The main design aesthetic, for example minimalism, neubrutalism, or editorial._
+
+TODO: Missing
+
+### Borrowed traits
+
+_At most two traits taken from another aesthetic._
+
+TODO: Missing
+
+## Color
+
+**Black** (`#000000`) is the primary color. **Neon magenta** (`#ff24e5`) identifies the main action.
+Use vivid green, amber, red and blue for status. Keep page and card surfaces neutral so users can find actions and status changes quickly.
+Give each status a label or icon. Underline links in body text.
+
+[View the full color chart](colors.svg). The swatches follow the display gamut. The hex labels identify the sRGB fallbacks.
+
+![Six scales in dark and light modes. The columns show surfaces, borders, fills and text.](colors.svg)
+
+### Choose a color for new UI
+
+Start with the message and the surface behind it. Use the existing roles for a new component whenever they describe its purpose.
+
+1. **Choose the intent.** Use neutral roles for ordinary controls and text. Use `accent` for the main action or a link. Use `success` for a completed operation, `warning` for a condition that needs attention, `danger` for an error or destructive action, and `info` for a factual notice.
+2. **Choose the emphasis.** For an inline message, use the matching content role on a neutral surface. For a notice or badge, use a subtle surface and matching content. For a prominent action, use a solid fill and `contentOnFill`. Reserve `primary` for fixed brand black.
+3. **Choose each part.** Use strong content for a title and regular content for details or icons. Use a border if the edge identifies a control. Use `divider` only for decoration. Include text or a recognizable icon to communicate status without color.
+4. **Choose the states.** For interactive surfaces, fills and borders, use the default, `Hover` and `Active` roles in the same group. `Active` means pressed. Give persistent selection a visible cue such as a check mark. Keep keyboard focus visible with `focusRing` on a neutral gap. Static messages use the default state.
+5. **Check the pair.** Run `pnpm color <foreground> <background>` for each state. Check a border against both adjacent surfaces when the boundary matters. If a pair is missing, choose a listed pair or document and test the new use before adding it. Check the rendered UI in both themes.
+
+Start with the row for the intent. Use the first three roles together on a subtle surface. For a solid fill, use `contentOnFill` for text and icons.
+
+| Intent                      | Subtle surface  | Regular content    | Strong content         | Border          | Solid fill |
+| --------------------------- | --------------- | ------------------ | ---------------------- | --------------- | ---------- |
+| Ordinary                    | `surface`       | `contentSecondary` | `contentPrimary`       | `border`        | `neutral`  |
+| Main action                 | `accentSubtle`  | `accentContent`    | `accentContentStrong`  | `accentBorder`  | `accent`   |
+| Success                     | `successSubtle` | `successContent`   | `successContentStrong` | `successBorder` | `success`  |
+| Warning                     | `warningSubtle` | `warningContent`   | `warningContentStrong` | `warningBorder` | `warning`  |
+| Error or destructive action | `dangerSubtle`  | `dangerContent`    | `dangerContentStrong`  | `dangerBorder`  | `danger`   |
+| Information                 | `infoSubtle`    | `infoContent`      | `infoContentStrong`    | `infoBorder`    | `info`     |
+
+#### Examples
+
+| UI             | Background      | Foreground       | Other parts                                                |
+| -------------- | --------------- | ---------------- | ---------------------------------------------------------- |
+| Search input   | `surface`       | `contentPrimary` | `border`, `contentTertiary` for hints, `focusRing`         |
+| Inline error   | `surface`       | `dangerContent`  | Error icon and message                                     |
+| Warning notice | `warningSubtle` | `warningContent` | `warningContentStrong` for title, `warningBorder` for edge |
+| Save button    | `accent`        | `contentOnFill`  | `accentHover`, `accentActive`, `focusRing`                 |
+| Delete button  | `danger`        | `contentOnFill`  | `dangerHover`, `dangerActive`, `focusRing`                 |
+
+### Look up a role
+
+The [color registry](scripts/color-roles.mjs) supplies the semantic mappings and the permitted pairs.
+Use the name after `colors.`. The command returns JSON. It exits with an error for an unknown role or an unlisted pair.
+
+| Command                                   | Result                                                |
+| ----------------------------------------- | ----------------------------------------------------- |
+| `pnpm color`                              | All roles and their usage rules                       |
+| `pnpm color warningSubtle`                | Base token, purpose, states and permitted foregrounds |
+| `pnpm color warningContent`               | Permitted backgrounds and minimum contrast            |
+| `pnpm color warningContent warningSubtle` | Approved text pair with a minimum ratio of 4.5:1      |
+| `pnpm color contentOnFill warningSubtle`  | Rejected. Use `warningContent` on this background.    |
+
+The lookup checks the design decision. Run `pnpm test` to measure the colors.
+An unlisted pair can have sufficient contrast and still communicate the wrong intent.
+
+### Extend the color system
+
+| Situation                                                | Decision                                                                  | Review                                                                |
+| -------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| The new UI has an existing purpose                       | Compose the existing semantic roles.                                      | Implement directly.                                                   |
+| One component needs a name that can change independently | Add a local component alias. Keep the reason beside the alias.            | Implement with a reason.                                              |
+| Several components need the same new meaning             | Add a shared semantic role with a distinct purpose.                       | Document the uses and validate the pairs.                             |
+| An existing role needs a different base or a replacement | Identify affected consumers, compare both themes and propose a migration. | Get review before changing the mapping.                               |
+| No base color meets the measured need                    | Record the failed pairs and the required contrast or state difference.    | Get approval before changing primitives, families or the color model. |
+
+**Local aliases.** A code editor can need a separate name for comments. If the editor needs independent control of that color, put a direct reference in a nearby `editor.colors.stylex.ts` file. Import the shared `colors` group. Keep component aliases one level deep.
+
+```ts
+import * as stylex from "@stylexjs/stylex";
+import { colors } from "@frontendista/design-system/tokens.stylex";
+
+// Editor comments can change independently of ordinary hints.
+export const editorColors = stylex.defineVars({
+	comment: colors.contentTertiary,
+});
+```
+
+**Shared roles.** If a tab, list row and navigation item need the same persistent selection treatment, first try the accent surface and a visible selection indicator. Add a shared selection role only if it must evolve independently. Record the consumers and explain why an existing role cannot express that meaning.
+
+1. Update this guide and [the registry](scripts/color-roles.mjs). Record the purpose, kind, base reference and use restrictions. For interactive groups, use `states()` to define all three states. Add the expected role and base step to [the mapping test](scripts/colors.test.mjs).
+2. List permitted backgrounds in `on` and the minimum ratio in `minimumContrast` for each foreground. A new surface needs a matching content role. The registry derives the reverse list of pairs. Use a dark and light base mapping only when a single adaptive base cannot express the role.
+3. Run `pnpm colors` to regenerate the StyleX files and chart. Check the generated diff. Run `pnpm test`, `pnpm typecheck`, `pnpm format`, `pnpm lint` and `pnpm knip`.
+4. To retire a public role, document its replacement, keep the old mapping during migration and check consumers before removal. Treat removal as a breaking change.
+
+Components must use semantic colors or local aliases. Keep raw color values in the palette. Do not mix colors or apply arbitrary opacity to invent a state.
+The source checks cover this repository's `src/`. They flag direct palette imports, common color literals and fractional opacity. They check local color groups and direct `color` and `backgroundColor` references in the same object. Check dynamic styles, imagery, compositing and downstream applications in their own context.
+
+### Token hierarchy
+
+The [base palette](src/tokens/palette.stylex.ts) holds the color values.
+The [semantic tokens](src/tokens/tokens.stylex.ts) refer to those variables by name.
+Components use these semantic tokens directly or through an optional local alias. A change to a base variable updates each role that refers to it.
+
+| Component use     | Semantic token         | Base token                        | Dark sRGB | Light sRGB |
+| ----------------- | ---------------------- | --------------------------------- | --------- | ---------- |
+| Brand             | `colors.primary`       | `palette.black`                   | `#000000` | `#000000`  |
+| Page              | `colors.background`    | `palette.black` / `palette.paper` | `#000000` | `#faf8fa`  |
+| Input outline     | `colors.border`        | `palette.ink400`                  | `#757074` | `#837e82`  |
+| Main action       | `colors.accent`        | `palette.magenta700`              | `#ff24e5` | `#ff24e5`  |
+| Main action label | `colors.contentOnFill` | `palette.black`                   | `#000000` | `#000000`  |
+| Link              | `colors.accentContent` | `palette.magenta900`              | `#fb53e3` | `#a60095`  |
+| Error message     | `colors.dangerContent` | `palette.red900`                  | `#e68076` | `#9a3c36`  |
+
+Dark is the default. The page, surfaces, borders and text follow the system theme. `data-theme` selects the theme of an element and its descendants.
+Solid fills keep their color in both modes. Keep focus rings outside the control with a gap that shows the surrounding surface.
+
+### Scale inputs
+
+Each row starts with an OKLCH color at step 700. The table shows the rounded inputs and sRGB fallbacks.
+The hue and strength of each base color are design choices. Black and paper sit outside these scales.
+
+| Scale   | Role    | sRGB at 700 | Lightness L | Chroma C |   Hue h |
+| ------- | ------- | ----------- | ----------: | -------: | ------: |
+| ink     | neutral | `#998e97`   |      0.6591 |   0.0184 | 331.74° |
+| magenta | accent  | `#ff24e5`   |      0.6953 |   0.2955 | 334.25° |
+| green   | success | `#6ac48c`   |      0.7492 |   0.1195 | 154.91° |
+| amber   | warning | `#e8be62`   |      0.8204 |   0.1205 |  85.01° |
+| red     | danger  | `#ff857a`   |      0.7506 |   0.1502 |  26.57° |
+| blue    | info    | `#78b6e1`   |      0.7504 |   0.0892 | 239.79° |
+
+Ink has a small tint close to the magenta hue. The highest status chroma in the source colors is about half the accent chroma.
+Amber has higher lightness so it reads as yellow. These choices keep the main action distinct.
+
+### Step rules
+
+The step number indicates a use. The groups follow [Geist](https://vercel.com/geist/colors) and
+[Radix](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale).
+We add a pressed fill at 850. The numerical rules below are specific to Frontendista.
+
+| Step | Purpose               | Ink role           | Example color role     | Chroma as a fraction of C at 700 |
+| ---- | --------------------- | ------------------ | ---------------------- | -------------------------------: |
+| 100  | Subtle surface        | `surface`          | `successSubtle`        |                             0.18 |
+| 200  | Hover surface         | `surfaceHover`     | `successSubtleHover`   |                             0.30 |
+| 300  | Pressed surface       | `surfaceActive`    | `successSubtleActive`  |                             0.42 |
+| 400  | Control border        | `border`           | `successBorder`        |                             0.50 |
+| 500  | Hover border          | `borderHover`      | `successBorderHover`   |                             0.65 |
+| 600  | Pressed border        | `borderActive`     | `successBorderActive`  |                             0.80 |
+| 700  | Solid fill            | `neutral`          | `success`              |                             1.00 |
+| 800  | Hover fill            | `neutralHover`     | `successHover`         |                             1.00 |
+| 850  | Pressed fill          | `neutralActive`    | `successActive`        |                             1.00 |
+| 900  | Text and icons        | `contentSecondary` | `successContent`       |                             0.85 |
+| 1000 | Strong text and icons | `contentPrimary`   | `successContentStrong` |                             0.45 |
+
+The same suffixes apply to `accent`, `warning`, `danger` and `info`.
+Ink adds `ink350` for decorative dividers and `ink650` for tertiary text.
+Use a control border when the edge must identify the control.
+
+### How the generator derives each color
+
+The [generator](scripts/palette.mjs) uses OKLCH, the cylindrical form of [Oklab](https://bottosson.github.io/posts/oklab/).
+It uses [CSS Color 4 conversion math](https://www.w3.org/TR/css-color-4/#color-conversion-code).
+OKLCH lightness controls the appearance of a surface. Relative luminance Y controls its measured contrast.
+
+**1. Set the surface lightness.** For steps 100, 200 and 300, use `L = start + i × interval`, where `i = 0, 1, 2`.
+
+| Scale         | Dark start | Dark interval | Light start | Light interval |
+| ------------- | ---------: | ------------: | ----------: | -------------: |
+| Ink           |      0.160 |        +0.050 |       1.000 |         −0.037 |
+| All five hues |      0.205 |        +0.045 |       0.974 |         −0.030 |
+
+These intervals keep surfaces close to the page. A larger interval in dark mode separates the three states near black.
+For solid fills, add 0.055 to the base L for hover and subtract 0.040 for press.
+
+**2. Fit the color to the display.** Calculate the requested chroma as
+`C = C700 × step fraction × gamut multiplier`. Keep the hue of the source color.
+If a linear RGB channel falls outside [0, 1], reduce chroma by binary search at fixed lightness and hue.
+Fit each gamut independently. The 8-bit sRGB value is the fallback.
+
+On a [P3 display](https://www.w3.org/TR/css-color-4/#predefined-display-p3) with CSS `oklch()` support,
+all 11 steps of magenta, green, amber, red and blue use OKLCH values fitted to P3.
+Black, paper and ink keep the same values. The P3 multipliers are design choices.
+They give solid fills more emphasis than large surfaces. The gamut limits the actual increase.
+
+| Steps                | sRGB multiplier | P3 multiplier |
+| -------------------- | --------------: | ------------: |
+| 100–600 and 900–1000 |            1.00 |          1.20 |
+| 700, 800 and 850     |            1.00 |          1.35 |
+
+For example, light `magenta300` fits at C = 0.0659 in the sRGB fallback and C = 0.0889 in P3.
+The solid `magenta700` fits at C = 0.2955 and C = 0.3421 respectively.
+A P3 variant can have higher chroma and still fall inside sRGB.
+
+**3. Solve for border and text lightness.** Use the emitted step 300 of the same family and gamut as the reference surface.
+It gives the lowest text contrast of the three subtle states.
+The [WCAG contrast formula](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio) is
+`R = (Ylighter + 0.05) / (Ydarker + 0.05)`. For [linear sRGB](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance),
+`Y = 0.2126Rlinear + 0.7152Glinear + 0.0722Blinear`.
+
+| Target contrast against 300 |  350 | 400 | 500 | 600 | 650 | 900 | 1000 |
+| --------------------------- | ---: | --: | --: | --: | --: | --: | ---: |
+| Ink                         | 1.35 | 3.2 | 3.8 | 4.5 | 5.2 |   7 |   14 |
+| Other scales                |    — | 3.2 | 3.8 | 4.5 |   — | 5.2 |    9 |
+
+For light text on a dark surface, solve `Ytarget = R × (Ysurface + 0.05) − 0.05`.
+For dark text on a light surface, solve `Ytarget = (Ysurface + 0.05) / R − 0.05`.
+Use 24 binary search iterations on L. Fit chroma again at each iteration.
+The targets allow room for rounding. The tests check the final values against the minima below.
+
+**Worked sRGB example.** In dark mode, `magenta300` is `#4e0545`. Its Y is 0.021579.
+For `magenta900`, the target Y is `5.2 × (0.021579 + 0.05) − 0.05 = 0.322211`.
+The nearest result from the search after 8-bit conversion is `#fb53e3`. Its Y is 0.322418.
+The measured ratio is 5.203:1. This is the color that `colors.accentContent` uses.
+
+### Validation
+
+Run `pnpm colors` to regenerate the [palette](src/tokens/palette.stylex.ts), [semantic roles](src/tokens/tokens.stylex.ts) and [chart](colors.svg).
+Run `pnpm test` to check the generated values, all aliases and both modes.
+
+| Pair                                                       | Minimum |
+| ---------------------------------------------------------- | ------: |
+| 900 or ink650 on the page and neutral surfaces             |   4.5:1 |
+| 900 on matching 100–300                                    |   4.5:1 |
+| 1000 on the page, neutral surfaces and matching 100–300    |     7:1 |
+| Black labels on all solid fills, including hover and press |   4.5:1 |
+| 400–600 on the page, neutral surfaces and matching 100–300 |     3:1 |
+| Focus ring on the page and neutral surfaces                |     3:1 |
+
+The text and control minima follow [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
+Strong text has a higher internal target. For P3, use linear Display P3 channels and
+`Y = 0.22897456R + 0.69173852G + 0.07928691B`. Recalculate the lightness for borders and text in each gamut.
+Tests check that all chromatic variants gain chroma, stay inside P3 and keep the family hue.
+The maximum allowed difference in lightness between gamuts is 0.002 for solid fills and 0.005 for the other steps.
+Check transparency, gradients, images and other combinations in the final component.
+
+**State separation.** Measure `ΔEOK = √(ΔL² + Δa² + Δb²)` on the final colors.
+Require at least 0.025 for 100→200, 200→300, 400→500, 500→600, 700→800 and 700→850.
+[CSS Color 4](https://www.w3.org/TR/css-color-4/#binsearch) uses 0.02 as a reference for a just noticeable difference in gamut mapping.
+Our 0.025 limit is a design check. Visibility still depends on area, surroundings and the viewer.
+Use a persistent cue such as a check mark for selection.
+
+## Typography
+
+### Heading font
+
+_The font family for headings._
+
+TODO: Missing
+
+### Body font
+
+_The font family for body text and UI._
+
+TODO: Missing
+
+### Mono font
+
+_The font family for code and numbers._
+
+TODO: Missing
+
+### Type scale
+
+_The set of font sizes._
+
+TODO: Missing
+
+### Font weights
+
+_The font weights in use._
+
+TODO: Missing
+
+### Line heights
+
+_The line heights for headings and body text._
+
+TODO: Missing
+
+## Spacing
+
+### Base unit
+
+_The smallest spacing step, for example 4px._
+
+TODO: Missing
+
+### Spacing scale
+
+_The set of spacing values._
+
+TODO: Missing
+
+### Density
+
+_How compact or open the layout feels._
+
+TODO: Missing
+
+## Shape
+
+### Corner radius
+
+_How round the corners are._
+
+TODO: Missing
+
+### Borders
+
+_Border widths and when to use them._
+
+TODO: Missing
+
+### Shadows
+
+_Shadow style and levels._
+
+TODO: Missing
+
+### Effects
+
+_Gradients, blur, or texture, and where they are allowed._
+
+TODO: Missing
+
+## Iconography and imagery
+
+### Icon set
+
+_The icon library and its style: outline or filled, stroke width._
+
+TODO: Missing
+
+### Illustration style
+
+_The look of illustrations, or no illustrations._
+
+TODO: Missing
+
+### Photography style
+
+_The subject, color treatment, and crop of photos._
+
+TODO: Missing
+
+## Motion
+
+### Motion style
+
+_How animations feel: none, subtle, or expressive._
+
+TODO: Missing

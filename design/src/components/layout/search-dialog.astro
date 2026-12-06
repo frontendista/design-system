@@ -1,0 +1,60 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import Icon from "$/components/ui/icon.astro";
+import { tokens } from "$/features/colors/scales";
+import { getRoleVariable } from "$/lib/colors";
+import { pages } from "$/lib/pages";
+import { control, dialog, focus } from "$/styles/shared.styles";
+import { styles as layout } from "./page-layout.styles";
+import { styles } from "./search-dialog.styles";
+---
+
+<dialog id="search" aria-label="Search documentation" {...stylex.attrs(dialog.base, styles.dialog)}>
+	<div {...stylex.attrs(styles.query)}>
+		<Icon name="search" size={21} />
+		<input
+			aria-label="Search pages and color tokens"
+			type="search"
+			placeholder="Search pages and color tokens…"
+			autocomplete="off"
+			{...stylex.attrs(styles.input)}
+		/>
+		<button
+			type="button"
+			aria-label="Close search"
+			data-close
+			{...stylex.attrs(control.reset, control.press, control.transition, layout.tool, focus.ring)}
+		>
+			<Icon name="close" />
+		</button>
+	</div>
+	<div data-results {...stylex.attrs(styles.results)}>
+		{pages.map((item) => (
+			<a
+				href={item.href}
+				{...stylex.attrs(control.plainLink, styles.result, focus.ring, focus.inset)}
+			>
+				<Icon name={item.slug} />
+				{item.name}
+				<small {...stylex.attrs(styles.category)}>{item.section}</small>
+			</a>
+		))}
+		{tokens.map((token) => (
+			<a
+				href={`/colors?token=${token.name}`}
+				data-token-name={token.name}
+				data-base={token.dark.base + " " + token.light.base}
+				hidden
+				{...stylex.attrs(control.plainLink, styles.result, focus.ring, focus.inset)}
+			>
+				<span {...stylex.attrs(styles.swatch(getRoleVariable(token.name)))} />
+				{token.name}
+				<small {...stylex.attrs(styles.category)}>Color</small>
+			</a>
+		))}
+		<p hidden {...stylex.attrs(styles.empty)}>
+			No results. Try a different name.
+		</p>
+	</div>
+</dialog>

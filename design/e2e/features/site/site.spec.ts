@@ -1,0 +1,102 @@
+import { test, expect } from "@playwright/test";
+import { expectNoAxeViolations } from "#e2e/axe";
+
+test("follow the introduction, switch themes and inspect a swatch", async ({ page, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await page.emulateMedia({ colorScheme: "dark" });
+	await page.goto("/");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Design system.");
+	await expectNoAxeViolations(page);
+	await page.getByRole("button", { name: "Switch to light theme" }).click();
+	await expectNoAxeViolations(page);
+	await page
+		.getByRole("main")
+		.getByRole("link", { name: /^Colors Color scales/ })
+		.click();
+	await expect(page.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
+	await expectNoAxeViolations(page);
+	const chip = page.getByRole("button", { name: "Magenta 700" });
+	await chip.click();
+	const dialog = page.getByRole("dialog");
+	await expect(dialog.getByText("colors.accent", { exact: true })).toBeVisible();
+	await expect(dialog.getByText("#ff24e5")).toBeVisible();
+	await expectNoAxeViolations(page);
+	await dialog.getByRole("button", { name: "Copy role" }).click();
+	await expect(dialog.getByRole("status")).toContainText("Copied");
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("colors.accent");
+	await page.keyboard.press("Escape");
+	await expect(chip).toBeFocused();
+	await page.keyboard.press("ArrowRight");
+	await expect(page.getByRole("button", { name: "Magenta 800" })).toBeFocused();
+});
+
+test("search by page and role from the keyboard", async ({ page }) => {
+	await page.goto("/");
+	await page.getByRole("button", { name: /^Search/ }).click();
+	const input = page.getByRole("searchbox");
+	await expect(input).toBeFocused();
+	await expectNoAxeViolations(page);
+	await input.fill("not here");
+	await expect(page.getByText(/No results/)).toBeVisible();
+	await input.fill("colors.warningContent");
+	await input.press("Enter");
+	await expect(
+		page.getByRole("dialog").getByText("colors.warningContent", { exact: true }),
+	).toBeVisible();
+	await expectNoAxeViolations(page);
+	await page.keyboard.press("Escape");
+	await expect(page).toHaveURL("/colors");
+	await page.keyboard.press("Control+k");
+	await input.fill("Button");
+	await input.press("ArrowDown");
+	await page.keyboard.press("Enter");
+	await expect(page).toHaveURL("/button");
+	const button = page.getByRole("button", { name: "Bookmark" });
+	await button.click();
+	await expect(button).toHaveAttribute("aria-pressed", "true");
+	await expectNoAxeViolations(page);
+});
+
+test("navigate to the component index and try the tabs", async ({ page, isMobile }) => {
+	await page.goto("/");
+	if (isMobile) {
+		await page.getByRole("button", { name: "Open navigation" }).click();
+		await expectNoAxeViolations(page);
+	}
+	await page
+		.getByRole("navigation", { name: "Documentation" })
+		.getByRole("link", { name: "Overview" })
+		.click();
+	await expect(page).toHaveURL("/components");
+	await expectNoAxeViolations(page);
+	await page
+		.getByRole("main")
+		.getByRole("link", { name: /^Tabs / })
+		.click();
+	await page.getByRole("tab", { name: "Overview" }).press("ArrowRight");
+	await expect(page.getByRole("tabpanel")).toHaveText("All 14 checks passed.");
+	await expectNoAxeViolations(page);
+});
+
+test("inspect the draft brand and copy an icon", async ({ page, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await page.goto("/brand");
+	await expectNoAxeViolations(page);
+	const download = page.waitForEvent("download");
+	await page.getByRole("link", { name: /Download symbol/ }).click();
+	expect((await download).suggestedFilename()).toBe("frontendista-symbol-preview.svg");
+	await page
+		.getByRole("navigation", { name: "Adjacent pages" })
+		.getByRole("link", { name: "Icons" })
+		.click();
+	await page
+		.getByRole("main")
+		.getByRole("button", {
+			name: "search",
+			exact: true,
+		})
+		.click();
+	await expect(page.getByRole("status")).toContainText("Copied search SVG");
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("<svg");
+	await expectNoAxeViolations(page);
+});

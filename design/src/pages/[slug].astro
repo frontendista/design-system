@@ -1,0 +1,28 @@
+---
+import PageLayout from "$/components/layout/page-layout.astro";
+import ColorReference from "$/features/colors/color-reference.astro";
+import Example from "$/features/components/example.astro";
+import Guide from "$/features/guides/guide.astro";
+import { pages } from "$/lib/pages";
+
+export function getStaticPaths() {
+	return pages
+		.filter((page) => page.slug)
+		.map((page) => ({
+			params: { slug: page.slug },
+			props: { page },
+		}));
+}
+
+const { page } = Astro.props;
+---
+
+<PageLayout slug={page.slug}>
+	{page.slug === "colors" ? (
+		<ColorReference />
+	) : page.section === "Components" && page.slug !== "components" ? (
+		<Example slug={page.slug} />
+	) : (
+		<Guide slug={page.slug} />
+	)}
+</PageLayout>

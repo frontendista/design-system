@@ -1,0 +1,52 @@
+/* Import before other layers so application styles take precedence. */
+@layer reset {
+	*,
+	::before,
+	::after,
+	::file-selector-button {
+		box-sizing: border-box;
+	}
+
+	:where(html) {
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+		tab-size: 4;
+	}
+
+	:where(body, h1, h2, h3, h4, h5, h6, p, pre, blockquote, figure, dl, dd, ol, ul) {
+		margin: 0;
+	}
+
+	:where(body) {
+		line-height: 1.5;
+	}
+
+	:where(h1, h2, h3, h4, h5, h6, p) {
+		overflow-wrap: break-word;
+	}
+
+	/* Keep inline icons and hidden media in their original display mode. */
+	:where(:is(img, picture, video, canvas):not([hidden])) {
+		display: block;
+		max-inline-size: 100%;
+	}
+
+	:where(img, video) {
+		block-size: auto;
+	}
+
+	:where(button, input, select, textarea) {
+		margin: 0;
+		font: inherit;
+		letter-spacing: inherit;
+		word-spacing: inherit;
+	}
+
+	:where(fieldset) {
+		min-inline-size: 0;
+	}
+
+	:where(textarea:not([rows])) {
+		min-block-size: 5em;
+	}
+}

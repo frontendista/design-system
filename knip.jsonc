@@ -1,0 +1,6 @@
+{
+	"$schema": "./node_modules/knip/schema-jsonc.json",
+	// Fail when an ignore entry or entry pattern is no longer necessary, so this
+	// file does not keep stale exceptions.
+	"treatConfigHintsAsErrors": true,
+}

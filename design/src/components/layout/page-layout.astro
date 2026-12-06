@@ -1,0 +1,232 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import Icon from "$/components/ui/icon.astro";
+import { isIndexable } from "$/config/origin";
+import { site } from "$/config/site";
+import { pages, sections } from "$/lib/pages";
+import { control, focus, marker, text } from "$/styles/shared.styles";
+import { root } from "$/styles/site.stylex";
+import SearchDialog from "./search-dialog.astro";
+import { styles } from "./page-layout.styles";
+
+import "@frontendista/design-system/reset.css";
+import "@frontendista/design-system/theme.css";
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+const index = pages.findIndex((item) => item.slug === slug);
+const page = pages[index];
+const title = slug === "components" ? "Components" : (page?.name ?? "Page not found");
+const documentTitle = slug ? `${title} · ${site.name}` : "Design system · frontendista";
+const canonical = new URL(page?.href ?? "/", Astro.site);
+const description = page?.description ?? title;
+const tool = [control.reset, control.press, control.transition, styles.tool, focus.ring];
+---
+
+<html lang="en" {...stylex.attrs(root, styles.page)}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{documentTitle}</title>
+		<meta name="description" content={description} />
+		{/* The browser uses the first tag that matches. `src/lib/theme.ts` sets the saved theme. */}
+		<meta
+			name="theme-color"
+			media="(prefers-color-scheme: light)"
+			content={site.themeColor.light}
+		/>
+		<meta name="theme-color" content={site.themeColor.dark} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:title" content={documentTitle} />
+		<meta property="og:description" content={description} />
+		{(!isIndexable || !page) && <meta name="robots" content="noindex" />}
+		{page && <meta property="og:url" content={canonical} />}
+		{page && <link rel="canonical" href={canonical} />}
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		{/* StyleX CSS in `dev`. The build adds it to the CSS file (`src/integrations/stylex.ts`). */}
+		{import.meta.env.DEV && <link rel="stylesheet" href="/virtual:stylex.css" />}
+		{/* Before the first paint, so the page does not flash in the other theme. Keep it equal to `applyTheme` in `src/lib/theme.ts`. */}
+		<script is:inline define:vars={{ themeColor: site.themeColor }}>
+			let theme = null;
+			try {
+				theme = localStorage.getItem("theme");
+			} catch {}
+			if (theme === "dark" || theme === "light") {
+				for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+					meta.content = themeColor[theme];
+				}
+			} else {
+				theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+			}
+			document.documentElement.dataset.theme = theme;
+		</script>
+	</head>
+	<body>
+		<a href="#main" {...stylex.attrs(styles.skipLink, focus.ring)}>
+			Skip to content
+		</a>
+		<header {...stylex.attrs(styles.header)}>
+			<div {...stylex.attrs(styles.bar)}>
+				<button
+					id="toggle-nav"
+					type="button"
+					aria-label="Open navigation"
+					aria-expanded="false"
+					aria-controls="sidebar"
+					{...stylex.attrs(marker, ...tool, styles.menuButton)}
+				>
+					<Icon name="menu" size={22} xstyle={styles.menuIcon} />
+					<Icon name="close" size={22} xstyle={styles.closeIcon} />
+				</button>
+				<a
+					href="/"
+					aria-label="Frontendista design home"
+					{...stylex.attrs(control.plainLink, styles.brand, focus.ring)}
+				>
+					<img src="/icon.svg" width="30" height="30" alt="" {...stylex.attrs(styles.brandImage)} />
+					frontendista
+				</a>
+				<span {...stylex.attrs(styles.slash)}></span>
+				<a href="/" {...stylex.attrs(control.plainLink, styles.product, focus.ring)}>
+					Design
+				</a>
+				<button
+					id="find"
+					type="button"
+					aria-keyshortcuts="Control+k Meta+k"
+					aria-haspopup="dialog"
+					{...stylex.attrs(
+						control.reset,
+						control.press,
+						control.transition,
+						styles.search,
+						focus.ring,
+					)}
+				>
+					<Icon name="search" size={17} xstyle={styles.searchIcon} />
+					<span {...stylex.attrs(styles.searchLabel)}>Search</span>
+					<kbd {...stylex.attrs(text.mono, styles.shortcut)}>⌘ K</kbd>
+				</button>
+				<a
+					href="https://github.com/frontendista/design-system"
+					aria-label="GitHub repository"
+					title="GitHub"
+					{...stylex.attrs(control.plainLink, ...tool, styles.github)}
+				>
+					<svg
+						width="20"
+						height="20"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						aria-hidden="true"
+						{...stylex.attrs(styles.githubIcon)}
+					>
+						<path d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.56v-2.23c-3.21.7-3.89-1.36-3.89-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.25.73-1.54-2.56-.3-5.26-1.28-5.26-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06a4.46 4.46 0 0 1 1.19 3.1c0 4.44-2.7 5.41-5.28 5.7.42.35.79 1.06.79 2.15v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z" />
+					</svg>
+				</a>
+				<span {...stylex.attrs(styles.split)}></span>
+				<button
+					id="theme"
+					type="button"
+					aria-label="Switch theme"
+					{...stylex.attrs(...tool, styles.themeButton)}
+				>
+					<Icon name="sun" size={20} xstyle={styles.sunIcon} />
+					<Icon name="moon" size={20} xstyle={styles.moonIcon} />
+				</button>
+			</div>
+		</header>
+		<div {...stylex.attrs(styles.shell)}>
+			<aside id="sidebar" {...stylex.attrs(styles.sidebar)}>
+				<nav aria-label="Documentation">
+					{sections.map((section, sectionIndex) => (
+						<section {...stylex.attrs(sectionIndex > 0 && styles.sidebarSection)}>
+							<h2 {...stylex.attrs(styles.sidebarHeading)}>{section.title}</h2>
+							{section.items.map((item) => {
+								const current = slug === item.slug;
+								return (
+									<a
+										href={"/" + item.slug}
+										aria-current={current ? "page" : undefined}
+										{...stylex.attrs(
+											control.plainLink,
+											control.transition,
+											styles.sidebarLink,
+											current && styles.sidebarLinkCurrent,
+											focus.ring,
+										)}
+									>
+										<Icon
+											name={item.slug}
+											size={17}
+											xstyle={current && styles.sidebarIconCurrent}
+										/>
+										{item.name}
+									</a>
+								);
+							})}
+						</section>
+					))}
+				</nav>
+			</aside>
+			<main id="main" {...stylex.attrs(styles.main)}>
+				<div {...stylex.attrs(styles.article)}>
+					<div {...stylex.attrs(styles.intro)}>
+						{slug && page && (
+							<div {...stylex.attrs(styles.breadcrumb)}>
+								{page.section}
+								<span {...stylex.attrs(styles.breadcrumbSeparator)}>/</span>
+								{page.name}
+							</div>
+						)}
+						<h1 {...stylex.attrs(styles.heading, Boolean(slug && page) && styles.pageHeading)}>
+							{slug ? title : "Design system"}
+							{!slug && <span {...stylex.attrs(styles.dot)}>.</span>}
+							{slug && slug !== "colors" && page && (
+								<span {...stylex.attrs(styles.previewBadge)}>Preview</span>
+							)}
+						</h1>
+						{page && <p {...stylex.attrs(styles.description)}>{page.description}</p>}
+					</div>
+					<slot />
+					{page && (
+						<nav aria-label="Adjacent pages" {...stylex.attrs(styles.pagination)}>
+							{[pages[index - 1], pages[index + 1]].map(
+								(item, i) =>
+									item && (
+										<a
+											href={item.href}
+											rel={i ? "next" : "prev"}
+											{...stylex.attrs(
+												control.plainLink,
+												control.transition,
+												styles.paginationLink,
+												Boolean(i) && styles.paginationNext,
+												focus.ring,
+											)}
+										>
+											{!i && <Icon name="back" />}
+											{item.slug === "components" ? "Components" : item.name}
+											{!!i && <Icon name="arrow" />}
+										</a>
+									),
+							)}
+						</nav>
+					)}
+				</div>
+			</main>
+		</div>
+		<SearchDialog />
+		<script>
+			import { setupShell } from "$/lib/shell";
+
+			setupShell();
+		</script>
+	</body>
+</html>

@@ -1,0 +1,14 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import PageLayout from "$/components/layout/page-layout.astro";
+import { link } from "$/styles/link.styles";
+---
+
+<PageLayout slug="404">
+	<p>
+		<a href="/" {...stylex.attrs(link.base)}>
+			Return to the introduction
+		</a>
+	</p>
+</PageLayout>

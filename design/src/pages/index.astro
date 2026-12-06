@@ -1,0 +1,33 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import PageLayout from "$/components/layout/page-layout.astro";
+import Icon from "$/components/ui/icon.astro";
+import Artwork from "$/features/home/artwork.astro";
+import { styles } from "$/features/home/home.styles";
+import { control, focus, marker } from "$/styles/shared.styles";
+
+const tiles = [
+	["colors", "Colors", "Color scales, semantic tokens, and contrast."],
+	["typography", "Typography", "Type styles, sizes, and line heights."],
+	["components", "Components", "Interactive building blocks for interfaces."],
+	["brand", "Brand assets", "The frontendista symbol and wordmark."],
+] as const;
+---
+
+<PageLayout slug="">
+	<div {...stylex.attrs(styles.tiles)}>
+		{tiles.map(([slug, name, description]) => (
+			<a href={"/" + slug} {...stylex.attrs(marker, control.plainLink, styles.tile, focus.ring)}>
+				<Artwork kind={slug} />
+				<div {...stylex.attrs(styles.caption)}>
+					<h2 {...stylex.attrs(styles.title)}>
+						{name}
+						<Icon name="arrow" size={20} xstyle={styles.arrow} />
+					</h2>
+					<p {...stylex.attrs(styles.text)}>{description}</p>
+				</div>
+			</a>
+		))}
+	</div>
+</PageLayout>

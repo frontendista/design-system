@@ -1,0 +1,56 @@
+{
+	"name": "@frontendista/design-system",
+	"private": true,
+	"description": "Brand identity and design decisions for Frontendista.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+ssh://git@github.com/frontendista/design-system.git"
+	},
+	"type": "module",
+	"exports": {
+		"./palette.stylex": "./src/tokens/palette.stylex.ts",
+		"./reset.css": {
+			"types": "./src/styles/reset.css.d.ts",
+			"default": "./src/styles/reset.css"
+		},
+		"./theme.css": {
+			"types": "./src/styles/theme.css.d.ts",
+			"default": "./src/styles/theme.css"
+		},
+		"./tokens.stylex": "./src/tokens/tokens.stylex.ts"
+	},
+	"scripts": {
+		"color": "node scripts/color.mjs",
+		"colors": "node scripts/generate-colors.mjs && oxfmt src/tokens/palette.stylex.ts src/tokens/tokens.stylex.ts",
+		"lint": "oxlint",
+		"lint:fix": "oxlint --fix",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
+		"knip": "knip",
+		"check": "oxfmt --check && tsc --noEmit && pnpm design:check && oxlint && node --test && knip",
+		"test": "node --test",
+		"typecheck": "tsc --noEmit",
+		"design": "pnpm --filter @frontendista/design run dev",
+		"design:build": "pnpm --filter @frontendista/design run build",
+		"design:test": "pnpm --filter @frontendista/design run test:e2e",
+		"design:check": "pnpm --filter @frontendista/design run typecheck"
+	},
+	"devDependencies": {
+		"@astrojs/compiler-rs": "0.5.3",
+		"@frontendista/config": "github:frontendista/config#d536cc2481020707ce9d05abb49b877204307739",
+		"@stylexjs/stylex": "0.19.2",
+		"knip": "6.52.0",
+		"oxfmt": "0.81.0",
+		"oxlint": "1.96.0",
+		"oxlint-tsgolint": "7.0.2009",
+		"typescript": "7.0.2"
+	},
+	"peerDependencies": {
+		"@stylexjs/stylex": "0.19.2"
+	},
+	"engines": {
+		"node": "26.x"
+	},
+	"packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
+}
