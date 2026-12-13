@@ -367,9 +367,12 @@ Use **IBM Plex Mono** for code, commands, technical identifiers and keyboard sho
 Import `@frontendista/design-system/fonts.css` to load the two upright variable fonts.
 Set the font family in the application styles. Keep a generic fallback for missing glyphs.
 
-The [font files](src/fonts/) come from IBM's [Plex Sans Variable 0.2.0](https://github.com/IBM/plex/releases/tag/%40ibm/plex-sans-variable%400.2.0)
+The [WOFF2 files](src/fonts/) come from IBM's [Plex Sans Variable 0.2.0](https://github.com/IBM/plex/releases/tag/%40ibm/plex-sans-variable%400.2.0)
 and [Plex Mono Variable 1.0.0](https://github.com/IBM/plex/releases/tag/%40ibm/plex-mono-variable%401.0.0) releases.
-Both use the [SIL Open Font License 1.1](src/fonts/OFL.txt).
+The [TrueType collection](src/fonts/ttf/) uses variable files for Sans, Serif and Mono.
+The width axis of Sans includes Sans Condensed. The script variants and Math use static files.
+The stylesheet loads only the WOFF2 files.
+All fonts use the [SIL Open Font License 1.1](src/fonts/OFL.txt).
 
 ### Type scale
 
