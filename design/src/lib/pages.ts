@@ -16,7 +16,7 @@ export const sections = [
 			{
 				slug: "typography",
 				name: "Typography",
-				description: "A working type scale for headings, body text, and code.",
+				description: "IBM Plex Sans and IBM Plex Mono in a preview of the type scale.",
 			},
 			{
 				slug: "spacing",

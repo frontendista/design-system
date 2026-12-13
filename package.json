@@ -9,6 +9,10 @@
 	},
 	"type": "module",
 	"exports": {
+		"./fonts.css": {
+			"types": "./src/styles/fonts.css.d.ts",
+			"default": "./src/styles/fonts.css"
+		},
 		"./palette.stylex": "./src/tokens/palette.stylex.ts",
 		"./reset.css": {
 			"types": "./src/styles/reset.css.d.ts",

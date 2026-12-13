@@ -1,6 +1,24 @@
 import { test, expect } from "@playwright/test";
 import { expectNoAxeViolations } from "#e2e/axe";
 
+test("the typography guide loads IBM Plex Sans and Mono", async ({ page }) => {
+	await page.goto("/typography");
+	const main = page.getByRole("main");
+	const heading = main.getByRole("heading", { level: 1 });
+	const code = main.getByText("colors.accentContent", { exact: true });
+	await expect(heading).toHaveCSS("font-family", /^"IBM Plex Sans",/);
+	await expect(code).toHaveCSS("font-family", /^"IBM Plex Mono",/);
+
+	// A computed font stack alone cannot tell us whether the web fonts loaded.
+	const loaded = await page.evaluate(async () => {
+		await document.fonts.ready;
+		return Array.from(document.fonts)
+			.filter((face) => face.status === "loaded")
+			.map((face) => face.family);
+	});
+	expect(loaded).toEqual(expect.arrayContaining(["IBM Plex Sans", "IBM Plex Mono"]));
+});
+
 test("follow the introduction, switch themes and inspect a swatch", async ({ page, context }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await page.emulateMedia({ colorScheme: "dark" });

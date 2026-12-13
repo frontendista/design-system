@@ -85,15 +85,31 @@ TODO: Missing
 
 ### Primary aesthetic
 
-_The main design aesthetic, for example minimalism, neubrutalism, or editorial._
-
-TODO: Missing
+**Playful minimalism.** Frontendista looks calm and precise.
+Its character comes through in the tactile, almost physical feel of everyday interactions.
 
 ### Borrowed traits
 
-_At most two traits taken from another aesthetic._
+Borrow two traits from neubrutalism.
 
-TODO: Missing
+1. **Selective tactile feedback.** Use a physical response when it helps users understand an action. A [raised button](#shadows) can sink on press. A switch can snap into place. Keep items that users scan and compare flat, even when they are interactive.
+2. **Bold accents.** Use [Frontendista colors](#color) to identify the main action and communicate status. Give [illustrations](#illustration-style) more room for play in empty states.
+
+### Visual hierarchy
+
+Start with what the user needs to find or compare. Give that information the most emphasis through type size and weight.
+Keep supporting details close to it. Put the same information in the same position in each row or card.
+Use spacing to separate groups. Keep repeated surfaces flat and neutral so their edges do not compete with the content.
+
+Check a populated screen in both themes. Can you find the key information first, compare adjacent items and identify the main action?
+If borders, shadows or icons attract attention first, reduce their emphasis. Keep control boundaries and keyboard focus visible.
+
+### Design references
+
+These examples show what inspired the rules above. Changes to either product do not change Frontendista's design decisions.
+
+- **Vercel project overview.** Each card put the project name above the domain and the latest commit above the repository and date. The repeated order made it easy to scan several projects.
+- **PostHog web analytics.** Large values stood out on flat cards. A shallow bottom edge made the toolbar buttons look pressable without drawing attention away from the values.
 
 ## Color
 
@@ -330,23 +346,30 @@ Use a persistent cue such as a check mark for selection.
 
 ## Typography
 
+[IBM Plex](https://www.ibm.com/plex/) is the Frontendista type family.
+
 ### Heading font
 
-_The font family for headings._
-
-TODO: Missing
+Use **IBM Plex Sans** for page titles, section headings and card titles.
+Use size and weight to show the hierarchy within the same family.
 
 ### Body font
 
-_The font family for body text and UI._
-
-TODO: Missing
+Use **IBM Plex Sans** for body text, labels, navigation and controls.
+Keep metrics in Sans. Use tabular figures when users compare columns of numbers or values change in place.
 
 ### Mono font
 
-_The font family for code and numbers._
+Use **IBM Plex Mono** for code, commands, technical identifiers and keyboard shortcuts.
 
-TODO: Missing
+### Font files
+
+Import `@frontendista/design-system/fonts.css` to load the two upright variable fonts.
+Set the font family in the application styles. Keep a generic fallback for missing glyphs.
+
+The [font files](src/fonts/) come from IBM's [Plex Sans Variable 0.2.0](https://github.com/IBM/plex/releases/tag/%40ibm/plex-sans-variable%400.2.0)
+and [Plex Mono Variable 1.0.0](https://github.com/IBM/plex/releases/tag/%40ibm/plex-mono-variable%401.0.0) releases.
+Both use the [SIL Open Font License 1.1](src/fonts/OFL.txt).
 
 ### Type scale
 
@@ -382,43 +405,37 @@ TODO: Missing
 
 ### Density
 
-_How compact or open the layout feels._
-
-TODO: Missing
+Keep related labels, values and controls close together. Leave more space between groups.
+Align repeated fields so users can scan down a column. Keep controls easy to select by touch.
 
 ## Shape
 
 ### Corner radius
 
-_How round the corners are._
-
-TODO: Missing
+Use small, consistent corner radii for buttons, fields and cards.
 
 ### Borders
 
-_Border widths and when to use them._
-
-TODO: Missing
+Use thin borders where users need to see the edge of a control. Follow the [color rules](#choose-a-color-for-new-ui) for contrast.
+Separate groups with spacing or a subtle divider. Avoid heavy outlines around repeated cards and rows.
 
 ### Shadows
 
-_Shadow style and levels._
-
-TODO: Missing
+Give raised buttons a shallow, solid shadow directly below the button. On press, move the button face down and reduce the shadow.
+Keep the hit area and nearby content still. Give immediate feedback and respect reduced motion preferences.
+Keep cards in a grid, table rows and navigation items flat and still on hover and press.
+For interactive items, use subtle surface changes for these states and a visible focus ring for keyboard navigation.
 
 ### Effects
 
-_Gradients, blur, or texture, and where they are allowed._
-
-TODO: Missing
+Keep backgrounds plain behind text, controls and data. Reserve decorative textures for illustrations.
 
 ## Imagery
 
 ### Illustration style
 
-_The look of illustrations, or no illustrations._
-
-TODO: Missing
+Use a playful illustration when it helps explain an empty state. Keep the next action easy to find.
+Once the view contains data, give that space to the content.
 
 ### Photography style
 

@@ -19,8 +19,8 @@ export const media = stylex.defineConsts({
 });
 
 export const fonts = stylex.defineConsts({
-	sans: '"Inter", "Helvetica Neue", Arial, sans-serif',
-	mono: '"SFMono-Regular", Consolas, "Liberation Mono", monospace',
+	sans: '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif',
+	mono: '"IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace',
 });
 
 /** The sizes of the page frame. They change with the width of the viewport. */
