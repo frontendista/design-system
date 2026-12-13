@@ -1,7 +1,7 @@
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
-import { easing, fonts, media } from "$/styles/site.stylex";
+import { fonts, media } from "$/styles/site.stylex";
 
 /** Type rows stack the label above the sample. */
 const stacked = "@media (max-width: 680px)";
@@ -18,7 +18,7 @@ export const styles = stylex.create({
 		color: colors.contentSecondary,
 		lineHeight: 1.6,
 	},
-	/** A row of the type, spacing or motion samples. */
+	/** A row of the type or spacing samples. */
 	row: {
 		display: "flex",
 		alignItems: "center",
@@ -83,37 +83,8 @@ export const styles = stylex.create({
 	end: {
 		marginInlineStart: "auto",
 	},
-	motionRow: {
-		display: "grid",
-		gridTemplateColumns: "52px 1fr 54px",
-	},
-	track: {
-		borderRadius: "5px",
-		backgroundColor: colors.surfaceActive,
-	},
-	/** The sample moves to the end of the track when the button is pressed. */
-	knob: (duration: string) => ({
-		position: "relative",
-		left: {
-			default: 0,
-			[stylex.when.ancestor(':has([aria-pressed="true"])')]: "calc(100% - 34px)",
-		},
-		display: "block",
-		width: "34px",
-		height: "34px",
-		borderRadius: "6px",
-		backgroundColor: colors.accent,
-		transitionDuration: duration,
-		transitionProperty: {
-			default: "left",
-			[media.reducedMotion]: "none",
-		},
-		transitionTimingFunction: easing.out,
-	}),
 	action: {
-		display: "inline-flex",
-		alignItems: "center",
-		gap: "10px",
+		display: "inline-block",
 		marginBlockStart: "20px",
 		paddingBlock: "10px",
 		paddingInline: "16px",
@@ -167,68 +138,6 @@ export const styles = stylex.create({
 		width: "1.25em",
 		height: "1.25em",
 	},
-	gallery: {
-		display: "grid",
-		gridTemplateColumns: "repeat(auto-fill, minmax(106px, 1fr))",
-		gap: "10px",
-	},
-	galleryItem: {
-		display: "grid",
-		placeContent: "center",
-		justifyItems: "center",
-		gap: "12px",
-		minHeight: "98px",
-		fontSize: "14px",
-	},
-	/** The result of a copy. It floats at the bottom of the viewport. */
-	status: {
-		position: {
-			default: null,
-			":not(:empty)": "sticky",
-		},
-		insetBlockEnd: {
-			default: null,
-			":not(:empty)": "18px",
-		},
-		display: {
-			default: null,
-			":not(:empty)": "block",
-		},
-		width: {
-			default: null,
-			":not(:empty)": "fit-content",
-		},
-		marginBlock: {
-			default: null,
-			":not(:empty)": "18px",
-		},
-		marginInline: {
-			default: null,
-			":not(:empty)": "auto",
-		},
-		paddingBlock: {
-			default: null,
-			":not(:empty)": "10px",
-		},
-		paddingInline: {
-			default: null,
-			":not(:empty)": "16px",
-		},
-		borderWidth: {
-			default: null,
-			":not(:empty)": "1px",
-		},
-		borderStyle: {
-			default: null,
-			":not(:empty)": "solid",
-		},
-		borderColor: colors.divider,
-		borderRadius: "9px",
-		backgroundColor: {
-			default: null,
-			":not(:empty)": colors.surfaceHover,
-		},
-	},
 	catalog: {
 		display: "grid",
 		gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
@@ -237,13 +146,7 @@ export const styles = stylex.create({
 	catalogItem: {
 		padding: "22px",
 	},
-	catalogTitle: {
-		display: "flex",
-		alignItems: "center",
-		gap: "12px",
-	},
 	catalogName: {
-		flex: 1,
 		fontSize: "19px",
 		letterSpacing: "-0.025em",
 	},

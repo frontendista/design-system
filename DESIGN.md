@@ -15,8 +15,7 @@ The source of all brand and design decisions.
 5. [Typography](#typography)
 6. [Spacing](#spacing)
 7. [Shape](#shape)
-8. [Iconography and imagery](#iconography-and-imagery)
-9. [Motion](#motion)
+8. [Imagery](#imagery)
 
 <div align="center">
 
@@ -413,13 +412,7 @@ _Gradients, blur, or texture, and where they are allowed._
 
 TODO: Missing
 
-## Iconography and imagery
-
-### Icon set
-
-_The icon library and its style: outline or filled, stroke width._
-
-TODO: Missing
+## Imagery
 
 ### Illustration style
 
@@ -430,13 +423,5 @@ TODO: Missing
 ### Photography style
 
 _The subject, color treatment, and crop of photos._
-
-TODO: Missing
-
-## Motion
-
-### Motion style
-
-_How animations feel: none, subtle, or expressive._
 
 TODO: Missing

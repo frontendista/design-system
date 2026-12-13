@@ -1,7 +1,6 @@
 ---
 import * as stylex from "@stylexjs/stylex";
 
-import Icon from "$/components/ui/icon.astro";
 import { getRoleVariable } from "$/lib/colors";
 import { styles } from "./artwork.styles";
 
@@ -110,19 +109,13 @@ const spectrum = [
 	{kind === "components" && (
 		<div {...stylex.attrs(styles.collage)}>
 			<div {...stylex.attrs(styles.row)}>
-				<span {...stylex.attrs(styles.item, styles.create)}>
-					<Icon name="plus" size={18} />
-					Create
-				</span>
+				<span {...stylex.attrs(styles.item, styles.create)}>Create</span>
 				<span {...stylex.attrs(styles.item, styles.toggle)}></span>
-				<span {...stylex.attrs(styles.item, styles.check)}>
-					<Icon name="check" size={19} xstyle={styles.checkIcon} />
-				</span>
 			</div>
 			<div {...stylex.attrs(styles.row, styles.rowOffset)}>
 				<span {...stylex.attrs(styles.item, styles.keys)}>
-					<Icon name="sun" size={18} xstyle={styles.key} />
-					<Icon name="moon" size={18} xstyle={[styles.key, styles.keySelected]} />
+					<span {...stylex.attrs(styles.key)}>Day</span>
+					<span {...stylex.attrs(styles.key, styles.keySelected)}>Week</span>
 				</span>
 				<span {...stylex.attrs(styles.item, styles.tag)}>
 					<i {...stylex.attrs(styles.tagDot)}></i>Online

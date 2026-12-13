@@ -35,6 +35,7 @@ export const styles = stylex.create({
 	},
 	collage: {
 		display: "grid",
+		justifyItems: "center",
 		gap: "18px",
 		transform: {
 			default: "scale(1.05)",
@@ -61,7 +62,7 @@ export const styles = stylex.create({
 	create: {
 		height: "38px",
 		paddingBlock: 0,
-		paddingInline: "13px 16px",
+		paddingInline: "18px",
 		borderRadius: "8px",
 		backgroundColor: colors.contentPrimary,
 		color: colors.background,
@@ -80,16 +81,6 @@ export const styles = stylex.create({
 			backgroundColor: colors.contentOnFill,
 		},
 	},
-	check: {
-		width: "26px",
-		height: "26px",
-		borderRadius: "7px",
-		backgroundColor: colors.accent,
-		color: colors.contentOnFill,
-	},
-	checkIcon: {
-		strokeWidth: 2.5,
-	},
 	keys: {
 		gap: 0,
 		padding: "3px",
@@ -100,7 +91,7 @@ export const styles = stylex.create({
 		backgroundColor: colors.surface,
 	},
 	key: {
-		boxSizing: "content-box",
+		fontSize: "13px",
 		paddingBlock: "6px",
 		paddingInline: "10px",
 		color: colors.contentSecondary,

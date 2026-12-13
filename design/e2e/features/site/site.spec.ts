@@ -60,7 +60,7 @@ test("search by page and role from the keyboard", async ({ page }) => {
 test("navigate to the component index and try the tabs", async ({ page, isMobile }) => {
 	await page.goto("/");
 	if (isMobile) {
-		await page.getByRole("button", { name: "Open navigation" }).click();
+		await page.getByRole("button", { name: "Open menu" }).click();
 		await expectNoAxeViolations(page);
 	}
 	await page
@@ -78,8 +78,7 @@ test("navigate to the component index and try the tabs", async ({ page, isMobile
 	await expectNoAxeViolations(page);
 });
 
-test("inspect the draft brand and copy an icon", async ({ page, context }) => {
-	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("download the draft brand and continue to the component index", async ({ page }) => {
 	await page.goto("/brand");
 	await expectNoAxeViolations(page);
 	const download = page.waitForEvent("download");
@@ -87,16 +86,19 @@ test("inspect the draft brand and copy an icon", async ({ page, context }) => {
 	expect((await download).suggestedFilename()).toBe("frontendista-symbol-preview.svg");
 	await page
 		.getByRole("navigation", { name: "Adjacent pages" })
-		.getByRole("link", { name: "Icons" })
+		.getByRole("link", { name: "Next Components" })
 		.click();
-	await page
-		.getByRole("main")
-		.getByRole("button", {
-			name: "search",
-			exact: true,
-		})
-		.click();
-	await expect(page.getByRole("status")).toContainText("Copied search SVG");
-	expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("<svg");
+	await expect(page).toHaveURL("/components");
 	await expectNoAxeViolations(page);
+});
+
+test("removed guides are absent from search and routing", async ({ page }) => {
+	await page.goto("/");
+	await page.getByRole("button", { name: /^Search/ }).click();
+	for (const slug of ["icons", "motion"]) {
+		await page.getByRole("searchbox").fill(slug);
+		await expect(page.getByText(/No results/)).toBeVisible();
+		const response = await page.request.get("/" + slug);
+		expect(response.status()).toBe(404);
+	}
 });

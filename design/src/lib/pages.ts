@@ -23,11 +23,6 @@ export const sections = [
 				name: "Spacing",
 				description: "A four-pixel grid for the space inside and between elements.",
 			},
-			{
-				slug: "motion",
-				name: "Motion",
-				description: "Try different timings for small changes in the interface.",
-			},
 		],
 	},
 	{
@@ -37,12 +32,6 @@ export const sections = [
 				slug: "brand",
 				name: "Brand assets",
 				description: "A first look at the frontendista symbol and wordmark.",
-			},
-			{
-				slug: "icons",
-				name: "Icons",
-				description:
-					"A set of line icons for navigation and common actions. Select an icon to copy its SVG.",
 			},
 		],
 	},

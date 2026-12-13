@@ -1,7 +1,7 @@
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
-import { easing, fonts, media } from "./site.stylex";
+import { fonts } from "./site.stylex";
 
 export const focus = stylex.create({
 	/** The keyboard focus outline of interactive elements. */
@@ -28,22 +28,6 @@ export const control = stylex.create({
 		backgroundColor: "transparent",
 		color: "inherit",
 		cursor: "pointer",
-	},
-	/** A press scales the control down. */
-	press: {
-		transform: {
-			default: null,
-			":active": "scale(0.97)",
-		},
-	},
-	/** Animates the hover and press states. */
-	transition: {
-		transitionDuration: "0.15s",
-		transitionProperty: {
-			default: "none",
-			[media.motion]: "background-color, color, transform",
-		},
-		transitionTimingFunction: `ease, ease, ${easing.out}`,
 	},
 	/** A link without the text styles of a link. */
 	plainLink: {

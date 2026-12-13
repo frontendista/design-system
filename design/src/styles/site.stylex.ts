@@ -7,8 +7,6 @@ import * as stylex from "@stylexjs/stylex";
 export const media = stylex.defineConsts({
 	/** A mouse or a trackpad. A touch screen keeps the hover state after a tap. */
 	hover: "@media (hover: hover) and (pointer: fine)",
-	motion: "@media (prefers-reduced-motion: no-preference)",
-	reducedMotion: "@media (prefers-reduced-motion: reduce)",
 	forcedColors: "@media (forced-colors: active)",
 	/** A narrower sidebar. */
 	medium: "@media (max-width: 1100px)",
@@ -23,11 +21,6 @@ export const media = stylex.defineConsts({
 export const fonts = stylex.defineConsts({
 	sans: '"Inter", "Helvetica Neue", Arial, sans-serif',
 	mono: '"SFMono-Regular", Consolas, "Liberation Mono", monospace',
-});
-
-export const easing = stylex.defineConsts({
-	/** A fast start and a soft stop, for small changes of the interface. */
-	out: "cubic-bezier(0.23, 1, 0.32, 1)",
 });
 
 /** The sizes of the page frame. They change with the width of the viewport. */

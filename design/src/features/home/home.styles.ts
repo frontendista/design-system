@@ -1,7 +1,7 @@
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
-import { easing, media } from "$/styles/site.stylex";
+import { media } from "$/styles/site.stylex";
 
 export const styles = stylex.create({
 	tiles: {
@@ -28,12 +28,6 @@ export const styles = stylex.create({
 		},
 		borderRadius: "14px",
 		backgroundColor: colors.surface,
-		transitionDuration: "0.2s",
-		transitionProperty: {
-			default: "none",
-			[media.motion]: "border-color",
-		},
-		transitionTimingFunction: "ease",
 	},
 	caption: {
 		paddingBlock: {
@@ -49,36 +43,10 @@ export const styles = stylex.create({
 		borderBlockStartColor: colors.divider,
 	},
 	title: {
-		display: "flex",
-		alignItems: "center",
-		justifyContent: "space-between",
 		fontSize: "21px",
 		fontWeight: 600,
 		letterSpacing: "-0.034em",
 		lineHeight: 1.3,
-	},
-	/** The arrow moves when the pointer is on the tile. */
-	arrow: {
-		color: {
-			default: colors.contentSecondary,
-			[stylex.when.ancestor(":hover")]: {
-				default: null,
-				[media.hover]: colors.contentPrimary,
-			},
-		},
-		transform: {
-			default: null,
-			[stylex.when.ancestor(":hover")]: {
-				default: null,
-				[media.hover]: "translateX(3px)",
-			},
-		},
-		transitionDuration: "0.2s",
-		transitionProperty: {
-			default: "none",
-			[media.motion]: "transform, color",
-		},
-		transitionTimingFunction: `${easing.out}, ease`,
 	},
 	text: {
 		marginBlockStart: "6px",

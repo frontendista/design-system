@@ -21,7 +21,8 @@ export function setupShell() {
 	const main = getElement("main", HTMLElement);
 	function setMenu(open: boolean) {
 		menu.setAttribute("aria-expanded", String(open));
-		menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+		menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+		menu.textContent = open ? "Close" : "Menu";
 		root.toggleAttribute("data-nav-open", open);
 		sidebar.toggleAttribute("data-open", open);
 		main.inert = open;

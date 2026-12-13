@@ -1,7 +1,6 @@
 ---
 import * as stylex from "@stylexjs/stylex";
 
-import Icon from "$/components/ui/icon.astro";
 import { tokens } from "$/features/colors/scales";
 import { getRoleVariable } from "$/lib/colors";
 import { pages } from "$/lib/pages";
@@ -12,7 +11,6 @@ import { styles } from "./search-dialog.styles";
 
 <dialog id="search" aria-label="Search documentation" {...stylex.attrs(dialog.base, styles.dialog)}>
 	<div {...stylex.attrs(styles.query)}>
-		<Icon name="search" size={21} />
 		<input
 			aria-label="Search pages and color tokens"
 			type="search"
@@ -24,9 +22,9 @@ import { styles } from "./search-dialog.styles";
 			type="button"
 			aria-label="Close search"
 			data-close
-			{...stylex.attrs(control.reset, control.press, control.transition, layout.tool, focus.ring)}
+			{...stylex.attrs(control.reset, layout.tool, focus.ring)}
 		>
-			<Icon name="close" />
+			Close
 		</button>
 	</div>
 	<div data-results {...stylex.attrs(styles.results)}>
@@ -35,7 +33,6 @@ import { styles } from "./search-dialog.styles";
 				href={item.href}
 				{...stylex.attrs(control.plainLink, styles.result, focus.ring, focus.inset)}
 			>
-				<Icon name={item.slug} />
 				{item.name}
 				<small {...stylex.attrs(styles.category)}>{item.section}</small>
 			</a>

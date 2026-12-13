@@ -5,6 +5,8 @@ import { fonts, media } from "$/styles/site.stylex";
 
 /** The color reference is narrow: a phone, or a tablet with the sidebar. */
 const narrow = "@container (max-width: 600px)";
+/** Stack each token value below its label and copy action. */
+const stackValues = "@media (max-width: 440px)";
 
 export const styles = stylex.create({
 	reference: {
@@ -222,14 +224,13 @@ export const styles = stylex.create({
 		borderBlockEndColor: colors.divider,
 	},
 	close: {
-		display: "grid",
-		placeItems: "center",
-		width: "36px",
+		paddingInline: "12px",
 		height: "36px",
+		fontSize: "14px",
 		borderWidth: "1px",
 		borderStyle: "solid",
 		borderColor: colors.divider,
-		borderRadius: "50%",
+		borderRadius: "8px",
 		backgroundColor: {
 			default: colors.surface,
 			":hover": {
@@ -238,16 +239,6 @@ export const styles = stylex.create({
 			},
 		},
 		outlineOffset: "-5px",
-	},
-	icon: {
-		display: "block",
-		flexShrink: 0,
-		width: "16px",
-		height: "16px",
-		fill: "none",
-		stroke: "currentColor",
-		strokeLinecap: "round",
-		strokeWidth: 1.5,
 	},
 	info: {
 		padding: "clamp(16px, 5vw, 24px)",
@@ -262,12 +253,18 @@ export const styles = stylex.create({
 			default: "grid",
 			"[hidden]": "none",
 		},
-		gridTemplateColumns: "72px 1fr",
+		gridTemplateColumns: {
+			default: "66px minmax(0, 1fr)",
+			[stackValues]: "minmax(0, 1fr)",
+		},
 		alignItems: "center",
 		gap: "8px",
 		width: "100%",
 		paddingBlock: "12px",
-		paddingInlineEnd: "24px",
+		paddingInlineEnd: {
+			default: "48px",
+			[stackValues]: 0,
+		},
 		borderBlockStartWidth: "1px",
 		borderBlockStartStyle: "solid",
 		borderBlockStartColor: colors.divider,
@@ -282,12 +279,17 @@ export const styles = stylex.create({
 		position: "absolute",
 		inset: 0,
 		display: "grid",
-		placeItems: "center end",
-	},
-	copyIcon: {
+		placeItems: {
+			default: "center end",
+			[stackValues]: "start end",
+		},
+		paddingBlockStart: {
+			default: 0,
+			[stackValues]: "12px",
+		},
 		color: {
-			default: null,
-			[stylex.when.ancestor(":hover")]: {
+			default: colors.contentSecondary,
+			":hover": {
 				default: null,
 				[media.hover]: colors.accentContent,
 			},

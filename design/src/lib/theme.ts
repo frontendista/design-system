@@ -19,20 +19,8 @@ function getSavedTheme() {
 	}
 }
 
-/**
- * Sets the theme of the page and of the browser UI. Transitions do not run, so
- * all colors change at the same time.
- */
 function applyTheme(theme: Theme) {
-	const stopTransitions = document.createElement("style");
-	stopTransitions.textContent = "*,::before,::after{transition:none!important}";
-	document.head.append(stopTransitions);
 	document.documentElement.dataset["theme"] = theme;
-	// Apply the new colors before the transitions start again.
-	getComputedStyle(document.documentElement).getPropertyValue("color");
-	requestAnimationFrame(() => {
-		stopTransitions.remove();
-	});
 }
 
 function setBrowserColor(theme: Theme) {

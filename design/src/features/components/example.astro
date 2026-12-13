@@ -13,7 +13,7 @@ const guidance: Record<string, string> = {
 	avatar: "Use initials when a profile has no photo. Include the full name for screen readers.",
 	badge: "Keep the text short. Use a word for each state so the meaning is clear without color.",
 	button:
-		"Use a verb for the action. Select Bookmark to fill the icon. Select it again to clear it.",
+		"Use a verb for the action. Select Bookmark to save this page in the example. Select it again to remove it.",
 	checkbox:
 		"Use checkboxes for independent choices in a form. Select the box or its label to change the value.",
 	input: "Keep the label visible while typing. Use a hint to explain what the field expects.",
@@ -23,7 +23,7 @@ const guidance: Record<string, string> = {
 		"Use a switch for a setting that changes immediately. Keep its label the same in both states.",
 	tabs: "Group related views on one page. Use the left and right arrow keys to move between tabs.",
 	tooltip:
-		"Use a short hint to explain an icon. Show it on hover and keyboard focus. Press Escape to dismiss it.",
+		"Use a short hint to explain an action. Show it on hover and keyboard focus. Press Escape to dismiss it.",
 };
 
 const tabs = [
@@ -31,7 +31,7 @@ const tabs = [
 	["Build", "All 14 checks passed."],
 	["Activity", "Pavel updated the color palette."],
 ] as const;
-const button = [control.reset, styles.center, styles.button, focus.ring];
+const button = [control.reset, styles.center, focus.ring];
 ---
 
 <div {...stylex.attrs(styles.demo)}>
@@ -60,15 +60,8 @@ const button = [control.reset, styles.center, styles.button, focus.ring];
 			type="button"
 			aria-pressed="false"
 			data-bookmark
-			{...stylex.attrs(marker, ...button, styles.bookmark)}
+			{...stylex.attrs(...button, styles.bookmark)}
 		>
-			<svg
-				aria-hidden="true"
-				viewBox="0 0 24 24"
-				{...stylex.attrs(styles.icon, styles.bookmarkIcon)}
-			>
-				<path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5z" />
-			</svg>
 			Bookmark
 		</button>
 	)}
@@ -182,13 +175,10 @@ const button = [control.reset, styles.center, styles.button, focus.ring];
 		<div data-hint {...stylex.attrs(marker, styles.tooltipAnchor)}>
 			<button
 				type="button"
-				aria-label="Copy link"
 				aria-describedby="copy-tip"
-				{...stylex.attrs(...button, styles.control, styles.iconButton)}
+				{...stylex.attrs(...button, styles.control, styles.copyLink)}
 			>
-				<svg aria-hidden="true" viewBox="0 0 24 24" {...stylex.attrs(styles.icon)}>
-					<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2" />
-				</svg>
+				Copy link
 			</button>
 			<span role="tooltip" id="copy-tip" {...stylex.attrs(styles.floating, styles.tooltip)}>
 				Copy link to this page
@@ -206,7 +196,9 @@ const button = [control.reset, styles.center, styles.button, focus.ring];
 <script>
 	const bookmark = document.querySelector<HTMLButtonElement>("[data-bookmark]");
 	bookmark?.addEventListener("click", () => {
-		bookmark.ariaPressed = String(bookmark.ariaPressed !== "true");
+		const saved = bookmark.ariaPressed !== "true";
+		bookmark.ariaPressed = String(saved);
+		bookmark.textContent = saved ? "Bookmarked" : "Bookmark";
 	});
 
 	const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-tabs] [role=tab]"));

@@ -95,13 +95,17 @@ export const styles = stylex.create({
 		marginInline: "auto",
 		paddingInline: frame.edge,
 	},
-	/** An icon button in the header or the search dialog. */
+	/** A text button in the header or the search dialog. */
 	tool: {
 		display: "flex",
 		alignItems: "center",
 		justifyContent: "center",
 		flexShrink: 0,
-		width: "36px",
+		paddingInline: {
+			default: "10px",
+			[media.narrow]: "6px",
+		},
+		fontSize: "14px",
 		height: "36px",
 		borderRadius: "8px",
 		backgroundColor: {
@@ -124,21 +128,8 @@ export const styles = stylex.create({
 			default: "none",
 			[media.narrow]: "flex",
 		},
-		marginInlineStart: "-9px",
-		marginInlineEnd: "8px",
-	},
-	/** The menu icon. The close icon replaces it when the navigation is open. */
-	menuIcon: {
-		display: {
-			default: "block",
-			[stylex.when.ancestor('[aria-expanded="true"]')]: "none",
-		},
-	},
-	closeIcon: {
-		display: {
-			default: "none",
-			[stylex.when.ancestor('[aria-expanded="true"]')]: "block",
-		},
+		marginInlineStart: "-6px",
+		marginInlineEnd: "6px",
 	},
 	brand: {
 		display: "flex",
@@ -197,14 +188,14 @@ export const styles = stylex.create({
 		gap: "9px",
 		width: {
 			default: "clamp(210px, 19vw, 288px)",
-			[media.narrow]: "36px",
+			[media.narrow]: "auto",
 		},
 		height: "36px",
 		marginInlineStart: "auto",
 		paddingBlock: 0,
 		paddingInline: {
 			default: "11px 7px",
-			[media.narrow]: 0,
+			[media.narrow]: "6px",
 		},
 		borderWidth: "1px",
 		borderStyle: {
@@ -231,39 +222,6 @@ export const styles = stylex.create({
 		},
 		fontSize: "14px",
 	},
-	searchIcon: {
-		width: {
-			default: null,
-			[media.narrow]: "20px",
-		},
-		height: {
-			default: null,
-			[media.narrow]: "20px",
-		},
-	},
-	/** Only screen readers read the label on a narrow screen. */
-	searchLabel: {
-		position: {
-			default: null,
-			[media.narrow]: "absolute",
-		},
-		width: {
-			default: null,
-			[media.narrow]: "1px",
-		},
-		height: {
-			default: null,
-			[media.narrow]: "1px",
-		},
-		overflow: {
-			default: null,
-			[media.narrow]: "hidden",
-		},
-		clipPath: {
-			default: null,
-			[media.narrow]: "inset(50%)",
-		},
-	},
 	shortcut: {
 		display: {
 			default: "flex",
@@ -283,16 +241,9 @@ export const styles = stylex.create({
 	github: {
 		display: {
 			default: "flex",
-			[media.small]: "none",
+			[media.narrow]: "none",
 		},
-		marginInline: {
-			default: "17px 0",
-			[media.narrow]: "4px",
-		},
-	},
-	githubIcon: {
-		display: "block",
-		flexShrink: 0,
+		marginInlineStart: "16px",
 	},
 	split: {
 		display: {
@@ -302,20 +253,19 @@ export const styles = stylex.create({
 		width: "1px",
 		height: "20px",
 		marginBlock: 0,
-		marginInline: "12px",
+		marginInline: "6px",
 		backgroundColor: colors.divider,
 	},
 	themeButton: {
 		marginInlineEnd: "-7px",
 	},
-	/** The sun icon: "switch to light". It is visible in the dark theme. */
-	sunIcon: {
+	lightLabel: {
 		display: {
 			default: "block",
 			[stylex.when.ancestor('[data-theme="light"]', root)]: "none",
 		},
 	},
-	moonIcon: {
+	darkLabel: {
 		display: {
 			default: "none",
 			[stylex.when.ancestor('[data-theme="light"]', root)]: "block",
@@ -386,7 +336,6 @@ export const styles = stylex.create({
 	sidebarLink: {
 		display: "flex",
 		alignItems: "center",
-		gap: "12px",
 		height: {
 			default: "36px",
 			[media.narrow]: "44px",
@@ -431,8 +380,12 @@ export const styles = stylex.create({
 			backgroundColor: "currentColor",
 		},
 	},
-	sidebarIconCurrent: {
-		strokeWidth: 2,
+	mobileRepo: {
+		display: {
+			default: "none",
+			[media.narrow]: "flex",
+		},
+		marginBlockStart: "24px",
 	},
 	main: {
 		minWidth: 0,
@@ -530,10 +483,13 @@ export const styles = stylex.create({
 		borderBlockStartStyle: "solid",
 		borderBlockStartColor: colors.divider,
 	},
+	direction: {
+		fontSize: "13px",
+		color: colors.contentSecondary,
+	},
 	paginationLink: {
-		display: "flex",
-		alignItems: "center",
-		gap: "10px",
+		display: "grid",
+		gap: "3px",
 		paddingBlock: "6px",
 		color: {
 			default: "inherit",
@@ -545,6 +501,7 @@ export const styles = stylex.create({
 		fontSize: "15px",
 	},
 	paginationNext: {
+		textAlign: "end",
 		marginInlineStart: "auto",
 	},
 });

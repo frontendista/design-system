@@ -1,7 +1,7 @@
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
-import { easing, media } from "$/styles/site.stylex";
+import { media } from "$/styles/site.stylex";
 
 export const styles = stylex.create({
 	demo: {
@@ -45,33 +45,6 @@ export const styles = stylex.create({
 	},
 	row: {
 		flexWrap: "wrap",
-	},
-	/** A demo button. Only the press transition runs. */
-	button: {
-		transform: {
-			default: null,
-			":active": "scale(0.97)",
-		},
-		transitionDuration: "140ms",
-		transitionProperty: {
-			default: "none",
-			[media.motion]: {
-				default: "transform",
-				":focus-visible": "none",
-			},
-		},
-		transitionTimingFunction: easing.out,
-	},
-	icon: {
-		display: "block",
-		flexShrink: 0,
-		width: "18px",
-		height: "18px",
-		fill: "none",
-		stroke: "currentColor",
-		strokeLinecap: "round",
-		strokeLinejoin: "round",
-		strokeWidth: 1.8,
 	},
 	avatar: {
 		display: "grid",
@@ -117,6 +90,7 @@ export const styles = stylex.create({
 		color: colors.dangerContent,
 	},
 	bookmark: {
+		minWidth: "144px",
 		paddingBlock: "11px",
 		paddingInline: "18px",
 		borderRadius: "9px",
@@ -130,13 +104,6 @@ export const styles = stylex.create({
 		},
 		color: colors.contentOnFill,
 		fontWeight: 600,
-	},
-	/** The icon is filled while the bookmark is pressed. */
-	bookmarkIcon: {
-		fill: {
-			default: "none",
-			[stylex.when.ancestor('[aria-pressed="true"]')]: "currentColor",
-		},
 	},
 	fieldset: {
 		margin: 0,
@@ -258,15 +225,6 @@ export const styles = stylex.create({
 				default: null,
 				":checked": "translateX(18px)",
 			},
-			transitionDuration: "140ms",
-			transitionProperty: {
-				default: "none",
-				[media.motion]: {
-					default: "transform",
-					":focus-visible": "none",
-				},
-			},
-			transitionTimingFunction: easing.out,
 		},
 	},
 	field: {
@@ -336,8 +294,8 @@ export const styles = stylex.create({
 	tooltipAnchor: {
 		position: "relative",
 	},
-	iconButton: {
-		width: "44px",
+	copyLink: {
+		paddingInline: "16px",
 		height: "44px",
 		borderRadius: "10px",
 		backgroundColor: {
