@@ -7,6 +7,13 @@
 		"type": "git",
 		"url": "git+ssh://git@github.com/frontendista/design-system.git"
 	},
+	"files": [
+		"DESIGN.md",
+		"src/fonts/*.woff2",
+		"src/fonts/OFL.txt",
+		"src/styles",
+		"src/tokens"
+	],
 	"type": "module",
 	"exports": {
 		"./fonts.css": {
