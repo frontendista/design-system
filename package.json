@@ -11,6 +11,7 @@
 		"DESIGN.md",
 		"src/fonts/*.woff2",
 		"src/fonts/OFL.txt",
+		"src/lib",
 		"src/styles",
 		"src/tokens"
 	],
@@ -29,6 +30,7 @@
 			"types": "./src/styles/theme.css.d.ts",
 			"default": "./src/styles/theme.css"
 		},
+		"./theme": "./src/lib/theme.ts",
 		"./tokens.stylex": "./src/tokens/tokens.stylex.ts"
 	},
 	"scripts": {

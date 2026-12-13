@@ -61,6 +61,25 @@ Without the stylesheet, set `color-scheme: dark light` on the root element. An e
 
 `light-dark()` needs Chrome 123, Firefox 120 or Safari 17.5. Do not let a CSS compiler replace it with a polyfill, because the polyfill ignores `data-theme`. Set `browserslist` in the `package.json` of the app to browsers that support it. The StyleX plugin reads it. Give the same browsers to the CSS minifier of the bundler, for example Vite `build.cssTarget` with `browserslist-to-esbuild`, as [the design site](design/astro.config.ts) does.
 
+### Saved theme
+
+The [theme helper](src/lib/theme.ts) lets the user select a theme. It saves the theme in `localStorage` under the key `theme`. Without a saved theme, the page follows the system theme.
+
+```ts
+import {
+	getThemePreference,
+	setThemePreference,
+	subscribeToThemePreference,
+	themeScript,
+} from "@frontendista/design-system/theme";
+```
+
+- Put `themeScript` in an inline `<script>` in `<head>`, after the `theme-color` tags. It runs before the first paint, so the saved theme shows without a flash. It also keeps the `theme-color` tags equal to the theme, and it shows a theme that the user selects in another tab.
+- `setThemePreference("light")` or `setThemePreference("dark")` shows and saves a theme. `setThemePreference("system")` removes the saved theme.
+- `getThemePreference()` returns `"system"`, `"light"` or `"dark"`. `subscribeToThemePreference(listener)` calls `listener` when the preference changes.
+
+The script changes only the `media` of the `theme-color` tags, not their `content`, because React finds the tags by their `content` when it hydrates the page. Give the color of the other scheme a tag with `media="(prefers-color-scheme: light)"` (or `dark`), and put the default tag without `media` after it. The prerendered HTML does not know the saved theme, so it shows `"system"` in a theme control until the app runs.
+
 ## CSS reset
 
 Import the [reset](src/styles/reset.css) once at the start of your app's global stylesheet.
