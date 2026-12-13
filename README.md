@@ -78,6 +78,8 @@ import {
 - `setThemePreference("light")` or `setThemePreference("dark")` shows and saves a theme. `setThemePreference("system")` removes the saved theme.
 - `getThemePreference()` returns `"system"`, `"light"` or `"dark"`. `subscribeToThemePreference(listener)` calls `listener` when the preference changes.
 
+The script is the minified code of [`src/lib/restore-theme.ts`](src/lib/restore-theme.ts). After you change that file, run `pnpm theme-script`.
+
 The script changes only the `media` of the `theme-color` tags, not their `content`, because React finds the tags by their `content` when it hydrates the page. Give the color of the other scheme a tag with `media="(prefers-color-scheme: light)"` (or `dark`), and put the default tag without `media` after it. The prerendered HTML does not know the saved theme, so it shows `"system"` in a theme control until the app runs.
 
 ## CSS reset

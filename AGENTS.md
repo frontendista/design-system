@@ -6,6 +6,7 @@
 - Do not suppress errors, weaken checks, or bypass `pnpm-workspace.yaml`. Do not change `oxlint.config.ts`, `oxfmt.config.ts`, or `knip.jsonc` to make a check pass. The shared rules are in `@frontendista/config`: do not turn off, weaken, or override them here. If a shared rule must change, tell the user.
 - Remove the files, exports, and dependencies that your change made unused. Do not run `knip --fix`.
 - Get approval before adding a dependency or changing Git tags.
+- After you change `src/lib/restore-theme.ts`, run `pnpm theme-script`. Do not edit `src/lib/theme-script.ts`: the script generates it.
 
 ## Color decisions
 
