@@ -1,5 +1,6 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import browserslistToEsbuild from "browserslist-to-esbuild";
 
 import { siteOrigin } from "./src/config/origin";
 import { buildDirs } from "./src/integrations/build-dirs";
@@ -29,6 +30,10 @@ export default defineConfig({
 	],
 	vite: {
 		build: {
+			// The supported browsers: `browserslist` in package.json. The StyleX plugin
+			// reads it itself. Vite does not, so convert it for the CSS that Vite
+			// minifies (for example, the reset and the theme of the design system).
+			cssTarget: browserslistToEsbuild(),
 			// Do not inline assets as `data:` URLs: the CSP blocks `data:` fonts and scripts.
 			assetsInlineLimit: 0,
 			rolldownOptions: {

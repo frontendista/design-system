@@ -59,7 +59,7 @@ import "@frontendista/design-system/theme.css";
 
 Without the stylesheet, set `color-scheme: dark light` on the root element. An element without a `color-scheme` uses the light colors. Do not set `color-scheme` in other styles, because a rule with the same specificity can override `data-theme`.
 
-`light-dark()` needs Chrome 123, Firefox 120 or Safari 17.5. Do not let a CSS compiler replace it with a polyfill, because the polyfill ignores `data-theme`. For example, set the Lightning CSS `targets` of the StyleX plugin to these versions, as [the design site](design/src/integrations/stylex.ts) does.
+`light-dark()` needs Chrome 123, Firefox 120 or Safari 17.5. Do not let a CSS compiler replace it with a polyfill, because the polyfill ignores `data-theme`. Set `browserslist` in the `package.json` of the app to browsers that support it. The StyleX plugin reads it. Give the same browsers to the CSS minifier of the bundler, for example Vite `build.cssTarget` with `browserslist-to-esbuild`, as [the design site](design/astro.config.ts) does.
 
 ## CSS reset
 

@@ -22,5 +22,6 @@ The `design/` site follows `frontendista/astro-template`.
 - Style with StyleX. Call `stylex.create`, `stylex.when.*` and `stylex.defaultMarker()` only in `.ts` files, because the StyleX plugin does not compile `.astro` files. In `.astro` files, use `stylex.attrs(styles.x)` and the `marker` of `src/styles/shared.styles.ts`.
 - When StyleX merges styles, the last style replaces all states of a property. Repeat the default and the other states in the last style.
 - Find elements in scripts by `id` or `data-*` attribute. StyleX generates the class names.
+- The supported browsers are `browserslist` in `design/package.json` (StyleX reads it, and `astro.config.ts` gives it to Vite).
 - Set the theme only with `data-theme` on `<html>` (`src/lib/theme.ts`). Do not set `color-scheme` in StyleX.
 - Before you finish a change of behavior, run `pnpm design:test`.
