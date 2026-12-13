@@ -37,12 +37,12 @@
 		"design:check": "pnpm --filter @frontendista/design run typecheck"
 	},
 	"devDependencies": {
-		"@astrojs/compiler-rs": "0.5.3",
+		"@astrojs/compiler-rs": "0.6.0",
 		"@frontendista/config": "github:frontendista/config#d536cc2481020707ce9d05abb49b877204307739",
 		"@stylexjs/stylex": "0.19.2",
-		"knip": "6.52.0",
-		"oxfmt": "0.81.0",
-		"oxlint": "1.96.0",
+		"knip": "6.55.0",
+		"oxfmt": "0.82.0",
+		"oxlint": "1.97.0",
 		"oxlint-tsgolint": "7.0.2009",
 		"typescript": "7.0.2"
 	},

@@ -1,8 +1,10 @@
 packages:
   - design
 
-# Release age in minutes.
-minimumReleaseAge: 10080
+# Do not resolve versions that are less than 1 day old (in minutes). The same
+# rule is in all Frontendista repositories (approved by the project owner on
+# 2026-12-13).
+minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
 minimumReleaseAgeIgnoreMissingTime: false
 minimumReleaseAgeExclude: []

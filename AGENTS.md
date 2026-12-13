@@ -2,7 +2,7 @@
 
 `DESIGN.md` is the source of all brand and design decisions.
 
-- After each change, run `pnpm format`, `pnpm lint`, and `pnpm knip`. All must pass with no errors and no warnings.
+- After each change, run `pnpm format`, then `pnpm check` (format, types, design site types, lint, color tests, knip). All must pass with no errors and no warnings.
 - Do not suppress errors, weaken checks, or bypass `pnpm-workspace.yaml`. Do not change `oxlint.config.ts`, `oxfmt.config.ts`, or `knip.jsonc` to make a check pass. The shared rules are in `@frontendista/config`: do not turn off, weaken, or override them here. If a shared rule must change, tell the user.
 - Remove the files, exports, and dependencies that your change made unused. Do not run `knip --fix`.
 - Get approval before adding a dependency or changing Git tags.

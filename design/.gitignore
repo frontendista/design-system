@@ -2,11 +2,9 @@ node_modules
 # Build output and caches of all commands (see src/integrations/build-dirs.ts)
 .dist
 .astro
-project.inlang/cache
 .env
 .env.*
 !.env.example
-.certs
 *.log
 .vercel
 .claude/settings.local.json
