@@ -1,0 +1,9 @@
+{
+	"recommendations": [
+		"oxc.oxc-vscode",
+		"astro-build.astro-vscode",
+		"ms-playwright.playwright",
+		"editorconfig.editorconfig"
+	],
+	"unwantedRecommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"]
+}

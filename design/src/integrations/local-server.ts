@@ -46,12 +46,19 @@ function getE2ePort() {
 	return port;
 }
 
+/**
+ * Serves `astro dev` and `astro preview` on `localhost:4321` with the
+ * `vercel.json` headers. When `E2E_PORT` is set, the server uses that port, so
+ * the E2E tests run while `pnpm design` is open.
+ */
 export function localServer({ headerRules }: LocalServerOptions): AstroIntegration {
 	return {
 		name: "local-server",
 		hooks: {
 			"astro:config:setup": ({ command, updateConfig }) => {
-				if (command !== "dev" && command !== "preview") return;
+				if (command !== "dev" && command !== "preview") {
+					return;
+				}
 				const port = getE2ePort() ?? 4321;
 				updateConfig({
 					server: {
