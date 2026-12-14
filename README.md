@@ -1,6 +1,6 @@
-# Frontendista design system
+# Takt
 
-The brand identity and design decisions for Frontendista. See [DESIGN.md](DESIGN.md).
+Takt is the design system for frontendista. See [DESIGN.md](DESIGN.md).
 
 ## Setup
 

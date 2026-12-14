@@ -4,7 +4,7 @@ test("user opens an unknown URL and goes back to the home page", async ({ page }
 	const response = await page.goto("/this-page-does-not-exist");
 
 	expect(response?.status()).toBe(404);
-	await expect(page).toHaveTitle("Page not found · frontendista design system");
+	await expect(page).toHaveTitle("Page not found · Takt");
 	await expect(
 		page.getByRole("heading", {
 			name: "Page not found",
@@ -15,7 +15,7 @@ test("user opens an unknown URL and goes back to the home page", async ({ page }
 	await page.getByRole("link", { name: "Return to the introduction" }).click();
 
 	await expect(page).toHaveURL("/");
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Design system.");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Takt.");
 });
 
 // `trailingSlash: "never"` in astro.config.ts, and `trailingSlash: false` in

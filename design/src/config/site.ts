@@ -1,5 +1,5 @@
 export const site = {
-	name: "frontendista design system",
+	name: "Takt",
 	/**
 	 * Browser UI colors. Keep them equal to `colors.background` of
 	 * `@frontendista/design-system` (`palette.black` in the dark theme, and

@@ -27,6 +27,8 @@ _The name of the brand and its website._
 
 **frontendista**, at **frontendista.cz**.
 
+**Takt** is the design system for **frontendista**.
+
 ### Purpose
 
 _What the brand does and why it exists, in one sentence._

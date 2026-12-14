@@ -62,12 +62,12 @@ test("sitemap lists each page with its canonical URL", async ({ request }) => {
 test("crawler finds the title, description, and URL of a page", async ({ page }) => {
 	await page.goto("/colors");
 
-	await expect(page).toHaveTitle("Colors · frontendista design system");
+	await expect(page).toHaveTitle("Colors · Takt");
 	const description = pages.find((item) => item.slug === "colors")?.description ?? "";
 	await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", description);
 	await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
 		"content",
-		"Colors · frontendista design system",
+		"Colors · Takt",
 	);
 	await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
 		"content",

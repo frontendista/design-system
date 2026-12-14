@@ -23,7 +23,7 @@ const { slug } = Astro.props;
 const index = pages.findIndex((item) => item.slug === slug);
 const page = pages[index];
 const title = slug === "components" ? "Components" : (page?.name ?? "Page not found");
-const documentTitle = slug ? `${title} · ${site.name}` : "Design system · frontendista";
+const documentTitle = slug ? `${title} · ${site.name}` : `${site.name} · frontendista`;
 const canonical = new URL(page?.href ?? "/", Astro.site);
 const description = page?.description ?? title;
 const repository = "https://github.com/frontendista/design-system";
@@ -88,7 +88,7 @@ const tool = [control.reset, styles.tool, focus.ring];
 				</button>
 				<a
 					href="/"
-					aria-label="Frontendista design home"
+					aria-label={`frontendista ${site.name} home`}
 					{...stylex.attrs(control.plainLink, styles.brand, focus.ring)}
 				>
 					<img src="/icon.svg" width="30" height="30" alt="" {...stylex.attrs(styles.brandImage)} />
@@ -96,7 +96,7 @@ const tool = [control.reset, styles.tool, focus.ring];
 				</a>
 				<span {...stylex.attrs(styles.slash)}></span>
 				<a href="/" {...stylex.attrs(control.plainLink, styles.product, focus.ring)}>
-					Design
+					{site.name}
 				</a>
 				<button
 					id="find"
@@ -172,7 +172,7 @@ const tool = [control.reset, styles.tool, focus.ring];
 							</div>
 						)}
 						<h1 {...stylex.attrs(styles.heading, Boolean(slug && page) && styles.pageHeading)}>
-							{slug ? title : "Design system"}
+							{slug ? title : site.name}
 							{!slug && <span {...stylex.attrs(styles.dot)}>.</span>}
 							{slug && slug !== "colors" && page && (
 								<span {...stylex.attrs(styles.previewBadge)}>Preview</span>

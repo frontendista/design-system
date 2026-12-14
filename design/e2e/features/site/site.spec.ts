@@ -23,7 +23,8 @@ test("follow the introduction, switch themes and inspect a swatch", async ({ pag
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await page.emulateMedia({ colorScheme: "dark" });
 	await page.goto("/");
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Design system.");
+	await expect(page).toHaveTitle("Takt · frontendista");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Takt.");
 	await expectNoAxeViolations(page);
 	await page.getByRole("button", { name: "Switch to light theme" }).click();
 	await expectNoAxeViolations(page);

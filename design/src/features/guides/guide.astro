@@ -1,6 +1,7 @@
 ---
 import * as stylex from "@stylexjs/stylex";
 
+import { site } from "$/config/site";
 import { pages } from "$/lib/pages";
 import { control, focus } from "$/styles/shared.styles";
 import { styles } from "./guide.styles";
@@ -11,7 +12,7 @@ interface Props {
 
 const { slug } = Astro.props;
 const typeStyles = [
-	["Display", 56, 64, "Design system"],
+	["Display", 56, 64, site.name],
 	["Heading 1", 40, 48, "Foundations"],
 	["Heading 2", 28, 36, "Component library"],
 	["Body", 16, 24, "A small change to the details can make a big difference."],
