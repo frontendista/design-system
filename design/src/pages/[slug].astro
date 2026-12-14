@@ -2,6 +2,7 @@
 import PageLayout from "$/components/layout/page-layout.astro";
 import ColorReference from "$/features/colors/color-reference.astro";
 import Example from "$/features/components/example.astro";
+import Font from "$/features/guides/font.astro";
 import Guide from "$/features/guides/guide.astro";
 import { pages } from "$/lib/pages";
 
@@ -20,6 +21,8 @@ const { page } = Astro.props;
 <PageLayout slug={page.slug}>
 	{page.slug === "colors" ? (
 		<ColorReference />
+	) : page.slug === "font" ? (
+		<Font />
 	) : page.section === "Components" && page.slug !== "components" ? (
 		<Example slug={page.slug} />
 	) : (

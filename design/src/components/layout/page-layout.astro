@@ -10,6 +10,8 @@ import SearchDialog from "./search-dialog.astro";
 import { styles } from "./page-layout.styles";
 
 import "@frontendista/design-system/fonts.css";
+// Keep font declarations in the shared CSS asset that receives the StyleX rules.
+import "$/features/guides/preview-fonts.css";
 import "@frontendista/design-system/reset.css";
 import "@frontendista/design-system/theme.css";
 
@@ -176,7 +178,9 @@ const tool = [control.reset, styles.tool, focus.ring];
 								<span {...stylex.attrs(styles.previewBadge)}>Preview</span>
 							)}
 						</h1>
-						{page && <p {...stylex.attrs(styles.description)}>{page.description}</p>}
+						{page?.showDescription && (
+							<p {...stylex.attrs(styles.description)}>{page.description}</p>
+						)}
 					</div>
 					<slot />
 					{page && (

@@ -120,3 +120,23 @@ test("removed guides are absent from search and routing", async ({ page }) => {
 		expect(response.status()).toBe(404);
 	}
 });
+
+test("the font guide loads script fonts on demand", async ({ page }) => {
+	await page.goto("/font");
+	const loadedFonts = () =>
+		page.evaluate(async () => {
+			await document.fonts.ready;
+			return Array.from(document.fonts)
+				.filter((face) => face.status === "loaded")
+				.map((face) => face.family);
+		});
+	const initial = await loadedFonts();
+	expect(initial).toContain("IBM Plex Serif");
+	expect(initial).not.toContain("IBM Plex Sans Arabic");
+	await page.locator("summary").filter({ hasText: "Arabic" }).click();
+	const sample = page.getByText("أهلاً بالعالم");
+	await expect(sample).toBeVisible();
+	await expect(sample).toHaveCSS("direction", "rtl");
+	await expect.poll(loadedFonts).toContain("IBM Plex Sans Arabic");
+	await expectNoAxeViolations(page);
+});

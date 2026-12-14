@@ -1,0 +1,74 @@
+---
+import * as stylex from "@stylexjs/stylex";
+import { focus, marker } from "$/styles/shared.styles";
+import { styles } from "./guide.styles";
+import { font } from "./font.styles";
+
+const variants = [
+	["Sans", "Headings, body text, labels and controls.", font.sans],
+	["Mono", "Code, commands and keyboard shortcuts.", styles.typeCode],
+	["Serif", "Available in upright and italic TrueType files.", font.serif],
+	["Sans Condensed", "The narrowest width of Sans (85%).", font.condensed],
+] as const;
+
+const samples = [
+	["Arabic", "Sans Arabic", "ar", "أهلاً بالعالم"],
+	["Devanagari", "Sans Devanagari", "hi", "नमस्ते दुनिया"],
+	["Hebrew", "Sans Hebrew", "he", "שלום עולם"],
+	["Japanese", "Sans JP", "ja", "こんにちは世界"],
+	["Korean", "Sans KR", "ko", "안녕하세요 세계"],
+	["Simplified Chinese", "Sans SC", "zh-Hans", "汉字与标点"],
+	["Traditional Chinese", "Sans TC", "zh-Hant", "漢字與標點"],
+	["Thai", "Sans Thai", "th", "สวัสดีชาวโลก"],
+	["Thai Looped", "Sans Thai Looped", "th", "สวัสดีชาวโลก"],
+	["Mathematics", "Math", "en", "∑ ∫ √ ∞ ≈ ≠ ≤ ≥"],
+] as const;
+---
+
+<div {...stylex.attrs(font.grid)}>
+	{variants.map(([name, description, variant]) => (
+		<section {...stylex.attrs(styles.card, font.card)}>
+			<h2 {...stylex.attrs(font.label)}>IBM Plex {name}</h2>
+			<p {...stylex.attrs(font.specimen, variant)}>Takt 2026</p>
+			<p {...stylex.attrs(font.detail)}>{description}</p>
+		</section>
+	))}
+</div>
+<h2 {...stylex.attrs(font.heading)}>Writing systems and math</h2>
+<div {...stylex.attrs(font.list)}>
+	{samples.map(([label, family, lang, sample]) => (
+		<details {...stylex.attrs(marker, font.item)}>
+			<summary {...stylex.attrs(font.summary, focus.ring)}>
+				{label}
+				<span {...stylex.attrs(font.detail, font.family)}>IBM Plex {family}</span>
+			</summary>
+			<p lang={lang} dir="auto" {...stylex.attrs(font.specimen, font.sample(family))}>
+				{sample}
+			</p>
+		</details>
+	))}
+</div>
+<h2 {...stylex.attrs(font.heading)}>Font files</h2>
+<p {...stylex.attrs(font.detail)}>
+	Import{" "}
+	<code {...stylex.attrs(styles.code, font.path)}>@frontendista/design-system/fonts.css</code> for
+	upright Sans and Mono. Both support weights from 100 to 700.
+</p>
+<p {...stylex.attrs(styles.note)}>
+	The{" "}
+	<a
+		href="https://github.com/frontendista/design-system/tree/main/src/fonts/ttf"
+		{...stylex.attrs(font.link, focus.ring)}
+	>
+		TrueType collection
+	</a>{" "}
+	includes italics for Sans, Mono and Serif, plus separate files for each writing system and math.
+	All files use the{" "}
+	<a
+		href="https://github.com/frontendista/design-system/blob/main/src/fonts/OFL.txt"
+		{...stylex.attrs(font.link, focus.ring)}
+	>
+		SIL Open Font License 1.1
+	</a>
+	.
+</p>

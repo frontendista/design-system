@@ -10,20 +10,18 @@ interface Props {
 
 const { slug } = Astro.props;
 const guidance: Record<string, string> = {
-	avatar: "Use initials when a profile has no photo. Include the full name for screen readers.",
-	badge: "Keep the text short. Use a word for each state so the meaning is clear without color.",
+	avatar:
+		"Initials replace a missing photo. The full name identifies the person to screen readers.",
+	badge: "A short text label conveys the meaning of the badge even without color.",
 	button:
-		"Use a verb for the action. Select Bookmark to save this page in the example. Select it again to remove it.",
-	checkbox:
-		"Use checkboxes for independent choices in a form. Select the box or its label to change the value.",
-	input: "Keep the label visible while typing. Use a hint to explain what the field expects.",
-	select:
-		"Use a select when only one value can apply. Start with the current value and let the user change it.",
-	switch:
-		"Use a switch for a setting that changes immediately. Keep its label the same in both states.",
-	tabs: "Group related views on one page. Use the left and right arrow keys to move between tabs.",
-	tooltip:
-		"Use a short hint to explain an action. Show it on hover and keyboard focus. Press Escape to dismiss it.",
+		"The label starts with a verb that names the action. A toggle button also indicates whether the action is active.",
+	checkbox: "A checkbox group allows multiple selections, including none.",
+	input:
+		"The label stays visible as the user types. A hint can explain the expected format or length.",
+	select: "A select field limits the choice to one option. Checkboxes allow multiple selections.",
+	switch: "Changes take effect immediately. The label stays the same in both states.",
+	tabs: "The left and right arrow keys move between tabs.",
+	tooltip: "The hint adds detail to the control’s label. Escape closes the tooltip.",
 };
 
 const tabs = [

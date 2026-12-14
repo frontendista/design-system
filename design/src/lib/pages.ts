@@ -5,22 +5,30 @@ export const sections = [
 			{
 				slug: "",
 				name: "Introduction",
+				showDescription: true,
 				description: "The visual language and building blocks of frontendista.",
 			},
 			{
 				slug: "colors",
 				name: "Colors",
 				description:
-					"Explore the six color scales. Select a swatch to inspect its tokens and copy its values.",
+					"Takt uses six color scales. Semantic tokens define the colors of text, surfaces, borders and fills in both themes.",
+			},
+			{
+				slug: "font",
+				name: "Font",
+				description: "Takt uses IBM Plex Sans for interface text and IBM Plex Mono for code.",
 			},
 			{
 				slug: "typography",
 				name: "Typography",
-				description: "IBM Plex Sans and IBM Plex Mono in a preview of the type scale.",
+				description:
+					"The type scale pairs each font size with a line height for headings, body text, captions and code.",
 			},
 			{
 				slug: "spacing",
 				name: "Spacing",
+				showDescription: true,
 				description: "A four-pixel grid for the space inside and between elements.",
 			},
 		],
@@ -31,7 +39,7 @@ export const sections = [
 			{
 				slug: "brand",
 				name: "Brand assets",
-				description: "A first look at the frontendista symbol and wordmark.",
+				description: "The frontendista logo combines a symbol and a wordmark.",
 			},
 		],
 	},
@@ -41,58 +49,59 @@ export const sections = [
 			{
 				slug: "components",
 				name: "Overview",
-				description: "Choose a component to try its behavior and inspect its states.",
+				description: "Takt components share the same color roles, type scale and spacing grid.",
 			},
 			{
 				slug: "avatar",
 				name: "Avatar",
-				description: "Identify a person with a photo or initials.",
+				description: "An avatar identifies a person by their photo or initials.",
 			},
 			{
 				slug: "badge",
 				name: "Badge",
-				description: "Show a status or category beside the item it describes.",
+				description: "A badge shows the status or category of an item.",
 			},
 			{
 				slug: "button",
 				name: "Button",
-				description: "Start an action with a clear label.",
+				description: "A button triggers an action.",
 			},
 			{
 				slug: "checkbox",
 				name: "Checkbox",
-				description: "Choose one or more options in a form.",
+				description: "Each checkbox represents an independent choice.",
 			},
 			{
 				slug: "input",
 				name: "Input",
-				description: "Enter and edit a single line of text.",
+				description: "A text input accepts a single line of text.",
 			},
 			{
 				slug: "select",
 				name: "Select",
-				description: "Choose one item from a list of options.",
+				description: "A select field allows one choice from a list of options.",
 			},
 			{
 				slug: "switch",
 				name: "Switch",
-				description: "Turn a setting on or off immediately.",
+				description: "A switch turns a setting on or off immediately.",
 			},
 			{
 				slug: "tabs",
 				name: "Tabs",
-				description: "Switch between related views in the same space.",
+				description: "Tabs display one of several related views at a time.",
 			},
 			{
 				slug: "tooltip",
 				name: "Tooltip",
-				description: "Show a short explanation on hover or keyboard focus.",
+				description: "A tooltip explains a control on hover or keyboard focus.",
 			},
 		],
 	},
 ];
 export const pages = sections.flatMap((section) =>
 	section.items.map((item) => ({
+		showDescription: false,
 		...item,
 		section: section.title,
 		href: "/" + item.slug,
