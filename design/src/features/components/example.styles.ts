@@ -1,3 +1,4 @@
+import { spacing } from "@frontendista/design-system/spacing.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
@@ -8,8 +9,8 @@ export const styles = stylex.create({
 		display: "grid",
 		placeItems: "center",
 		minHeight: "260px",
-		paddingBlock: "24px",
-		paddingInline: "16px",
+		paddingBlock: spacing.s24,
+		paddingInline: spacing.s16,
 		borderWidth: "1px",
 		borderStyle: "solid",
 		borderColor: colors.divider,
@@ -24,10 +25,10 @@ export const styles = stylex.create({
 		lineHeight: 1.5,
 	},
 	guidance: {
-		marginBlock: "36px",
+		marginBlock: spacing.s32,
 	},
 	guidanceHeading: {
-		marginBlockEnd: "10px",
+		marginBlockEnd: spacing.s8,
 		fontSize: "22px",
 		letterSpacing: "-0.035em",
 	},
@@ -41,7 +42,7 @@ export const styles = stylex.create({
 		display: "flex",
 		alignItems: "center",
 		justifyContent: "center",
-		gap: "9px",
+		gap: spacing.s8,
 	},
 	row: {
 		flexWrap: "wrap",
@@ -56,9 +57,9 @@ export const styles = stylex.create({
 		fontWeight: 600,
 	},
 	badge: {
-		gap: "7px",
-		paddingBlock: "4px",
-		paddingInline: "11px",
+		gap: spacing.s8,
+		paddingBlock: spacing.s4,
+		paddingInline: spacing.s12,
 		borderRadius: "99px",
 		fontSize: "13px",
 		"::before": {
@@ -91,8 +92,8 @@ export const styles = stylex.create({
 	},
 	bookmark: {
 		minWidth: "144px",
-		paddingBlock: "11px",
-		paddingInline: "18px",
+		paddingBlock: spacing.s12,
+		paddingInline: spacing.s16,
 		borderRadius: "9px",
 		backgroundColor: {
 			default: colors.accent,
@@ -111,13 +112,13 @@ export const styles = stylex.create({
 		borderStyle: "none",
 	},
 	legend: {
-		marginBlockEnd: "6px",
+		marginBlockEnd: spacing.s8,
 		padding: 0,
 		fontWeight: 600,
 	},
 	choice: {
 		justifyContent: "start",
-		gap: "12px",
+		gap: spacing.s12,
 		minHeight: "36px",
 		cursor: "pointer",
 	},
@@ -229,7 +230,7 @@ export const styles = stylex.create({
 	},
 	field: {
 		display: "grid",
-		gap: "8px",
+		gap: spacing.s8,
 		width: "min(295px, 100%)",
 	},
 	hint: {
@@ -240,8 +241,8 @@ export const styles = stylex.create({
 	textField: {
 		width: "100%",
 		minWidth: 0,
-		paddingBlock: "10px",
-		paddingInline: "12px",
+		paddingBlock: spacing.s10,
+		paddingInline: spacing.s12,
 		borderRadius: "8px",
 		fontSize: "16px",
 		"::placeholder": {
@@ -262,7 +263,7 @@ export const styles = stylex.create({
 	},
 	tab: {
 		flex: 1,
-		paddingBlock: "10px",
+		paddingBlock: spacing.s10,
 		borderBlockEndWidth: "2px",
 		borderBlockEndStyle: "solid",
 		borderBlockEndColor: {
@@ -287,7 +288,7 @@ export const styles = stylex.create({
 		},
 	},
 	tabPanel: {
-		paddingBlock: "20px",
+		paddingBlock: spacing.s20,
 		color: colors.contentSecondary,
 		textAlign: "center",
 	},
@@ -295,7 +296,7 @@ export const styles = stylex.create({
 		position: "relative",
 	},
 	copyLink: {
-		paddingInline: "16px",
+		paddingInline: spacing.s16,
 		height: "44px",
 		borderRadius: "10px",
 		backgroundColor: {
@@ -331,8 +332,8 @@ export const styles = stylex.create({
 			},
 		},
 		bottom: "calc(100% + 10px)",
-		paddingBlock: "6px",
-		paddingInline: "10px",
+		paddingBlock: spacing.s4,
+		paddingInline: spacing.s8,
 		borderWidth: "1px",
 		borderStyle: "solid",
 		borderColor: colors.divider,

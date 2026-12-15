@@ -1,3 +1,4 @@
+import { spacing } from "@frontendista/design-system/spacing.stylex";
 import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
@@ -15,16 +16,16 @@ export const styles = stylex.create({
 	},
 	note: {
 		maxWidth: "62ch",
-		marginBlockStart: "24px",
+		marginBlockStart: spacing.s24,
 		color: colors.contentSecondary,
 		lineHeight: 1.6,
 	},
-	/** A row of the type or spacing samples. */
+	/** A row of type samples. */
 	row: {
 		display: "flex",
 		alignItems: "center",
-		gap: "16px",
-		paddingBlock: "21px",
+		gap: spacing.s16,
+		paddingBlock: spacing.s20,
 		borderBlockStartWidth: "1px",
 		borderBlockStartStyle: "solid",
 		borderBlockStartColor: colors.divider,
@@ -43,11 +44,12 @@ export const styles = stylex.create({
 			[stacked]: "row",
 		},
 		flexWrap: "wrap",
-		gap: "4px 16px",
+		rowGap: spacing.s4,
+		columnGap: spacing.s16,
 		minWidth: "145px",
 		marginBlockEnd: {
 			default: null,
-			[stacked]: "12px",
+			[stacked]: spacing.s12,
 		},
 	},
 	detail: { color: colors.contentSecondary },
@@ -56,31 +58,16 @@ export const styles = stylex.create({
 		maxWidth: "60ch",
 		gridTemplateColumns: "minmax(0, 1fr)",
 		display: "grid",
-		gap: "6px",
+		gap: spacing.s4,
 	},
 	typeCode: {
 		fontFamily: fonts.mono,
 	},
-	spaceRow: {
-		paddingBlock: "13px",
-	},
-	spaceBar: (width: string) => ({
-		width,
-		height: "16px",
-		borderRadius: "3px",
-		backgroundColor: colors.accent,
-	}),
-	label: {
-		minWidth: "52px",
-	},
-	end: {
-		marginInlineStart: "auto",
-	},
 	action: {
 		display: "inline-block",
-		marginBlockStart: "20px",
-		paddingBlock: "10px",
-		paddingInline: "16px",
+		marginBlockStart: spacing.s20,
+		paddingBlock: spacing.s10,
+		paddingInline: spacing.s16,
 		borderRadius: "8px",
 		backgroundColor: {
 			default: colors.accent,
@@ -134,13 +121,13 @@ export const styles = stylex.create({
 	catalog: {
 		display: "grid",
 		gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
-		gap: "14px",
+		gap: spacing.s16,
 	},
 	catalogItem: {
-		padding: "22px",
+		padding: spacing.s24,
 	},
 	catalogText: {
-		marginBlockStart: "14px",
+		marginBlockStart: spacing.s8,
 		color: colors.contentSecondary,
 	},
 });

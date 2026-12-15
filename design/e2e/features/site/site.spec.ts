@@ -50,34 +50,52 @@ test("type samples match their labels and scale with the root size", async ({ pa
 	}
 });
 
-test("type samples reflow at 320 CSS pixels", async ({ page }) => {
-	await page.setViewportSize({
-		width: 320,
-		height: 800,
-	});
-	await page.goto("/typography");
-	await page.evaluate(() => document.fonts.ready);
-	const width = () => page.evaluate(() => document.documentElement.scrollWidth);
-	expect(await width()).toBe(320);
-	await page.evaluate(() => {
-		document.documentElement.style.fontSize = "200%";
-	});
-	expect(await width()).toBe(320);
-	await page.evaluate(() => {
-		document.documentElement.style.removeProperty("font-size");
-		for (const element of document.querySelectorAll("body, body *")) {
-			if (element instanceof HTMLElement) {
-				element.style.lineHeight = "1.5";
-				element.style.letterSpacing = "0.12em";
-				element.style.wordSpacing = "0.16em";
-				if (element instanceof HTMLParagraphElement) {
-					element.style.marginBlockEnd = "2em";
+test("spacing samples match the scale at both root sizes", async ({ page }) => {
+	await page.goto("/spacing");
+	await expectNoAxeViolations(page);
+	const samples = page.locator("[data-space]");
+	const sizes = [4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
+	for (const scale of [1, 2]) {
+		await page.evaluate((factor) => {
+			document.documentElement.style.fontSize = factor * 100 + "%";
+		}, scale);
+		const widths = await samples.evaluateAll((elements) =>
+			elements.map((element) => element.getBoundingClientRect().width),
+		);
+		expect(widths).toEqual(sizes.map((size) => size * scale));
+	}
+});
+
+for (const guide of ["typography", "spacing"]) {
+	test(`${guide} samples reflow at 320 CSS pixels`, async ({ page }) => {
+		await page.setViewportSize({
+			width: 320,
+			height: 800,
+		});
+		await page.goto("/" + guide);
+		await page.evaluate(() => document.fonts.ready);
+		const width = () => page.evaluate(() => document.documentElement.scrollWidth);
+		expect(await width()).toBe(320);
+		await page.evaluate(() => {
+			document.documentElement.style.fontSize = "200%";
+		});
+		expect(await width()).toBe(320);
+		await page.evaluate(() => {
+			document.documentElement.style.removeProperty("font-size");
+			for (const element of document.querySelectorAll("body, body *")) {
+				if (element instanceof HTMLElement) {
+					element.style.lineHeight = "1.5";
+					element.style.letterSpacing = "0.12em";
+					element.style.wordSpacing = "0.16em";
+					if (element instanceof HTMLParagraphElement) {
+						element.style.marginBlockEnd = "2em";
+					}
 				}
 			}
-		}
+		});
+		expect(await width()).toBe(320);
 	});
-	expect(await width()).toBe(320);
-});
+}
 
 test("follow the introduction, switch themes and inspect a swatch", async ({ page, context }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);

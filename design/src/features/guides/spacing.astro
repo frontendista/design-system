@@ -1,0 +1,63 @@
+---
+import { spacing } from "@frontendista/design-system/spacing.stylex";
+import { typography } from "@frontendista/design-system/typography.stylex";
+import * as stylex from "@stylexjs/stylex";
+import { styles } from "./spacing.styles";
+
+const uses: Record<keyof typeof spacing, string> = {
+	s4: "Name to caption",
+	s6: "Compact control padding only",
+	s8: "Label to field",
+	s10: "Standard control padding only",
+	s12: "Horizontal field padding",
+	s16: "Between fields",
+	s20: "Panel padding",
+	s24: "Between field groups",
+	s32: "Between subsections",
+	s40: "Before a reference table",
+	s48: "Between page sections",
+	s64: "Between major sections on wide screens",
+};
+const names = Object.keys(uses) as (keyof typeof spacing)[];
+const projects = [
+	["Takt", "dsgn.frontendista.cz"],
+	["Frontendista", "frontendista.cz"],
+];
+---
+
+<dl {...stylex.attrs(styles.scale)}>
+	{names.map((name) => (
+		<div {...stylex.attrs(styles.row)}>
+			<dt>
+				<code {...stylex.attrs(typography.code)}>spacing.{name}</code>
+			</dt>
+			<dd {...stylex.attrs(typography.caption, styles.size)}>
+				{name.slice(1)} px · {spacing[name]}
+			</dd>
+			<dd {...stylex.attrs(styles.use, typography.body)}>
+				<span
+					aria-hidden="true"
+					data-space={name}
+					{...stylex.attrs(styles.bar(spacing[name]))}
+				></span>
+				{uses[name]}
+			</dd>
+		</div>
+	))}
+</dl>
+<p {...stylex.attrs(typography.caption, styles.note)}>
+	Each bar shows the actual space. The pixel values assume a 16 px root font size.
+</p>
+
+<h2 {...stylex.attrs(typography.section, styles.heading)}>Group related items</h2>
+<p {...stylex.attrs(typography.body)}>
+	Leave 4 px between each project and its domain. Use 16 px between projects.
+</p>
+<dl {...stylex.attrs(styles.projects)}>
+	{projects.map(([project, domain]) => (
+		<div {...stylex.attrs(styles.project)}>
+			<dt {...stylex.attrs(typography.label)}>{project}</dt>
+			<dd {...stylex.attrs(typography.caption, styles.detail)}>{domain}</dd>
+		</div>
+	))}
+</dl>

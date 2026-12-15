@@ -1,3 +1,4 @@
+import { spacing } from "@frontendista/design-system/spacing.stylex";
 import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
@@ -10,7 +11,7 @@ export const font = stylex.create({
 			default: "repeat(2, minmax(0, 1fr))",
 			[media.cards]: "1fr",
 		},
-		gap: "14px",
+		gap: spacing.s16,
 	},
 	card: {
 		containerType: "inline-size",
@@ -19,15 +20,15 @@ export const font = stylex.create({
 	specimen: {
 		fontSize: "clamp(30px, 15cqi, 56px)",
 		lineHeight: 1.4,
-		marginBlock: "18px",
+		marginBlock: spacing.s16,
 		fontWeight: 400,
 	},
 	sans: { fontFamily: fonts.sans },
 	condensed: { fontVariationSettings: '"wdth" 85' },
 	serif: { fontFamily: '"IBM Plex Serif", serif' },
 	heading: {
-		marginBlockStart: "42px",
-		marginBlockEnd: "10px",
+		marginBlockStart: spacing.s40,
+		marginBlockEnd: spacing.s8,
 	},
 	detail: {
 		color: colors.contentSecondary,
@@ -36,7 +37,7 @@ export const font = stylex.create({
 	},
 	list: {
 		containerType: "inline-size",
-		marginBlockStart: "20px",
+		marginBlockStart: spacing.s20,
 	},
 	item: {
 		borderBlockStartWidth: "1px",
@@ -44,7 +45,7 @@ export const font = stylex.create({
 		borderBlockStartColor: colors.divider,
 	},
 	summary: {
-		paddingBlock: "16px",
+		paddingBlock: spacing.s16,
 		cursor: "pointer",
 	},
 	family: {

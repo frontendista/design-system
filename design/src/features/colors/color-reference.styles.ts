@@ -1,3 +1,4 @@
+import { spacing } from "@frontendista/design-system/spacing.stylex";
 import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
@@ -11,7 +12,7 @@ const stackValues = "@media (max-width: 440px)";
 
 export const styles = stylex.create({
 	reference: {
-		marginBlockStart: "40px",
+		marginBlockStart: spacing.s40,
 		containerType: "inline-size",
 	},
 	heading: {
@@ -225,7 +226,7 @@ export const styles = stylex.create({
 		borderBlockEndColor: colors.divider,
 	},
 	close: {
-		paddingInline: "12px",
+		paddingInline: spacing.s12,
 		height: "36px",
 		fontSize: "14px",
 		borderWidth: "1px",
@@ -259,9 +260,9 @@ export const styles = stylex.create({
 			[stackValues]: "minmax(0, 1fr)",
 		},
 		alignItems: "center",
-		gap: "8px",
+		gap: spacing.s8,
 		width: "100%",
-		paddingBlock: "12px",
+		paddingBlock: spacing.s12,
 		paddingInlineEnd: {
 			default: "48px",
 			[stackValues]: 0,
@@ -303,14 +304,14 @@ export const styles = stylex.create({
 		},
 	},
 	pairs: {
-		marginBlockStart: "12px",
+		marginBlockStart: spacing.s12,
 		borderBlockStartWidth: "1px",
 		borderBlockStartStyle: "solid",
 		borderBlockStartColor: colors.divider,
 		fontSize: "14px",
 	},
 	pairsSummary: {
-		paddingBlockStart: "16px",
+		paddingBlockStart: spacing.s16,
 		color: {
 			default: null,
 			":hover": {
@@ -322,7 +323,7 @@ export const styles = stylex.create({
 	},
 	pairList: {
 		display: "grid",
-		gap: "8px",
+		gap: spacing.s8,
 		marginBlock: "14px 0",
 		padding: 0,
 		listStyle: "none",
@@ -331,7 +332,7 @@ export const styles = stylex.create({
 		display: "flex",
 		flexWrap: "wrap",
 		justifyContent: "space-between",
-		gap: "8px",
+		gap: spacing.s8,
 		color: colors.contentSecondary,
 		fontFamily: fonts.mono,
 		fontSize: "12px",

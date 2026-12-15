@@ -4,6 +4,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { pages } from "$/lib/pages";
 import { control, focus } from "$/styles/shared.styles";
+import Spacing from "./spacing.astro";
 import { styles } from "./guide.styles";
 
 interface Props {
@@ -57,18 +58,7 @@ const samples = [
 		</p>
 	</>
 )}
-{slug === "spacing" && (
-	<div>
-		{[4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96].map((size) => (
-			<div {...stylex.attrs(styles.row, styles.spaceRow)}>
-				<code {...stylex.attrs(styles.code, styles.label)}>{size} px</code>
-				<span {...stylex.attrs(styles.spaceBar(`${size}px`))}></span>
-				<code {...stylex.attrs(styles.code, styles.end)}>{size / 16} rem</code>
-			</div>
-		))}
-		<p {...stylex.attrs(styles.note)}>The rem values assume a root font size of 16 px.</p>
-	</div>
-)}
+{slug === "spacing" && <Spacing />}
 {slug === "brand" && (
 	<>
 		<div {...stylex.attrs(styles.card, styles.lockup)}>

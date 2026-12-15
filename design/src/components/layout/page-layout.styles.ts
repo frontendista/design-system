@@ -1,3 +1,4 @@
+import { spacing } from "@frontendista/design-system/spacing.stylex";
 import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
@@ -249,7 +250,7 @@ export const styles = stylex.create({
 			default: "flex",
 			[media.narrow]: "none",
 		},
-		marginInlineStart: "16px",
+		marginInlineStart: spacing.s16,
 	},
 	split: {
 		display: {
@@ -345,7 +346,7 @@ export const styles = stylex.create({
 		},
 		marginBlock: "1px",
 		paddingBlock: 0,
-		paddingInline: "12px",
+		paddingInline: spacing.s12,
 		borderRadius: "7px",
 		backgroundColor: {
 			default: null,
@@ -388,7 +389,7 @@ export const styles = stylex.create({
 			default: "none",
 			[media.narrow]: "flex",
 		},
-		marginBlockStart: "24px",
+		marginBlockStart: spacing.s24,
 	},
 	main: {
 		minWidth: 0,
@@ -416,8 +417,8 @@ export const styles = stylex.create({
 		flexWrap: "wrap",
 		display: "flex",
 		alignItems: "center",
-		gap: "10px",
-		marginBlockEnd: "20px",
+		gap: spacing.s8,
+		marginBlockEnd: spacing.s20,
 		color: colors.contentSecondary,
 		fontSize: "14px",
 	},
@@ -429,7 +430,7 @@ export const styles = stylex.create({
 		flexWrap: "wrap",
 		alignItems: "center",
 		overflowWrap: "anywhere",
-		rowGap: "8px",
+		rowGap: spacing.s8,
 	},
 	dot: {
 		color: colors.accent,
@@ -440,7 +441,7 @@ export const styles = stylex.create({
 			[media.tiny]: "8px",
 		},
 		paddingBlock: "5px",
-		paddingInline: "8px",
+		paddingInline: spacing.s8,
 		borderRadius: "6px",
 		backgroundColor: colors.surfaceHover,
 		color: colors.contentSecondary,
@@ -465,10 +466,10 @@ export const styles = stylex.create({
 	pagination: {
 		display: "flex",
 		marginBlockStart: {
-			default: "48px",
-			[media.narrow]: "32px",
+			default: spacing.s48,
+			[media.narrow]: spacing.s32,
 		},
-		paddingBlockStart: "24px",
+		paddingBlockStart: spacing.s24,
 		borderBlockStartWidth: "1px",
 		borderBlockStartStyle: "solid",
 		borderBlockStartColor: colors.divider,
@@ -479,8 +480,8 @@ export const styles = stylex.create({
 	},
 	paginationLink: {
 		display: "grid",
-		gap: "3px",
-		paddingBlock: "6px",
+		gap: spacing.s4,
+		paddingBlock: spacing.s6,
 		color: {
 			default: "inherit",
 			":hover": {

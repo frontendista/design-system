@@ -175,7 +175,7 @@ const tool = [control.reset, styles.tool, focus.ring];
 						<h1 {...stylex.attrs(styles.heading, slug ? typography.title : typography.display)}>
 							{slug ? title : site.name}
 							{!slug && <span {...stylex.attrs(styles.dot)}>.</span>}
-							{slug && slug !== "colors" && slug !== "typography" && page && (
+							{slug && slug !== "colors" && slug !== "typography" && slug !== "spacing" && page && (
 								<span {...stylex.attrs(styles.previewBadge)}>Preview</span>
 							)}
 						</h1>

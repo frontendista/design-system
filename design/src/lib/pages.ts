@@ -30,7 +30,8 @@ export const sections = [
 				slug: "spacing",
 				name: "Spacing",
 				showDescription: true,
-				description: "A four-pixel grid for the space inside and between elements.",
+				description:
+					"Use a 4 px grid for layout. Keep related items close together and leave more space between groups.",
 			},
 		],
 	},

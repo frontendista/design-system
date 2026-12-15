@@ -428,20 +428,58 @@ explain the evidence and its limits.
 
 ### Base unit
 
-_The smallest spacing step, for example 4px._
-
-TODO: Missing
+Use a **4 px grid** for gaps and padding. One step is `0.25rem`. It scales with the root font size.
+All [type roles](#type-scale) have line heights on this grid.
+Use `0` for touching edges. Choose borders, corner radii and control sizes separately.
 
 ### Spacing scale
 
-_The set of spacing values._
+The number in each [token](src/tokens/spacing.stylex.ts) gives its size in CSS pixels at a 16 px root.
+Start with the relationship between the items.
 
-TODO: Missing
+| Token         |  rem | Example                                             |
+| ------------- | ---: | --------------------------------------------------- |
+| `spacing.s4`  | 0.25 | A name and its caption                              |
+| `spacing.s8`  |  0.5 | A label and its field, or an icon and its text      |
+| `spacing.s12` | 0.75 | Horizontal padding in a field                       |
+| `spacing.s16` |    1 | Gap between fields or padding in a small card       |
+| `spacing.s20` | 1.25 | Padding in a panel                                  |
+| `spacing.s24` |  1.5 | Gap between field groups or padding in a large card |
+| `spacing.s32` |    2 | Gap between subsections                             |
+| `spacing.s40` |  2.5 | Gap before a reference table                        |
+| `spacing.s48` |    3 | Gap between page sections                           |
+| `spacing.s64` |    4 | Gap between major sections on a wide page           |
+
+Two extra values are for **control padding only**.
+With a 20 px label line, use `spacing.s6` (0.375rem) above and below for a compact control or `spacing.s10` (0.625rem) for a standard control.
+This gives 32 or 40 px before borders. Let the control grow when the text wraps.
 
 ### Density
 
-Keep related labels, values and controls close together. Leave more space between groups.
-Align repeated fields so users can scan down a column. Keep controls easy to select by touch.
+Keep the gap within a group smaller than the gap between groups.
+For example, keep a label 8 px above its input. Leave 16 px between fields and 24 px before the next group.
+Let the parent set the gap. Give each component its own padding so adjacent margins do not add extra space.
+
+```ts
+import { spacing } from "@frontendista/design-system/spacing.stylex";
+import * as stylex from "@stylexjs/stylex";
+
+const styles = stylex.create({
+	field: { display: "grid", gap: spacing.s8 },
+	fields: { display: "grid", gap: spacing.s16 },
+	form: { display: "grid", gap: spacing.s24 },
+});
+```
+
+On narrow screens, reduce outer padding first. Try 16 px instead of 24 px.
+Keep repeated fields aligned. Let actions wrap before you reduce their touch areas.
+Check the layout at 320 CSS px and with text enlarged to 200%.
+
+### Basis for the scale
+
+[Research on grouping and spacing](research/spacing.md) supports using relative distance to show relationships.
+Carbon and Atlassian use small steps for details and larger steps for layout. Geist shows this pattern in its fieldsets.
+The grid and the two control sizes are Takt design choices.
 
 ## Shape
 

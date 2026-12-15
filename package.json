@@ -27,6 +27,7 @@
 			"default": "./src/styles/reset.css"
 		},
 		"./restore-theme": "./src/lib/restore-theme.ts",
+		"./spacing.stylex": "./src/tokens/spacing.stylex.ts",
 		"./theme.css": {
 			"types": "./src/styles/theme.css.d.ts",
 			"default": "./src/styles/theme.css"

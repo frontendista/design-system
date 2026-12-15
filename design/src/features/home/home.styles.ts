@@ -1,3 +1,4 @@
+import { spacing } from "@frontendista/design-system/spacing.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
@@ -11,8 +12,8 @@ export const styles = stylex.create({
 			[media.cards]: "1fr",
 		},
 		gap: {
-			default: "22px",
-			[media.medium]: "16px",
+			default: spacing.s24,
+			[media.medium]: spacing.s16,
 		},
 	},
 	tile: {
@@ -31,19 +32,19 @@ export const styles = stylex.create({
 	},
 	caption: {
 		paddingBlock: {
-			default: "21px 23px",
-			[media.medium]: "17px 19px",
+			default: spacing.s24,
+			[media.medium]: spacing.s16,
 		},
 		paddingInline: {
-			default: "24px",
-			[media.medium]: "18px",
+			default: spacing.s24,
+			[media.medium]: spacing.s16,
 		},
 		borderBlockStartWidth: "1px",
 		borderBlockStartStyle: "solid",
 		borderBlockStartColor: colors.divider,
 	},
 	text: {
-		marginBlockStart: "6px",
+		marginBlockStart: spacing.s4,
 		color: colors.contentSecondary,
 	},
 });
