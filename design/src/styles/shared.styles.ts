@@ -1,7 +1,6 @@
+import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
-
-import { fonts } from "./site.stylex";
 
 export const focus = stylex.create({
 	/** The keyboard focus outline of interactive elements. */

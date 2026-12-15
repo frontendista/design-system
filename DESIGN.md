@@ -378,21 +378,51 @@ All fonts use the [SIL Open Font License 1.1](src/fonts/OFL.txt).
 
 ### Type scale
 
-_The set of font sizes._
+Choose a role for the text. Choose the HTML heading level from the document structure.
+Use the same role for the same purpose across pages.
 
-TODO: Missing
+| Role      | Size / line height (px) | Weight | Letter spacing | Use                                      |
+| --------- | ----------------------: | -----: | -------------: | ---------------------------------------- |
+| `display` |                 48 / 56 |    600 |        -0.02em | Short opening title                      |
+| `title`   |                 36 / 44 |    600 |       -0.015em | Page title                               |
+| `section` |                 24 / 32 |    600 |         normal | Section heading                          |
+| `heading` |                 20 / 28 |    600 |         normal | Card or subsection heading               |
+| `lead`    |                 18 / 28 |    400 |         normal | Short introduction                       |
+| `body`    |                 16 / 24 |    400 |         normal | Paragraphs, instructions and text inputs |
+| `label`   |                 14 / 20 |    500 |         normal | Field names and controls                 |
+| `caption` |                 14 / 20 |    400 |         normal | Metadata and supporting text             |
+| `code`    |                 14 / 20 |    400 |         normal | Code, commands and identifiers in Mono   |
+
+The table assumes a 16 px root size. Keep the browser default.
+The [StyleX styles](src/tokens/typography.stylex.ts) use rem units and unitless line heights.
+Import the fonts once. Apply a complete style to each element.
+
+```tsx
+import "@frontendista/design-system/fonts.css";
+import { typography } from "@frontendista/design-system/typography.stylex";
+import * as stylex from "@stylexjs/stylex";
+
+<h2 {...stylex.props(typography.section)}>Team members</h2>;
+```
 
 ### Font weights
 
-_The font weights in use._
-
-TODO: Missing
+Use regular (400) for reading, medium (500) for controls and semibold (600) for headings.
+A label and a caption can share a baseline. The heavier label helps users find the control.
+Use `<strong>` for important words. Keep the surrounding text size.
 
 ### Line heights
 
-_The line heights for headings and body text._
+Start with `body` for reading. Limit long passages to about `60ch` and align them to the start of the line.
+Allow labels and headings to wrap. Let containers grow when users increase text size or spacing.
+Use tighter letter spacing only for the two largest titles.
 
-TODO: Missing
+### Basis for the scale
+
+Carbon uses IBM Plex at 16/24 for prose and 14/20 for code. Geist groups the properties of each text role.
+Takt uses these conventions and keeps default line heights on a four-pixel grid.
+The heading steps and tracking are design choices. The [reading studies and system comparison](research/typography.md)
+explain the evidence and its limits.
 
 ## Spacing
 

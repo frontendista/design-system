@@ -1,7 +1,7 @@
 ---
+import { typography } from "@frontendista/design-system/typography.stylex";
 import * as stylex from "@stylexjs/stylex";
 
-import { site } from "$/config/site";
 import { pages } from "$/lib/pages";
 import { control, focus } from "$/styles/shared.styles";
 import { styles } from "./guide.styles";
@@ -11,41 +11,49 @@ interface Props {
 }
 
 const { slug } = Astro.props;
-const typeStyles = [
-	["Display", 56, 64, site.name],
-	["Heading 1", 40, 48, "Foundations"],
-	["Heading 2", 28, 36, "Component library"],
-	["Body", 16, 24, "A small change to the details can make a big difference."],
-	["Caption", 14, 20, "Last updated today"],
-	["Code", 14, 20, "colors.accentContent"],
+const samples = [
+	["display", 48, 56, 600, "Takt", "Short opening titles"],
+	["title", 36, 44, 600, "Project settings", "Page titles"],
+	["section", 24, 32, 600, "Team members", "Section headings"],
+	["heading", 20, 28, 600, "Pending invitations", "Cards and subsections"],
+	["lead", 18, 28, 400, "Invite your team to review changes before you publish.", "Introductions"],
+	[
+		"body",
+		16,
+		24,
+		400,
+		"Each member receives a link by email. The link expires after seven days. You can send a new invitation at any time.",
+		"Paragraphs and instructions",
+	],
+	["label", 14, 20, 500, "Send invitation", "Controls and field names"],
+	["caption", 14, 20, 400, "Last edited by Pavel Sušický", "Supporting details"],
+	["code", 14, 20, 400, "colors.accentContent", "Code and identifiers"],
 ] as const;
 ---
 
 {slug === "typography" && (
 	<>
-		<div>
-			{typeStyles.map(([label, size, leading, sample], index) => (
+		<dl>
+			{samples.map(([name, size, line, weight, sample, use]) => (
 				<div {...stylex.attrs(styles.row, styles.typeRow)}>
-					<div {...stylex.attrs(styles.typeLabel)}>
-						{label}
-						<code {...stylex.attrs(styles.code, styles.typeSize)}>
-							{size} / {leading} px
-						</code>
-					</div>
-					<span
-						{...stylex.attrs(
-							styles.typeSample(`${size}px`, leading / size),
-							index < 3 && styles.typeHeading,
-							index === typeStyles.length - 1 && styles.typeCode,
-						)}
-					>
-						{sample}
-					</span>
+					<dt {...stylex.attrs(styles.typeLabel)}>
+						<code {...stylex.attrs(typography.code)}>{name}</code>
+						<span {...stylex.attrs(typography.caption, styles.detail)}>
+							{size}/{line} px · {weight}
+						</span>
+					</dt>
+					<dd {...stylex.attrs(styles.example)}>
+						<p data-type={name} {...stylex.attrs(typography[name])}>
+							{sample}
+						</p>
+						<p {...stylex.attrs(typography.caption, styles.detail)}>{use}</p>
+					</dd>
 				</div>
 			))}
-		</div>
+		</dl>
 		<p {...stylex.attrs(styles.note)}>
-			Each pair gives the font size followed by the line height in pixels.
+			Each row shows the font size, line height and weight at a 16 px root size. Use IBM Plex Sans
+			for text and IBM Plex Mono for code.
 		</p>
 	</>
 )}
@@ -94,8 +102,8 @@ const typeStyles = [
 						focus.ring,
 					)}
 				>
-					<h2 {...stylex.attrs(styles.catalogName)}>{item.name}</h2>
-					<p {...stylex.attrs(styles.catalogText)}>{item.description}</p>
+					<h2 {...stylex.attrs(typography.heading)}>{item.name}</h2>
+					<p {...stylex.attrs(typography.body, styles.catalogText)}>{item.description}</p>
 				</a>
 			))}
 	</div>

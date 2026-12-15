@@ -22,8 +22,9 @@ export const sections = [
 			{
 				slug: "typography",
 				name: "Typography",
+				showDescription: true,
 				description:
-					"The type scale pairs each font size with a line height for headings, body text, captions and code.",
+					"Choose a style by its purpose. Each style sets the typeface, size, line height, weight and letter spacing.",
 			},
 			{
 				slug: "spacing",

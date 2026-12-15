@@ -1,7 +1,8 @@
+import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
-import { fonts, media } from "$/styles/site.stylex";
+import { media } from "$/styles/site.stylex";
 
 /** Type rows stack the label above the sample. */
 const stacked = "@media (max-width: 680px)";
@@ -36,34 +37,26 @@ export const styles = stylex.create({
 		},
 	},
 	typeLabel: {
-		display: {
-			default: null,
-			[stacked]: "flex",
+		display: "flex",
+		flexDirection: {
+			default: "column",
+			[stacked]: "row",
 		},
-		justifyContent: {
-			default: null,
-			[stacked]: "space-between",
-		},
+		flexWrap: "wrap",
+		gap: "4px 16px",
 		minWidth: "145px",
 		marginBlockEnd: {
 			default: null,
 			[stacked]: "12px",
 		},
 	},
-	typeSize: {
-		display: "block",
-		marginBlockStart: "3px",
-	},
-	typeSample: (size: string, lineHeight: number) => ({
-		fontSize: {
-			default: size,
-			[stacked]: `min(${size}, 10vw)`,
-		},
-		lineHeight,
-	}),
-	typeHeading: {
-		fontWeight: 600,
-		letterSpacing: "-0.04em",
+	detail: { color: colors.contentSecondary },
+	example: {
+		minWidth: 0,
+		maxWidth: "60ch",
+		gridTemplateColumns: "minmax(0, 1fr)",
+		display: "grid",
+		gap: "6px",
 	},
 	typeCode: {
 		fontFamily: fonts.mono,
@@ -146,13 +139,8 @@ export const styles = stylex.create({
 	catalogItem: {
 		padding: "22px",
 	},
-	catalogName: {
-		fontSize: "19px",
-		letterSpacing: "-0.025em",
-	},
 	catalogText: {
 		marginBlockStart: "14px",
 		color: colors.contentSecondary,
-		fontSize: "15px",
 	},
 });

@@ -1,4 +1,5 @@
 ---
+import { typography } from "@frontendista/design-system/typography.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { focus, marker } from "$/styles/shared.styles";
 import { styles } from "./guide.styles";
@@ -28,13 +29,13 @@ const samples = [
 <div {...stylex.attrs(font.grid)}>
 	{variants.map(([name, description, variant]) => (
 		<section {...stylex.attrs(styles.card, font.card)}>
-			<h2 {...stylex.attrs(font.label)}>IBM Plex {name}</h2>
+			<h2 {...stylex.attrs(typography.heading)}>IBM Plex {name}</h2>
 			<p {...stylex.attrs(font.specimen, variant)}>Takt 2026</p>
 			<p {...stylex.attrs(font.detail)}>{description}</p>
 		</section>
 	))}
 </div>
-<h2 {...stylex.attrs(font.heading)}>Writing systems and math</h2>
+<h2 {...stylex.attrs(font.heading, typography.section)}>Writing systems and math</h2>
 <div {...stylex.attrs(font.list)}>
 	{samples.map(([label, family, lang, sample]) => (
 		<details {...stylex.attrs(marker, font.item)}>
@@ -48,7 +49,7 @@ const samples = [
 		</details>
 	))}
 </div>
-<h2 {...stylex.attrs(font.heading)}>Font files</h2>
+<h2 {...stylex.attrs(font.heading, typography.section)}>Font files</h2>
 <p {...stylex.attrs(font.detail)}>
 	Import{" "}
 	<code {...stylex.attrs(styles.code, font.path)}>@frontendista/design-system/fonts.css</code> for

@@ -1,4 +1,5 @@
 ---
+import { typography } from "@frontendista/design-system/typography.stylex";
 import * as stylex from "@stylexjs/stylex";
 
 import { isIndexable } from "$/config/origin";
@@ -70,7 +71,7 @@ const tool = [control.reset, styles.tool, focus.ring];
 			document.documentElement.dataset.theme = theme;
 		</script>
 	</head>
-	<body>
+	<body {...stylex.attrs(typography.body)}>
 		<a href="#main" {...stylex.attrs(styles.skipLink, focus.ring)}>
 			Skip to content
 		</a>
@@ -92,7 +93,7 @@ const tool = [control.reset, styles.tool, focus.ring];
 					{...stylex.attrs(control.plainLink, styles.brand, focus.ring)}
 				>
 					<img src="/icon.svg" width="30" height="30" alt="" {...stylex.attrs(styles.brandImage)} />
-					frontendista
+					<span {...stylex.attrs(styles.brandName)}>frontendista</span>
 				</a>
 				<span {...stylex.attrs(styles.slash)}></span>
 				<a href="/" {...stylex.attrs(control.plainLink, styles.product, focus.ring)}>
@@ -133,7 +134,7 @@ const tool = [control.reset, styles.tool, focus.ring];
 				<nav aria-label="Documentation">
 					{sections.map((section, sectionIndex) => (
 						<section {...stylex.attrs(sectionIndex > 0 && styles.sidebarSection)}>
-							<h2 {...stylex.attrs(styles.sidebarHeading)}>{section.title}</h2>
+							<h2 {...stylex.attrs(styles.sidebarHeading, typography.label)}>{section.title}</h2>
 							{section.items.map((item) => {
 								const current = slug === item.slug;
 								return (
@@ -171,15 +172,15 @@ const tool = [control.reset, styles.tool, focus.ring];
 								{page.name}
 							</div>
 						)}
-						<h1 {...stylex.attrs(styles.heading, Boolean(slug && page) && styles.pageHeading)}>
+						<h1 {...stylex.attrs(styles.heading, slug ? typography.title : typography.display)}>
 							{slug ? title : site.name}
 							{!slug && <span {...stylex.attrs(styles.dot)}>.</span>}
-							{slug && slug !== "colors" && page && (
+							{slug && slug !== "colors" && slug !== "typography" && page && (
 								<span {...stylex.attrs(styles.previewBadge)}>Preview</span>
 							)}
 						</h1>
 						{page?.showDescription && (
-							<p {...stylex.attrs(styles.description)}>{page.description}</p>
+							<p {...stylex.attrs(styles.description, typography.lead)}>{page.description}</p>
 						)}
 					</div>
 					<slot />

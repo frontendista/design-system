@@ -32,7 +32,8 @@
 			"default": "./src/styles/theme.css"
 		},
 		"./theme": "./src/lib/theme.ts",
-		"./tokens.stylex": "./src/tokens/tokens.stylex.ts"
+		"./tokens.stylex": "./src/tokens/tokens.stylex.ts",
+		"./typography.stylex": "./src/tokens/typography.stylex.ts"
 	},
 	"scripts": {
 		"color": "node scripts/color.mjs",

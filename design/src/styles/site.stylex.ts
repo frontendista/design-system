@@ -18,11 +18,6 @@ export const media = stylex.defineConsts({
 	tiny: "@media (max-width: 360px)",
 });
 
-export const fonts = stylex.defineConsts({
-	sans: '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif',
-	mono: '"IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace',
-});
-
 /** The sizes of the page frame. They change with the width of the viewport. */
 export const frame = stylex.defineVars({
 	/** The height of the header. */

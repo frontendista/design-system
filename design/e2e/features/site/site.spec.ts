@@ -19,6 +19,66 @@ test("the typography guide loads IBM Plex Sans and Mono", async ({ page }) => {
 	expect(loaded).toEqual(expect.arrayContaining(["IBM Plex Sans", "IBM Plex Mono"]));
 });
 
+test("type samples match their labels and scale with the root size", async ({ page }) => {
+	await page.goto("/typography");
+	await expectNoAxeViolations(page);
+	const samples = page.locator("[data-type]");
+	await expect(samples).toHaveCount(9);
+	for (const scale of [1, 2]) {
+		await page.evaluate((factor) => {
+			document.documentElement.style.fontSize = factor * 100 + "%";
+		}, scale);
+		const metrics = await samples.evaluateAll(
+			(elements, factor) =>
+				elements.map((element) => {
+					const style = getComputedStyle(element);
+					const size = Number.parseFloat(style.fontSize) / factor;
+					const line = Math.round(Number.parseFloat(style.lineHeight) / factor);
+					return {
+						label: element
+							.closest("dd")
+							?.previousElementSibling?.querySelector("span")
+							?.textContent?.trim(),
+						rendered: `${size}/${line} px · ${style.fontWeight}`,
+					};
+				}),
+			scale,
+		);
+		for (const metric of metrics) {
+			expect(metric.rendered).toBe(metric.label);
+		}
+	}
+});
+
+test("type samples reflow at 320 CSS pixels", async ({ page }) => {
+	await page.setViewportSize({
+		width: 320,
+		height: 800,
+	});
+	await page.goto("/typography");
+	await page.evaluate(() => document.fonts.ready);
+	const width = () => page.evaluate(() => document.documentElement.scrollWidth);
+	expect(await width()).toBe(320);
+	await page.evaluate(() => {
+		document.documentElement.style.fontSize = "200%";
+	});
+	expect(await width()).toBe(320);
+	await page.evaluate(() => {
+		document.documentElement.style.removeProperty("font-size");
+		for (const element of document.querySelectorAll("body, body *")) {
+			if (element instanceof HTMLElement) {
+				element.style.lineHeight = "1.5";
+				element.style.letterSpacing = "0.12em";
+				element.style.wordSpacing = "0.16em";
+				if (element instanceof HTMLParagraphElement) {
+					element.style.marginBlockEnd = "2em";
+				}
+			}
+		}
+	});
+	expect(await width()).toBe(320);
+});
+
 test("follow the introduction, switch themes and inspect a swatch", async ({ page, context }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await page.emulateMedia({ colorScheme: "dark" });

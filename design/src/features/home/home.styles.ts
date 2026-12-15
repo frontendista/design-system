@@ -42,20 +42,8 @@ export const styles = stylex.create({
 		borderBlockStartStyle: "solid",
 		borderBlockStartColor: colors.divider,
 	},
-	title: {
-		fontSize: "21px",
-		fontWeight: 600,
-		letterSpacing: "-0.034em",
-		lineHeight: 1.3,
-	},
 	text: {
 		marginBlockStart: "6px",
 		color: colors.contentSecondary,
-		fontSize: {
-			default: "15px",
-			[media.medium]: "14px",
-		},
-		letterSpacing: "-0.012em",
-		lineHeight: 1.5,
 	},
 });

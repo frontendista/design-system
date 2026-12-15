@@ -1,7 +1,8 @@
+import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
-import { fonts, frame, media, root } from "$/styles/site.stylex";
+import { frame, media, root } from "$/styles/site.stylex";
 
 export const styles = stylex.create({
 	/** The theme comes from `data-theme` (`@frontendista/design-system/theme.css`). */
@@ -141,11 +142,16 @@ export const styles = stylex.create({
 		fontSize: {
 			default: "23px",
 			[media.narrow]: "21px",
-			[media.small]: "18px",
 		},
 		fontWeight: 700,
 		letterSpacing: "-0.06em",
 		lineHeight: 1,
+	},
+	brandName: {
+		display: {
+			default: null,
+			[media.small]: "none",
+		},
 	},
 	brandImage: {
 		width: {
@@ -329,9 +335,6 @@ export const styles = stylex.create({
 	sidebarHeading: {
 		marginBlock: "0 10px",
 		marginInline: "12px 0",
-		fontSize: "14px",
-		fontWeight: 600,
-		letterSpacing: "-0.015em",
 	},
 	sidebarLink: {
 		display: "flex",
@@ -410,6 +413,7 @@ export const styles = stylex.create({
 		},
 	},
 	breadcrumb: {
+		flexWrap: "wrap",
 		display: "flex",
 		alignItems: "center",
 		gap: "10px",
@@ -424,20 +428,8 @@ export const styles = stylex.create({
 		display: "flex",
 		flexWrap: "wrap",
 		alignItems: "center",
-		fontSize: {
-			default: "clamp(44px, 4.35vw, 68px)",
-			[media.tiny]: "11.5vw",
-		},
-		fontWeight: 600,
-		letterSpacing: "-0.052em",
-		lineHeight: 1.08,
-	},
-	/** The heading of a page below the home page. */
-	pageHeading: {
-		fontSize: {
-			default: "clamp(38px, 3.8vw, 56px)",
-			[media.tiny]: "10vw",
-		},
+		overflowWrap: "anywhere",
+		rowGap: "8px",
 	},
 	dot: {
 		color: colors.accent,
@@ -467,9 +459,7 @@ export const styles = stylex.create({
 			[media.narrow]: "12px",
 		},
 		color: colors.contentSecondary,
-		fontSize: "clamp(17px, 1.35vw, 21px)",
-		letterSpacing: "-0.018em",
-		lineHeight: 1.5,
+		maxWidth: "60ch",
 		textWrap: "pretty",
 	},
 	pagination: {

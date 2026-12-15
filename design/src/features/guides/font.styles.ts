@@ -1,6 +1,7 @@
+import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { fonts, media } from "$/styles/site.stylex";
+import { media } from "$/styles/site.stylex";
 
 export const font = stylex.create({
 	grid: {
@@ -15,10 +16,6 @@ export const font = stylex.create({
 		containerType: "inline-size",
 		padding: "clamp(18px, 2.2vw, 30px)",
 	},
-	label: {
-		fontSize: "16px",
-		fontWeight: 600,
-	},
 	specimen: {
 		fontSize: "clamp(30px, 15cqi, 56px)",
 		lineHeight: 1.4,
@@ -31,8 +28,6 @@ export const font = stylex.create({
 	heading: {
 		marginBlockStart: "42px",
 		marginBlockEnd: "10px",
-		fontSize: "24px",
-		letterSpacing: "-0.025em",
 	},
 	detail: {
 		color: colors.contentSecondary,

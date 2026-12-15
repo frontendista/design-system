@@ -1,7 +1,8 @@
+import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
-import { fonts, media } from "$/styles/site.stylex";
+import { media } from "$/styles/site.stylex";
 
 /** The color reference is narrow: a phone, or a tablet with the sidebar. */
 const narrow = "@container (max-width: 600px)";
