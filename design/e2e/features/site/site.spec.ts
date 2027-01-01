@@ -203,11 +203,18 @@ test("the header and brand page follow the selected theme", async ({ page }) => 
 		const ink = theme === "light" ? "black" : "white";
 		const logo = page.locator(`img[src="/brand/logo-${ink}.svg"]:visible`);
 		await expect(logo).toHaveCount(2);
+		await expect(page.locator(`main img[src="/brand/logo-on-${theme}.svg"]:visible`)).toHaveCount(
+			1,
+		);
+		await expect(page.locator("header img:visible")).toHaveCount(1);
 		for (const asset of ["symbol", "app-icon", "favicon", "construction"]) {
-			const file = asset === "construction" && ink === "black" ? asset : asset + "-" + ink;
-			await expect(page.locator(`main img[src="/brand/${file}.svg"]:visible`)).toHaveCount(
-				asset === "favicon" ? 3 : 1,
-			);
+			const mono = asset === "construction" && ink === "black" ? asset : asset + "-" + ink;
+			const gradient = asset === "construction" ? "construction-color" : asset;
+			for (const file of [mono, gradient]) {
+				await expect(page.locator(`main img[src="/brand/${file}.svg"]:visible`)).toHaveCount(
+					asset === "favicon" ? 3 : 1,
+				);
+			}
 		}
 		await expectNoAxeViolations(page);
 	}
@@ -216,6 +223,7 @@ test("the header and brand page follow the selected theme", async ({ page }) => 
 		height: 640,
 	});
 	await expect(page.locator('header img[src="/brand/symbol-white.svg"]')).toBeVisible();
+	await expect(page.locator('main img[src="/brand/logo-on-dark.svg"]')).toBeVisible();
 	await page.locator("#theme").click();
 	await expect(page.locator('header img[src="/brand/symbol-black.svg"]')).toBeVisible();
 	await expect(page.locator('header img[alt="frontendista"]:visible')).toHaveCount(0);
@@ -228,6 +236,10 @@ test("the favicon keeps the sun separate from the band at small sizes", async ({
 		.locator('main img[src^="/brand/favicon-"]:visible')
 		.evaluateAll((images) => images.map((image) => image.clientWidth));
 	expect(sizes).toEqual([16, 32, 48]);
+	const gradientSizes = await page
+		.locator('main img[src="/brand/favicon.svg"]:visible')
+		.evaluateAll((images) => images.map((image) => image.clientWidth));
+	expect(gradientSizes).toEqual(sizes);
 
 	// Check both monochrome variants and the optional gradient download.
 	const samples = await page.locator('main a[download][href^="/brand/favicon"]').evaluateAll(

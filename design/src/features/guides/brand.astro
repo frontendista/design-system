@@ -39,7 +39,7 @@ const assets = [
 <div {...stylex.attrs(styles.grid)}>
 	{assets.map(({ id, name, description }) => {
 		const full = id === "logo";
-		const gradient = id === "construction" ? "construction-color" : id;
+		const color = id === "construction" ? "construction-color" : id;
 		const downloads = [
 			["Black", id === "construction" ? id : id + "-black"],
 			["White", id + "-white"],
@@ -48,24 +48,38 @@ const assets = [
 						["Gradient on light", "logo-on-light"],
 						["Gradient on dark", "logo-on-dark"],
 					]
-				: [["Gradient", gradient]]),
+				: [["Gradient", color]]),
 		] as const;
 		return (
 			<section {...stylex.attrs(guide.card, styles.asset, full && styles.full)}>
-				<div {...stylex.attrs(styles.preview)}>
-					{full ? (
-						<div {...stylex.attrs(styles.logo)}>
-							<Logo />
-						</div>
-					) : id === "favicon" ? (
-						[16, 32, 48].map((size) => <Logo asset="favicon" size={size} />)
-					) : (
-						<Logo
-							asset={id}
-							size={id === "app-icon" ? 100 : 128}
-							imageStyle={id === "app-icon" && styles.tile}
-						/>
-					)}
+				<div {...stylex.attrs(styles.preview, full && styles.logoPair)}>
+					{["Monochrome", "Gradient"].map((variant) => {
+						const gradient = variant === "Gradient";
+						return (
+							<div
+								role="img"
+								aria-label={`${variant} ${name.toLowerCase()}`}
+								{...stylex.attrs(styles.sample)}
+							>
+								{full ? (
+									<div {...stylex.attrs(styles.logo)}>
+										<Logo gradient={gradient} />
+									</div>
+								) : id === "favicon" ? (
+									[16, 32, 48].map((size) => (
+										<Logo asset="favicon" size={size} gradient={gradient} />
+									))
+								) : (
+									<Logo
+										asset={id}
+										gradient={gradient}
+										size={id === "app-icon" ? 100 : 128}
+										imageStyle={id === "app-icon" && styles.tile}
+									/>
+								)}
+							</div>
+						);
+					})}
 				</div>
 				<div {...stylex.attrs(styles.caption)}>
 					<h2 {...stylex.attrs(typography.heading)}>{name}</h2>

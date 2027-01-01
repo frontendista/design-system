@@ -5,27 +5,41 @@ import { theme } from "$/styles/shared.styles";
 interface Props {
 	asset?: "logo" | "symbol" | "favicon" | "app-icon" | "construction";
 	size?: number;
+	gradient?: boolean;
 	imageStyle?: stylex.StyleXStyles;
 }
 
-const { asset = "logo", size = 128, imageStyle } = Astro.props;
+const { asset = "logo", size = 128, gradient = false, imageStyle } = Astro.props;
 const width = asset === "logo" ? 511 : size;
 const height = asset === "logo" ? 120 : size;
 const alt = asset === "logo" ? "frontendista" : "";
 const black = asset === "construction" ? asset : asset + "-black";
+const color = asset === "construction" ? "construction-color" : asset;
 ---
 
-<img
-	src={`/brand/${black}.svg`}
-	alt={alt}
-	width={width}
-	height={height}
-	{...stylex.attrs(imageStyle, theme.light)}
-/>
-<img
-	src={`/brand/${asset}-white.svg`}
-	alt={alt}
-	width={width}
-	height={height}
-	{...stylex.attrs(imageStyle, theme.dark)}
-/>
+{gradient && asset !== "logo" ? (
+	<img
+		src={`/brand/${color}.svg`}
+		alt={alt}
+		width={width}
+		height={height}
+		{...stylex.attrs(imageStyle)}
+	/>
+) : (
+	<>
+		<img
+			src={`/brand/${gradient ? "logo-on-light" : black}.svg`}
+			alt={alt}
+			width={width}
+			height={height}
+			{...stylex.attrs(imageStyle, theme.light)}
+		/>
+		<img
+			src={`/brand/${gradient ? "logo-on-dark" : asset + "-white"}.svg`}
+			alt={alt}
+			width={width}
+			height={height}
+			{...stylex.attrs(imageStyle, theme.dark)}
+		/>
+	</>
+)}
