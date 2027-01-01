@@ -256,13 +256,17 @@ test("the favicon keeps the sun separate from the band at small sizes", async ({
 						const context = canvas.getContext("2d");
 						if (!context) throw new Error("Cannot measure the favicon");
 						context.drawImage(image, 0, 0, size, size);
+						const corner = context.getImageData(0, 0, 1, 1).data[3];
 						// The middle row crosses the band on both sides of the sun.
 						const row = size / 2;
 						const pixels = context.getImageData(0, row, size, 1).data;
+						// Only the black tile has white artwork. The gradient has black artwork.
+						const whiteArtwork = link.pathname.endsWith("favicon-black.svg");
 						const runs: number[] = [];
 						let width = 0;
-						for (let i = 3; i < pixels.length; i += 4) {
-							if ((pixels[i] ?? 0) >= 128) width += 1;
+						for (let i = 0; i < pixels.length; i += 4) {
+							const bright = Math.max(...pixels.slice(i, i + 3)) >= 128;
+							if (bright === whiteArtwork) width += 1;
 							else if (width > 0) {
 								runs.push(width);
 								width = 0;
@@ -272,6 +276,8 @@ test("the favicon keeps the sun separate from the band at small sizes", async ({
 						return {
 							size,
 							runs,
+							corner,
+							tile: pixels[3],
 						};
 					}),
 				),
@@ -279,11 +285,14 @@ test("the favicon keeps the sun separate from the band at small sizes", async ({
 		sizes,
 	);
 	expect(samples).toHaveLength(3 * sizes.length);
-	for (const { size, runs } of samples) {
+	for (const { size, runs, corner, tile } of samples) {
+		expect(corner).toBeLessThan(128);
+		expect(tile).toBe(255);
 		expect(runs).toHaveLength(3);
-		// The sun and band are 24 units wide. The angled arm spans 28 units horizontally.
+		// The 26-unit strokes use the original 93% scale and fit the tile at 80%.
+		const stroke = (size * 26 * 0.93 * 0.8) / 120;
 		for (const [index, width] of runs.entries()) {
-			const expected = (size * (index === 2 ? 28 : 24)) / 120;
+			const expected = index === 2 ? stroke / Math.cos((31 * Math.PI) / 180) : stroke;
 			expect(Math.abs(width - expected)).toBeLessThanOrEqual(1);
 		}
 	}

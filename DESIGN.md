@@ -75,20 +75,21 @@ The SVG files contain letter outlines. They work without an installed font.
 
 Use the full logo at a width of 128 px or more. At smaller widths, use the symbol alone.
 Leave clear space equal to the diameter of the sun around the full logo or symbol.
-Measure from the edge of the SVG box. On the original grid, this distance is about 24 units.
+Measure from the edge of the SVG box. On the 120-unit tile, this distance is about 19 units.
 
 ### Logomark / symbol
 
-The Gravity Well symbol has a band that curls around a small sun. Both ends are round.
+The Gravity Well symbol includes a square tile with a corner radius of 14% of its width.
+A band with round ends curls around a small sun inside the tile.
 Use the [black symbol](brand/symbol-black.svg) on light surfaces and the
 [white symbol](brand/symbol-white.svg) on dark surfaces.
-The [gradient symbol](brand/symbol.svg) uses violet, magenta and warm colors.
+The [gradient symbol](brand/symbol.svg) uses a black band and sun on a violet, magenta and warm gradient.
 These colors belong to the artwork.
 Use the [semantic color roles](#choose-a-color-for-new-ui) for interface elements.
 
 Use the symbol at 24 px or larger. The [construction grid](brand/construction.svg)
-shows the 31° rotation on a 120 × 120 unit square. Keep the sun separate from
-the band. The same geometry applies at every size.
+shows the 31° rotation. Center the original 120-unit drawing at 80% scale on the
+120 × 120 unit tile. Keep the sun separate from the band at every size.
 
 ### Favicon
 
@@ -98,14 +99,15 @@ color scheme even when the page uses a different theme. Check at 16 px, 32 px an
 
 ### App icon
 
-Use the [black symbol on a white tile](brand/app-icon-black.svg) or the
-[white symbol on a black tile](brand/app-icon-white.svg). The rounded tile includes
-its own spacing. The design site uses the white symbol on black for the Apple touch icon.
+Use the [black tile](brand/app-icon-black.svg) or the [white tile](brand/app-icon-white.svg).
+The tile includes its own spacing. The Apple touch icon uses the black tile.
+Its background extends to the edges so the device can apply its corner mask.
 
 ### Logo variants
 
 Use black and white by default. Keep the gradient versions available for uses that call for color.
-The variant name gives the color of the symbol. All three favicons have transparent backgrounds.
+The variant name gives the color of the tile and the wordmark. The band and sun use
+the opposite color. The favicon includes the same tile as the full logo.
 
 | Asset             | Black                             | White                                 | Gradient                                                                          |
 | ----------------- | --------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------- |

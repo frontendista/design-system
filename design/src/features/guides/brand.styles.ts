@@ -52,13 +52,8 @@ export const styles = stylex.create({
 		gap: "clamp(8px, 4cqi, 20px)",
 	},
 	logo: { width: "min(80%, 440px)" },
-	// Keep the edge of a monochrome tile visible on a matching surface.
-	tile: {
-		borderRadius: "23.333%",
-		outlineColor: colors.divider,
-		outlineStyle: "solid",
-		outlineWidth: "1px",
-	},
+	// Reserve at least one sun diameter on both sides of the tile.
+	tile: { maxWidth: "75%" },
 	caption: {
 		display: "flex",
 		flexDirection: "column",

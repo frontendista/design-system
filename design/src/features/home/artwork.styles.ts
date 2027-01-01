@@ -35,7 +35,7 @@ export const styles = stylex.create({
 	},
 	construction: {
 		position: "absolute",
-		height: "100%",
+		height: "72%",
 		width: "auto",
 	},
 	collage: {

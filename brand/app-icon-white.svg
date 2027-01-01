@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 120 120">
 <title>frontendista · Gravity Well · app icon · white</title>
-<rect width="120" height="120" rx="28" fill="black"/>
-<g transform="translate(13 13.2) scale(.78)">
-<g fill="white">
-<g transform="translate(-4 3) scale(.93) rotate(31 60 60)"><path d="M61 11A13 13 0 0 1 61 37A24 24 0 1 0 85 61V16A13 13 0 0 1 111 16V61A50 50 0 1 1 61 11Z" fill-rule="evenodd" clip-rule="evenodd"/><circle cx="61" cy="61" r="13"/></g></g></g>
+<g fill="white"><rect width="120" height="120" rx="16.8"/></g>
+<g fill="black"><g transform="translate(12 12) scale(.8)"><g transform="translate(-4 3) scale(.93) rotate(31 60 60)"><path d="M61 11A13 13 0 0 1 61 37A24 24 0 1 0 85 61V16A13 13 0 0 1 111 16V61A50 50 0 1 1 61 11Z" fill-rule="evenodd" clip-rule="evenodd"/><circle cx="61" cy="61" r="13"/></g></g></g>
 </svg>

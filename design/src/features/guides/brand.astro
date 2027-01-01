@@ -21,7 +21,7 @@ const assets = [
 	{
 		id: "app-icon",
 		name: "App icon",
-		description: "The rounded tile includes its own spacing.",
+		description: "The tile includes its own spacing. The corner radius is 14% of the width.",
 	},
 	{
 		id: "favicon",
@@ -74,7 +74,7 @@ const assets = [
 										asset={id}
 										gradient={gradient}
 										size={id === "app-icon" ? 100 : 128}
-										imageStyle={id === "app-icon" && styles.tile}
+										imageStyle={styles.tile}
 									/>
 								)}
 							</div>
