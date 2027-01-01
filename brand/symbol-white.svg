@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 120 120">
-<title>frontendista · Daybreak · symbol · white</title>
+<title>frontendista · Gravity Well · symbol · white</title>
 <g fill="white">
-<g transform="translate(8 -1) skewX(-8)"><path d="M13 109V49A38 38 0 0 1 51 11H109A25 25 0 0 1 84 36H55A12 12 0 0 0 43 48H97Q97 68 77 68A34 34 0 0 0 43 102V109Z" fill-rule="evenodd" clip-rule="evenodd"/><circle cx="79" cy="96" r="15" transform="translate(-13.49 0) skewX(8)"/></g></g>
+<g transform="translate(-4 3) scale(.93) rotate(31 60 60)"><path d="M61 11A13 13 0 0 1 61 37A24 24 0 1 0 85 61V16A13 13 0 0 1 111 16V61A50 50 0 1 1 61 11Z" fill-rule="evenodd" clip-rule="evenodd"/><circle cx="61" cy="61" r="13"/></g></g>
 </svg>

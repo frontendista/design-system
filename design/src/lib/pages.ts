@@ -43,7 +43,7 @@ export const sections = [
 				name: "Brand assets",
 				showDescription: true,
 				description:
-					"Download the Daybreak logo and its variants as SVG files. Use the color version by default.",
+					"Download the Gravity Well logo and its variants as SVG files. Use the color version by default.",
 			},
 		],
 	},

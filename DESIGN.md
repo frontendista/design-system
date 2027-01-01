@@ -61,7 +61,7 @@ _How the brand writes: word choice, formality, and capitalization._
 
 ### Primary logo
 
-Use the **Daybreak** symbol with the lowercase **frontendista** wordmark.
+Use the **Gravity Well** symbol with the lowercase **frontendista** wordmark.
 Keep the same gradient in both themes. Use the [black wordmark on light surfaces](brand/logo-on-light.svg)
 and the [white wordmark on dark surfaces](brand/logo-on-dark.svg).
 
@@ -75,17 +75,17 @@ The SVG files contain letter outlines. They work without an installed font.
 
 Use the full logo at a width of 128 px or more. At smaller widths, use the symbol alone.
 Leave clear space equal to the diameter of the sun around the full logo or symbol.
-Measure from the edge of the SVG box. On the original grid, this distance is 30 units.
+Measure from the edge of the SVG box. On the original grid, this distance is about 24 units.
 
 ### Logomark / symbol
 
-The [Daybreak symbol](brand/symbol.svg) is a forward-leaning F. Its lower edge curves
-around a rising sun. The violet, magenta and warm gradients belong to the artwork.
+The [Gravity Well symbol](brand/symbol.svg) has a violet and magenta band that curls
+around a small sun. Both ends are round. The gradients belong to the artwork.
 Use the [semantic color roles](#choose-a-color-for-new-ui) for interface elements.
 
 Use the symbol at 24 px or larger. The [construction grid](brand/construction.svg)
-shows the 8° forward lean on a 120 × 120 unit square. Keep the sun circular and
-separate from the F. The same geometry applies at every size.
+shows the 31° rotation on a 120 × 120 unit square. Keep the sun separate from
+the band. The same geometry applies at every size.
 
 ### Favicon
 

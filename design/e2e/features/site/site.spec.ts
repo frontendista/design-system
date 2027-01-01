@@ -199,7 +199,7 @@ test("the header and brand page follow the selected theme", async ({ page }) => 
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("the favicon keeps the sun separate from the F at small sizes", async ({ page }) => {
+test("the favicon keeps the sun separate from the band at small sizes", async ({ page }) => {
 	await page.goto("/brand");
 	const samples = await page
 		.locator('main img[src="/brand/favicon.svg"]')
@@ -214,8 +214,8 @@ test("the favicon keeps the sun separate from the F at small sizes", async ({ pa
 					const context = canvas.getContext("2d");
 					if (!context) throw new Error("Cannot measure the favicon");
 					context.drawImage(image, 0, 0, size, size);
-					// A row through the center of the sun must cross the stem, a gap and the sun.
-					const row = Math.floor((size * 95) / 120);
+					// The middle row crosses the band on both sides of the sun.
+					const row = size / 2;
 					const pixels = context.getImageData(0, row, size, 1).data;
 					const runs: number[] = [];
 					let width = 0;
@@ -236,8 +236,12 @@ test("the favicon keeps the sun separate from the F at small sizes", async ({ pa
 		);
 	expect(samples.map(({ size }) => size)).toEqual([16, 32, 48]);
 	for (const { size, runs } of samples) {
-		expect(runs).toHaveLength(2);
-		for (const width of runs) expect(Math.abs(width - size / 4)).toBeLessThanOrEqual(1);
+		expect(runs).toHaveLength(3);
+		// The sun and band are 24 units wide. The angled arm spans 28 units horizontally.
+		for (const [index, width] of runs.entries()) {
+			const expected = (size * (index === 2 ? 28 : 24)) / 120;
+			expect(Math.abs(width - expected)).toBeLessThanOrEqual(1);
+		}
 	}
 });
 
@@ -256,7 +260,7 @@ test("every brand download matches its source SVG", async ({ page, request }) =>
 	}
 });
 
-test("download the Daybreak symbol and continue to the component index", async ({ page }) => {
+test("download the Gravity Well symbol and continue to the component index", async ({ page }) => {
 	await page.goto("/brand");
 	await expectNoAxeViolations(page);
 	const download = page.waitForEvent("download");
