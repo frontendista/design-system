@@ -4,6 +4,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { pages } from "$/lib/pages";
 import { control, focus } from "$/styles/shared.styles";
+import Brand from "./brand.astro";
 import Spacing from "./spacing.astro";
 import { styles } from "./guide.styles";
 
@@ -59,24 +60,7 @@ const samples = [
 	</>
 )}
 {slug === "spacing" && <Spacing />}
-{slug === "brand" && (
-	<>
-		<div {...stylex.attrs(styles.card, styles.lockup)}>
-			<img src="/icon.svg" width="72" height="72" alt="" {...stylex.attrs(styles.lockupSymbol)} />
-			frontendista
-		</div>
-		<a
-			href="/icon.svg"
-			download="frontendista-symbol-preview.svg"
-			{...stylex.attrs(control.plainLink, styles.action, focus.ring)}
-		>
-			Download symbol preview (SVG)
-		</a>
-		<p {...stylex.attrs(styles.note)}>
-			This is a draft mark for the design site. The wordmark uses IBM Plex Sans.
-		</p>
-	</>
-)}
+{slug === "brand" && <Brand />}
 {slug === "components" && (
 	<div {...stylex.attrs(styles.catalog)}>
 		{pages

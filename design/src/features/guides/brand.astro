@@ -1,0 +1,105 @@
+---
+import { typography } from "@frontendista/design-system/typography.stylex";
+import * as stylex from "@stylexjs/stylex";
+
+import Logo from "$/components/layout/logo.astro";
+import { focus } from "$/styles/shared.styles";
+import { styles } from "./brand.styles";
+import { styles as guide } from "./guide.styles";
+
+const assets = [
+	{
+		id: "logo",
+		name: "Full logo",
+		description: "Use at 128 px or wider. The wordmark uses IBM Plex Sans Bold.",
+	},
+	{
+		id: "symbol",
+		name: "Symbol",
+		description: "Use at 24 px or larger. Leave one center dot diameter of clear space.",
+	},
+	{
+		id: "app-icon",
+		name: "App icon",
+		description: "The rounded tile includes its own spacing.",
+	},
+	{
+		id: "favicon",
+		name: "Favicon",
+		description: "Use the tighter crop for browser tabs at 16 px and 32 px.",
+	},
+	{
+		id: "construction",
+		name: "Construction grid",
+		description: "The spiral and center dot rotate 35° on a 120 × 120 unit grid.",
+	},
+] as const;
+---
+
+<div {...stylex.attrs(styles.grid)}>
+	{assets.map(({ id, name, description }) => {
+		const full = id === "logo";
+		const color = id === "construction" ? "construction-color" : id;
+		const downloads = [
+			...(full
+				? [
+						["On light", "logo-on-light"],
+						["On dark", "logo-on-dark"],
+					]
+				: [["Color", color]]),
+			["Black", id === "construction" ? id : id + "-black"],
+			["White", id + "-white"],
+		] as const;
+		return (
+			<section {...stylex.attrs(guide.card, styles.asset, full && styles.full)}>
+				<div {...stylex.attrs(styles.preview)}>
+					{full ? (
+						<div {...stylex.attrs(styles.logo)}>
+							<Logo />
+						</div>
+					) : id === "favicon" ? (
+						[16, 32, 48].map((size) => (
+							<img src="/brand/favicon.svg" width={size} height={size} alt="" />
+						))
+					) : (
+						<img
+							src={`/brand/${color}.svg`}
+							alt=""
+							width={id === "app-icon" ? 100 : 128}
+							height={id === "app-icon" ? 100 : 128}
+						/>
+					)}
+				</div>
+				<div {...stylex.attrs(styles.caption)}>
+					<h2 {...stylex.attrs(typography.heading)}>{name}</h2>
+					<p {...stylex.attrs(typography.body, guide.detail)}>{description}</p>
+					<div {...stylex.attrs(styles.links)}>
+						{downloads.map(([label, file]) => (
+							<a
+								href={`/brand/${file}.svg`}
+								download={`frontendista-${file}.svg`}
+								aria-label={`${label} – Download ${name.toLowerCase()} SVG`}
+								{...stylex.attrs(typography.label, styles.download, focus.ring)}
+							>
+								{label}
+								<svg
+									aria-hidden="true"
+									width="14"
+									height="14"
+									viewBox="0 0 16 16"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M8 2v8m-3-3 3 3 3-3M2 11v3h12v-3" />
+								</svg>
+							</a>
+						))}
+					</div>
+				</div>
+			</section>
+		);
+	})}
+</div>

@@ -1,0 +1,19 @@
+---
+import * as stylex from "@stylexjs/stylex";
+import { theme } from "$/styles/shared.styles";
+---
+
+<img
+	src="/brand/logo-on-light.svg"
+	alt="frontendista"
+	width="511"
+	height="120"
+	{...stylex.attrs(theme.light)}
+/>
+<img
+	src="/brand/logo-on-dark.svg"
+	alt="frontendista"
+	width="511"
+	height="120"
+	{...stylex.attrs(theme.dark)}
+/>

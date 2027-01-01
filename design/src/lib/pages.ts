@@ -41,7 +41,9 @@ export const sections = [
 			{
 				slug: "brand",
 				name: "Brand assets",
-				description: "The frontendista logo combines a symbol and a wordmark.",
+				showDescription: true,
+				description:
+					"Download the frontendista logo and its variants as SVG files. Use the Pulsar gradient by default.",
 			},
 		],
 	},

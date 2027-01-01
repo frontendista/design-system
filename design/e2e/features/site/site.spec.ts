@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+
 import { test, expect } from "@playwright/test";
 import { expectNoAxeViolations } from "#e2e/axe";
 
@@ -175,12 +177,49 @@ test("navigate to the component index and try the tabs", async ({ page, isMobile
 	await expectNoAxeViolations(page);
 });
 
-test("download the draft brand and continue to the component index", async ({ page }) => {
+test("the header and brand page follow the selected theme", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/brand/favicon.svg");
+	await page.getByRole("link", { name: /^Brand assets The frontendista/ }).click();
+	await expect(page).toHaveURL("/brand");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brand assets");
+	for (const theme of ["light", "dark"]) {
+		if ((await page.locator("html").getAttribute("data-theme")) !== theme)
+			await page.locator("#theme").click();
+		const logo = page.locator(`img[src="/brand/logo-on-${theme}.svg"]:visible`);
+		await expect(logo).toHaveCount(2);
+		await expectNoAxeViolations(page);
+	}
+	await page.setViewportSize({
+		width: 320,
+		height: 640,
+	});
+	await expect(page.locator('header img[src="/brand/symbol.svg"]')).toBeVisible();
+	await expect(page.locator('header img[alt="frontendista"]:visible')).toHaveCount(0);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("every brand download matches its source SVG", async ({ page, request }) => {
+	await page.goto("/brand");
+	const links = await page
+		.locator("main a[download]")
+		.evaluateAll((items) => items.map((item) => item.getAttribute("href")));
+	const files = readdirSync("../brand").filter((file) => file.endsWith(".svg"));
+	expect(links).toHaveLength(files.length);
+	expect(links).toEqual(expect.arrayContaining(files.map((file) => "/brand/" + file)));
+	for (const file of files) {
+		const response = await request.get("/brand/" + file);
+		expect(response.ok(), file).toBe(true);
+		expect(await response.text(), file).toBe(readFileSync("../brand/" + file, "utf8"));
+	}
+});
+
+test("download the Pulsar symbol and continue to the component index", async ({ page }) => {
 	await page.goto("/brand");
 	await expectNoAxeViolations(page);
 	const download = page.waitForEvent("download");
-	await page.getByRole("link", { name: /Download symbol/ }).click();
-	expect((await download).suggestedFilename()).toBe("frontendista-symbol-preview.svg");
+	await page.getByRole("link", { name: "Color – Download symbol SVG" }).click();
+	expect((await download).suggestedFilename()).toBe("frontendista-symbol.svg");
 	await page
 		.getByRole("navigation", { name: "Adjacent pages" })
 		.getByRole("link", { name: "Next Components" })

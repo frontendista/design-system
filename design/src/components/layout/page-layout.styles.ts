@@ -3,7 +3,7 @@ import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
-import { frame, media, root } from "$/styles/site.stylex";
+import { frame, media } from "$/styles/site.stylex";
 
 export const styles = stylex.create({
 	/** The theme comes from `data-theme` (`@frontendista/design-system/theme.css`). */
@@ -135,33 +135,22 @@ export const styles = stylex.create({
 	},
 	brand: {
 		display: "flex",
-		alignItems: "center",
-		gap: {
-			default: "9px",
-			[media.narrow]: "7px",
-		},
-		fontSize: {
-			default: "23px",
-			[media.narrow]: "21px",
-		},
-		fontWeight: 700,
-		letterSpacing: "-0.06em",
-		lineHeight: 1,
+		flexShrink: 0,
 	},
-	brandName: {
+	brandLogo: {
 		display: {
-			default: null,
+			default: "block",
 			[media.small]: "none",
 		},
-	},
-	brandImage: {
 		width: {
-			default: "28px",
-			[media.narrow]: "24px",
+			default: "164px",
+			[media.narrow]: "136px",
 		},
-		height: {
-			default: "28px",
-			[media.narrow]: "24px",
+	},
+	brandSymbol: {
+		display: {
+			default: "none",
+			[media.small]: "block",
 		},
 	},
 	slash: {
@@ -265,18 +254,6 @@ export const styles = stylex.create({
 	},
 	themeButton: {
 		marginInlineEnd: "-7px",
-	},
-	lightLabel: {
-		display: {
-			default: "block",
-			[stylex.when.ancestor('[data-theme="light"]', root)]: "none",
-		},
-	},
-	darkLabel: {
-		display: {
-			default: "none",
-			[stylex.when.ancestor('[data-theme="light"]', root)]: "block",
-		},
 	},
 	shell: {
 		display: {

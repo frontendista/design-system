@@ -2,6 +2,23 @@ import { fonts } from "@frontendista/design-system/typography.stylex";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
+import { root } from "./site.stylex";
+
+// Use the saved site theme even when it differs from the browser preference.
+export const theme = stylex.create({
+	dark: {
+		display: {
+			default: "block",
+			[stylex.when.ancestor('[data-theme="light"]', root)]: "none",
+		},
+	},
+	light: {
+		display: {
+			default: "none",
+			[stylex.when.ancestor('[data-theme="light"]', root)]: "block",
+		},
+	},
+});
 export const focus = stylex.create({
 	/** The keyboard focus outline of interactive elements. */
 	ring: {

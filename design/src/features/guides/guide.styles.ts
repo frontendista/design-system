@@ -63,23 +63,6 @@ export const styles = stylex.create({
 	typeCode: {
 		fontFamily: fonts.mono,
 	},
-	action: {
-		display: "inline-block",
-		marginBlockStart: spacing.s20,
-		paddingBlock: spacing.s10,
-		paddingInline: spacing.s16,
-		borderRadius: "8px",
-		backgroundColor: {
-			default: colors.accent,
-			":hover": {
-				default: null,
-				[media.hover]: colors.accentHover,
-			},
-		},
-		color: colors.contentOnFill,
-		fontSize: "15px",
-		fontWeight: 600,
-	},
 	/** A card on the neutral surface. */
 	card: {
 		borderWidth: "1px",
@@ -103,20 +86,6 @@ export const styles = stylex.create({
 				[media.hover]: colors.surfaceHover,
 			},
 		},
-	},
-	lockup: {
-		display: "flex",
-		alignItems: "center",
-		justifyContent: "center",
-		gap: "0.32em",
-		height: "clamp(200px, 24vw, 320px)",
-		fontSize: "clamp(30px, 5vw, 70px)",
-		fontWeight: 700,
-		letterSpacing: "-0.06em",
-	},
-	lockupSymbol: {
-		width: "1.25em",
-		height: "1.25em",
 	},
 	catalog: {
 		display: "grid",

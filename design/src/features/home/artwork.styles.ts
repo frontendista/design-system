@@ -33,6 +33,11 @@ export const styles = stylex.create({
 		maxWidth: "100%",
 		height: "100%",
 	},
+	construction: {
+		position: "absolute",
+		height: "100%",
+		width: "auto",
+	},
 	collage: {
 		display: "grid",
 		justifyItems: "center",

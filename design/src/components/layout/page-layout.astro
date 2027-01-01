@@ -5,8 +5,9 @@ import * as stylex from "@stylexjs/stylex";
 import { isIndexable } from "$/config/origin";
 import { site } from "$/config/site";
 import { pages, sections } from "$/lib/pages";
-import { control, focus, text } from "$/styles/shared.styles";
+import { control, focus, text, theme } from "$/styles/shared.styles";
 import { root } from "$/styles/site.stylex";
+import Logo from "./logo.astro";
 import SearchDialog from "./search-dialog.astro";
 import { styles } from "./page-layout.styles";
 
@@ -51,7 +52,8 @@ const tool = [control.reset, styles.tool, focus.ring];
 		{(!isIndexable || !page) && <meta name="robots" content="noindex" />}
 		{page && <meta property="og:url" content={canonical} />}
 		{page && <link rel="canonical" href={canonical} />}
-		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		{/* StyleX CSS in `dev`. The build adds it to the CSS file (`src/integrations/stylex.ts`). */}
 		{import.meta.env.DEV && <link rel="stylesheet" href="/virtual:stylex.css" />}
@@ -92,8 +94,16 @@ const tool = [control.reset, styles.tool, focus.ring];
 					aria-label={`frontendista ${site.name} home`}
 					{...stylex.attrs(control.plainLink, styles.brand, focus.ring)}
 				>
-					<img src="/icon.svg" width="30" height="30" alt="" {...stylex.attrs(styles.brandImage)} />
-					<span {...stylex.attrs(styles.brandName)}>frontendista</span>
+					<span {...stylex.attrs(styles.brandLogo)}>
+						<Logo />
+					</span>
+					<img
+						src="/brand/symbol.svg"
+						width="28"
+						height="28"
+						alt=""
+						{...stylex.attrs(styles.brandSymbol)}
+					/>
 				</a>
 				<span {...stylex.attrs(styles.slash)}></span>
 				<a href="/" {...stylex.attrs(control.plainLink, styles.product, focus.ring)}>
@@ -124,8 +134,8 @@ const tool = [control.reset, styles.tool, focus.ring];
 					aria-label="Switch theme"
 					{...stylex.attrs(...tool, styles.themeButton)}
 				>
-					<span {...stylex.attrs(styles.lightLabel)}>Light</span>
-					<span {...stylex.attrs(styles.darkLabel)}>Dark</span>
+					<span {...stylex.attrs(theme.dark)}>Light</span>
+					<span {...stylex.attrs(theme.light)}>Dark</span>
 				</button>
 			</div>
 		</header>
@@ -175,7 +185,7 @@ const tool = [control.reset, styles.tool, focus.ring];
 						<h1 {...stylex.attrs(styles.heading, slug ? typography.title : typography.display)}>
 							{slug ? title : site.name}
 							{!slug && <span {...stylex.attrs(styles.dot)}>.</span>}
-							{slug && slug !== "colors" && slug !== "typography" && slug !== "spacing" && page && (
+							{page && slug && !["colors", "typography", "spacing", "brand"].includes(slug) && (
 								<span {...stylex.attrs(styles.previewBadge)}>Preview</span>
 							)}
 						</h1>

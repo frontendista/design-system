@@ -124,33 +124,12 @@ const spectrum = [
 		</div>
 	)}
 	{kind === "brand" && (
-		<svg
-			viewBox="0 0 460 200"
-			fill="none"
-			preserveAspectRatio="xMidYMid slice"
-			{...stylex.attrs(styles.drawing)}
-		>
-			<defs>
-				<pattern id="grid" width="32" height="32" x="6" y="4" patternUnits="userSpaceOnUse">
-					<path d="M32 0H0V32" stroke="currentColor" opacity=".14" />
-				</pattern>
-				<linearGradient id="ribbon" x1="0" x2="1" y1="0" y2="0.5">
-					<stop stop-color={getRoleVariable("accentHover")} />
-					<stop offset=".52" stop-color={getRoleVariable("accent")} />
-					<stop offset="1" stop-color={getRoleVariable("accentActive")} />
-				</linearGradient>
-			</defs>
-			<rect width="460" height="200" fill="url(#grid)" />
-			<g stroke="currentColor" opacity=".27" stroke-width=".8">
-				<path d="M0 32H460M0 64H460M0 76H460M0 108H460M0 120H460M0 168H460M148 200 223 0M188 200 263 0M256 200 331 0" />
-				<circle cx="230" cy="100" r="68" />
-				<circle cx="230" cy="100" r="107" />
-			</g>
-			<path
-				transform="translate(160 20) scale(4)"
-				fill="url(#ribbon)"
-				d="M12 3h27l-3 8H9zM8 14h22l-3 8H5zM4 25h10l-4.5 12H0z"
-			/>
-		</svg>
+		<img
+			src="/brand/construction-color.svg"
+			width="200"
+			height="200"
+			alt=""
+			{...stylex.attrs(styles.construction)}
+		/>
 	)}
 </div>
