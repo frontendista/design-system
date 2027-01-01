@@ -86,6 +86,8 @@ Use the [semantic color roles](#choose-a-color-for-new-ui) for interface element
 Use the symbol at 24 px or larger. Keep its proportions and orientation.
 The [construction grid](brand/construction.svg) shows the circular arcs on a 120 × 120 unit square.
 The spiral and its center dot rotate together by 35° about the center of the square.
+Each tip ends in a semicircle with a radius of 1 unit. Keep these rounded ends so the
+spiral stays continuous at small sizes.
 
 ### Favicon
 
