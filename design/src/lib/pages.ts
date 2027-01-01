@@ -43,7 +43,7 @@ export const sections = [
 				name: "Brand assets",
 				showDescription: true,
 				description:
-					"Download the frontendista logo and its variants as SVG files. Use the Pulsar gradient by default.",
+					"Download the Daybreak logo and its variants as SVG files. Use the color version by default.",
 			},
 		],
 	},

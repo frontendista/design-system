@@ -1,16 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 120 120">
-<title>frontendista · app icon · black</title>
-<style>
-@media (max-width: 80px) {
-  #fi-app-icon-black-large { display: none; }
-  #fi-app-icon-black-small { display: inline; }
-}
-</style>
+<title>frontendista · Daybreak · app icon · black</title>
 <rect width="120" height="120" rx="28" fill="white"/>
-<g transform="translate(9.8 9.2) scale(.86)"><g fill="black" transform="rotate(35 60 60)">
-<g id="fi-app-icon-black-large"><path id="fi-app-icon-black-band" d="M110 60A50 50 0 0 1 10 60A43 43 0 0 1 96 60A30 30 0 0 1 36 60C37.3537 69.6692 42.0475 78.3059 51.1335 81.6129A23 23 0 0 0 82 60A28 28 0 0 0 26 60A42 42 0 0 0 82.3648 99.4671C98.9567 93.4281 107.528 77.6567 110 60Z"/>
-<!-- Match the edge coverage of the layered gradient at small sizes. -->
-<use href="#fi-app-icon-black-band"/><use href="#fi-app-icon-black-band"/></g>
-<path id="fi-app-icon-black-small" display="none" d="M110 60A50 50 0 0 1 10 60A43 43 0 0 1 96 60A30 30 0 0 1 36 60C40 71 48 81 61 81A21 21 0 0 0 82 60A28 28 0 0 0 26 60A40 40 0 0 0 66 100C84 100 102 83 110 60Z"/>
-<circle cx="59" cy="60" r="12"/></g></g>
+<g transform="translate(13 13.2) scale(.78)">
+<g fill="black">
+<g transform="translate(8 -1) skewX(-8)"><path d="M13 109V49A38 38 0 0 1 51 11H109A25 25 0 0 1 84 36H55A12 12 0 0 0 43 48H97Q97 68 77 68A34 34 0 0 0 43 102V109Z" fill-rule="evenodd" clip-rule="evenodd"/><circle cx="79" cy="96" r="15" transform="translate(-13.49 0) skewX(8)"/></g></g></g>
 </svg>

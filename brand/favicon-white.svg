@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="5 5 110 110">
-<title>frontendista · favicon · white</title>
-<g fill="white" transform="rotate(35 60 60)"><path d="M110 60A50 50 0 0 1 10 60A43 43 0 0 1 96 60A30 30 0 0 1 36 60C40 71 48 81 61 81A21 21 0 0 0 82 60A28 28 0 0 0 26 60A40 40 0 0 0 66 100C84 100 102 83 110 60Z"/>
-<circle cx="59" cy="60" r="12"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 120 120">
+<title>frontendista · Daybreak · favicon · white</title>
+<g fill="white">
+<g transform="translate(8 -1) skewX(-8)"><path d="M13 109V49A38 38 0 0 1 51 11H109A25 25 0 0 1 84 36H55A12 12 0 0 0 43 48H97Q97 68 77 68A34 34 0 0 0 43 102V109Z" fill-rule="evenodd" clip-rule="evenodd"/><circle cx="79" cy="96" r="15" transform="translate(-13.49 0) skewX(8)"/></g></g>
 </svg>

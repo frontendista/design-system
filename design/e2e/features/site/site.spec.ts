@@ -199,9 +199,9 @@ test("the header and brand page follow the selected theme", async ({ page }) => 
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("the favicon has a continuous lower sweep at small sizes", async ({ page }) => {
+test("the favicon keeps the sun separate from the F at small sizes", async ({ page }) => {
 	await page.goto("/brand");
-	const widths = await page
+	const samples = await page
 		.locator('main img[src="/brand/favicon.svg"]')
 		.evaluateAll(async (images) =>
 			Promise.all(
@@ -214,18 +214,31 @@ test("the favicon has a continuous lower sweep at small sizes", async ({ page })
 					const context = canvas.getContext("2d");
 					if (!context) throw new Error("Cannot measure the favicon");
 					context.drawImage(image, 0, 0, size, size);
-					// Measure the opaque part of the tail just below the center of the spiral.
-					// A connected hairline can still be too thin to see.
-					const start = Math.floor(size * 0.81);
-					const pixels = context.getImageData(size / 2, start, 2, size - start).data;
-					let coverage = 0;
-					for (let i = 3; i < pixels.length; i += 4) coverage += pixels[i] ?? 0;
-					return coverage / (255 * 2 * size);
+					// A row through the center of the sun must cross the stem, a gap and the sun.
+					const row = Math.floor((size * 95) / 120);
+					const pixels = context.getImageData(0, row, size, 1).data;
+					const runs: number[] = [];
+					let width = 0;
+					for (let i = 3; i < pixels.length; i += 4) {
+						if ((pixels[i] ?? 0) >= 128) width += 1;
+						else if (width > 0) {
+							runs.push(width);
+							width = 0;
+						}
+					}
+					if (width > 0) runs.push(width);
+					return {
+						size,
+						runs,
+					};
 				}),
 			),
 		);
-	expect(widths).toHaveLength(3);
-	for (const width of widths) expect(width).toBeGreaterThan(0.08);
+	expect(samples.map(({ size }) => size)).toEqual([16, 32, 48]);
+	for (const { size, runs } of samples) {
+		expect(runs).toHaveLength(2);
+		for (const width of runs) expect(Math.abs(width - size / 4)).toBeLessThanOrEqual(1);
+	}
 });
 
 test("every brand download matches its source SVG", async ({ page, request }) => {
@@ -243,7 +256,7 @@ test("every brand download matches its source SVG", async ({ page, request }) =>
 	}
 });
 
-test("download the Pulsar symbol and continue to the component index", async ({ page }) => {
+test("download the Daybreak symbol and continue to the component index", async ({ page }) => {
 	await page.goto("/brand");
 	await expectNoAxeViolations(page);
 	const download = page.waitForEvent("download");

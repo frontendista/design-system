@@ -61,7 +61,7 @@ _How the brand writes: word choice, formality, and capitalization._
 
 ### Primary logo
 
-Use the **Pulsar** symbol with the lowercase **frontendista** wordmark.
+Use the **Daybreak** symbol with the lowercase **frontendista** wordmark.
 Keep the same gradient in both themes. Use the [black wordmark on light surfaces](brand/logo-on-light.svg)
 and the [white wordmark on dark surfaces](brand/logo-on-dark.svg).
 
@@ -74,29 +74,22 @@ The wordmark uses IBM Plex Sans at weight 700 with letter spacing of -0.055 em.
 The SVG files contain letter outlines. They work without an installed font.
 
 Use the full logo at a width of 128 px or more. At smaller widths, use the symbol alone.
-Keep one center dot diameter of clear space around the full logo or the standalone symbol.
-Measure from the edge of the SVG box. On the original grid, this distance is 24 units.
+Leave clear space equal to the diameter of the sun around the full logo or symbol.
+Measure from the edge of the SVG box. On the original grid, this distance is 30 units.
 
 ### Logomark / symbol
 
-The [Pulsar symbol](brand/symbol.svg) uses the **Capture** spiral.
-The warm center sits inside a violet and magenta curve. These colors belong to the artwork.
+The [Daybreak symbol](brand/symbol.svg) is a forward-leaning F. Its lower edge curves
+around a rising sun. The violet, magenta and warm gradients belong to the artwork.
 Use the [semantic color roles](#choose-a-color-for-new-ui) for interface elements.
 
-Use the symbol at 24 px or larger. Keep its proportions and orientation.
-The [construction grid](brand/construction.svg) shows the circular arcs and Bézier control points
-on a 120 × 120 unit square. The spiral and its center dot rotate together by 35° about the center
-of the square. Each end narrows to a sharp point. Use the supplied paths to keep the tips
-continuous at small sizes.
-
-The SVGs use a wider spiral at small sizes. The tips stay sharp. The compact drawing
-applies up to 64 px wide for the symbol, 272 px for the full logo, and 80 px for
-the app icon. Above these widths, the SVGs use the original sharp taper.
+Use the symbol at 24 px or larger. The [construction grid](brand/construction.svg)
+shows the 8° forward lean on a 120 × 120 unit square. Keep the sun circular and
+separate from the F. The same geometry applies at every size.
 
 ### Favicon
 
-Use the [favicon](brand/favicon.svg) for browser tabs. It always uses the compact spiral
-with a tighter 110 × 110 unit crop. Use it at 16 px, 32 px, and 48 px.
+Use the [favicon](brand/favicon.svg) for browser tabs at 16 px, 32 px and 48 px.
 
 ### App icon
 
@@ -106,7 +99,7 @@ The tile includes its own spacing.
 ### Logo variants
 
 Use the color version by default. For a single ink, use black on light surfaces or white on dark surfaces.
-The variant name gives the color of the spiral. The black app icon has a white tile.
+The variant name gives the color of the symbol. The black app icon has a white tile.
 The white app icon has a black tile. All three favicons have transparent backgrounds.
 
 | Asset             | Color                                                                             | Black                             | White                                 |
