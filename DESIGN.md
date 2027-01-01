@@ -84,10 +84,10 @@ The warm center sits inside a violet and magenta curve. These colors belong to t
 Use the [semantic color roles](#choose-a-color-for-new-ui) for interface elements.
 
 Use the symbol at 24 px or larger. Keep its proportions and orientation.
-The [construction grid](brand/construction.svg) shows the circular arcs on a 120 × 120 unit square.
-The spiral and its center dot rotate together by 35° about the center of the square.
-Each tip ends in a semicircle with a radius of 1 unit. Keep these rounded ends so the
-spiral stays continuous at small sizes.
+The [construction grid](brand/construction.svg) shows the circular arcs and Bézier control points
+on a 120 × 120 unit square. The spiral and its center dot rotate together by 35° about the center
+of the square. Each end narrows to a sharp point. Use the supplied paths to keep the tips
+continuous at small sizes.
 
 ### Favicon
 
