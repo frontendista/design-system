@@ -199,6 +199,35 @@ test("the header and brand page follow the selected theme", async ({ page }) => 
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test("the favicon has a continuous lower sweep at small sizes", async ({ page }) => {
+	await page.goto("/brand");
+	const widths = await page
+		.locator('main img[src="/brand/favicon.svg"]')
+		.evaluateAll(async (images) =>
+			Promise.all(
+				images.map(async (image) => {
+					if (!(image instanceof HTMLImageElement)) throw new Error("Expected a favicon image");
+					await image.decode();
+					const canvas = document.createElement("canvas");
+					const size = image.width;
+					canvas.width = canvas.height = size;
+					const context = canvas.getContext("2d");
+					if (!context) throw new Error("Cannot measure the favicon");
+					context.drawImage(image, 0, 0, size, size);
+					// Measure the opaque part of the tail just below the center of the spiral.
+					// A connected hairline can still be too thin to see.
+					const start = Math.floor(size * 0.81);
+					const pixels = context.getImageData(size / 2, start, 2, size - start).data;
+					let coverage = 0;
+					for (let i = 3; i < pixels.length; i += 4) coverage += pixels[i] ?? 0;
+					return coverage / (255 * 2 * size);
+				}),
+			),
+		);
+	expect(widths).toHaveLength(3);
+	for (const width of widths) expect(width).toBeGreaterThan(0.08);
+});
+
 test("every brand download matches its source SVG", async ({ page, request }) => {
 	await page.goto("/brand");
 	const links = await page

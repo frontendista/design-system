@@ -89,10 +89,14 @@ on a 120 × 120 unit square. The spiral and its center dot rotate together by 35
 of the square. Each end narrows to a sharp point. Use the supplied paths to keep the tips
 continuous at small sizes.
 
+The SVGs use a wider spiral at small sizes. The tips stay sharp. The compact drawing
+applies up to 64 px wide for the symbol, 272 px for the full logo, and 80 px for
+the app icon. Above these widths, the SVGs use the original sharp taper.
+
 ### Favicon
 
-Use the [favicon](brand/favicon.svg) for browser tabs. It uses a tighter 110 × 110 unit crop
-of the symbol for display at 16 px and 32 px.
+Use the [favicon](brand/favicon.svg) for browser tabs. It always uses the compact spiral
+with a tighter 110 × 110 unit crop. Use it at 16 px, 32 px, and 48 px.
 
 ### App icon
 
