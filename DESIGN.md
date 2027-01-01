@@ -61,27 +61,55 @@ _How the brand writes: word choice, formality, and capitalization._
 
 ### Primary logo
 
-_The full logo: symbol and wordmark together._
+Use the **Pulsar** symbol with the lowercase **frontendista** wordmark.
+Keep the same gradient in both themes. Use the [black wordmark on light surfaces](brand/logo-on-light.svg)
+and the [white wordmark on dark surfaces](brand/logo-on-dark.svg).
 
-TODO: Missing
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-on-dark.svg" />
+  <img src="brand/logo-on-light.svg" alt="frontendista" width="384" />
+</picture>
+
+The wordmark uses IBM Plex Sans at weight 700 with letter spacing of -0.055 em.
+The SVG files contain letter outlines. They work without an installed font.
+
+Use the full logo at a width of 128 px or more. At smaller widths, use the symbol alone.
+Keep one center dot diameter of clear space around the full logo or the standalone symbol.
+Measure from the edge of the SVG box. On the original grid, this distance is 24 units.
 
 ### Logomark / symbol
 
-_The symbol alone, for small spaces._
+The [Pulsar symbol](brand/symbol.svg) uses the **Capture** spiral.
+The warm center sits inside a violet and magenta curve. These colors belong to the artwork.
+Use the [semantic color roles](#choose-a-color-for-new-ui) for interface elements.
 
-TODO: Missing
+Use the symbol at 24 px or larger. Keep its proportions and orientation.
+The [construction grid](brand/construction.svg) shows the circular arcs on a 120 × 120 unit square.
+The spiral and its center dot rotate together by 35° about the center of the square.
 
 ### Favicon
 
-_The icon in the browser tab._
-
-TODO: Missing
+Use the [favicon](brand/favicon.svg) for browser tabs. It uses a tighter 110 × 110 unit crop
+of the symbol for display at 16 px and 32 px.
 
 ### App icon
 
-_The icon on home screens and in app stores._
+Use the [app icon](brand/app-icon.svg) for a rounded tile on a dark violet background.
+The tile includes its own spacing.
 
-TODO: Missing
+### Logo variants
+
+Use the color version by default. For a single ink, use black on light surfaces or white on dark surfaces.
+The variant name gives the color of the spiral. The black app icon has a white tile.
+The white app icon has a black tile. All three favicons have transparent backgrounds.
+
+| Asset             | Color                                                                             | Black                             | White                                 |
+| ----------------- | --------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------- |
+| Full logo         | [Light surface](brand/logo-on-light.svg) · [Dark surface](brand/logo-on-dark.svg) | [Black](brand/logo-black.svg)     | [White](brand/logo-white.svg)         |
+| Symbol            | [Color](brand/symbol.svg)                                                         | [Black](brand/symbol-black.svg)   | [White](brand/symbol-white.svg)       |
+| Favicon           | [Color](brand/favicon.svg)                                                        | [Black](brand/favicon-black.svg)  | [White](brand/favicon-white.svg)      |
+| App icon          | [Color](brand/app-icon.svg)                                                       | [Black](brand/app-icon-black.svg) | [White](brand/app-icon-white.svg)     |
+| Construction grid | [Color](brand/construction-color.svg)                                             | [Black](brand/construction.svg)   | [White](brand/construction-white.svg) |
 
 ## Design aesthetic
 

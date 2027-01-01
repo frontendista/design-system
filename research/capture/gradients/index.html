@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Capture · Neon studies · frontendista</title>
+		<link rel="stylesheet" href="../../../src/styles/fonts.css" />
+		<link rel="stylesheet" href="gallery.css" />
+	</head>
+	<body>
+		<header>
+			<div>
+				<small>C05b / Capture</small>
+				<h1>Neon studies</h1>
+			</div>
+			<nav>
+				<a href="nova.html"><small>Nova variations ↗</small></a>
+				<a href="../index.html"><small>Original colors ↗</small></a
+				><button id="theme">Light background</button>
+			</nav>
+		</header>
+		<main>
+			<article>
+				<div class="row">
+					<h2>Flare</h2>
+					<small>D01</small>
+				</div>
+				<a
+					class="proof"
+					href="flare-symbol.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open flare symbol"
+					><img alt="" class="symbol" src="flare-symbol.svg" /><span class="link"
+						>Symbol SVG ↗</span
+					></a
+				>
+				<a
+					class="proof"
+					href="flare-icon.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open flare icon"
+					><img alt="" class="icon" src="flare-icon.svg" /><span class="link">Icon SVG ↗</span></a
+				>
+				<div class="lockup"><img alt="" src="flare-symbol.svg" />frontendista</div>
+			</article>
+			<article>
+				<div class="row">
+					<h2>Ultraviolet</h2>
+					<small>D02</small>
+				</div>
+				<a
+					class="proof"
+					href="ultraviolet-symbol.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open ultraviolet symbol"
+					><img alt="" class="symbol" src="ultraviolet-symbol.svg" /><span class="link"
+						>Symbol SVG ↗</span
+					></a
+				>
+				<a
+					class="proof"
+					href="ultraviolet-icon.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open ultraviolet icon"
+					><img alt="" class="icon" src="ultraviolet-icon.svg" /><span class="link"
+						>Icon SVG ↗</span
+					></a
+				>
+				<div class="lockup"><img alt="" src="ultraviolet-symbol.svg" />frontendista</div>
+			</article>
+			<article>
+				<div class="row">
+					<h2>Aurora</h2>
+					<small>D03</small>
+				</div>
+				<a
+					class="proof"
+					href="aurora-symbol.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open aurora symbol"
+					><img alt="" class="symbol" src="aurora-symbol.svg" /><span class="link"
+						>Symbol SVG ↗</span
+					></a
+				>
+				<a
+					class="proof"
+					href="aurora-icon.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open aurora icon"
+					><img alt="" class="icon" src="aurora-icon.svg" /><span class="link">Icon SVG ↗</span></a
+				>
+				<div class="lockup"><img alt="" src="aurora-symbol.svg" />frontendista</div>
+			</article>
+			<article>
+				<div class="row">
+					<h2>Nova</h2>
+					<small>D04</small>
+				</div>
+				<a
+					class="proof"
+					href="nova-symbol.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open nova symbol"
+					><img alt="" class="symbol" src="nova-symbol.svg" /><span class="link"
+						>Symbol SVG ↗</span
+					></a
+				>
+				<a
+					class="proof"
+					href="nova-icon.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open nova icon"
+					><img alt="" class="icon" src="nova-icon.svg" /><span class="link">Icon SVG ↗</span></a
+				>
+				<div class="lockup"><img alt="" src="nova-symbol.svg" />frontendista</div>
+			</article>
+		</main>
+		<footer>
+			<span>Open an SVG in a new tab. Use Save As to keep a copy.</span
+			><span>frontendista / IBM Plex Sans</span>
+		</footer>
+		<script>
+			const theme = document.getElementById("theme");
+			theme.onclick = () => {
+				const light = document.documentElement.dataset.theme === "dark";
+				document.documentElement.dataset.theme = light ? "light" : "dark";
+				theme.textContent = light ? "Dark background" : "Light background";
+			};
+		</script>
+	</body>
+</html>

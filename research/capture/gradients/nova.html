@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Capture · Nova variations · frontendista</title>
+		<link rel="stylesheet" href="../../../src/styles/fonts.css" />
+		<link rel="stylesheet" href="gallery.css" />
+	</head>
+	<body>
+		<header>
+			<div>
+				<small>C05b / Capture</small>
+				<h1>Nova variations</h1>
+			</div>
+			<nav>
+				<a href="index.html"><small>Neon studies ↗</small></a
+				><button id="theme">Light background</button>
+			</nav>
+		</header>
+		<main>
+			<article>
+				<div class="row">
+					<h2>Nova</h2>
+					<small>D04</small>
+				</div>
+				<a
+					class="proof"
+					href="nova-symbol.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open nova symbol"
+					><img alt="" class="symbol" src="nova-symbol.svg" /><span class="link"
+						>Symbol SVG ↗</span
+					></a
+				>
+				<a
+					class="proof"
+					href="nova-icon.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open nova icon"
+					><img alt="" class="icon" src="nova-icon.svg" /><span class="link">Icon SVG ↗</span></a
+				>
+				<div class="lockup"><img alt="" src="nova-symbol.svg" />frontendista</div>
+			</article>
+			<article>
+				<div class="row">
+					<h2>Pulsar</h2>
+					<small>D05</small>
+				</div>
+				<a
+					class="proof"
+					href="pulsar-symbol.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open pulsar symbol"
+					><img alt="" class="symbol" src="pulsar-symbol.svg" /><span class="link"
+						>Symbol SVG ↗</span
+					></a
+				>
+				<a
+					class="proof"
+					href="pulsar-icon.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open pulsar icon"
+					><img alt="" class="icon" src="pulsar-icon.svg" /><span class="link">Icon SVG ↗</span></a
+				>
+				<div class="lockup"><img alt="" src="pulsar-symbol.svg" />frontendista</div>
+			</article>
+			<article>
+				<div class="row">
+					<h2>Eclipse</h2>
+					<small>D06</small>
+				</div>
+				<a
+					class="proof"
+					href="eclipse-symbol.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open eclipse symbol"
+					><img alt="" class="symbol" src="eclipse-symbol.svg" /><span class="link"
+						>Symbol SVG ↗</span
+					></a
+				>
+				<a
+					class="proof"
+					href="eclipse-icon.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open eclipse icon"
+					><img alt="" class="icon" src="eclipse-icon.svg" /><span class="link">Icon SVG ↗</span></a
+				>
+				<div class="lockup"><img alt="" src="eclipse-symbol.svg" />frontendista</div>
+			</article>
+			<article>
+				<div class="row">
+					<h2>Afterglow</h2>
+					<small>D07</small>
+				</div>
+				<a
+					class="proof"
+					href="afterglow-symbol.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open afterglow symbol"
+					><img alt="" class="symbol" src="afterglow-symbol.svg" /><span class="link"
+						>Symbol SVG ↗</span
+					></a
+				>
+				<a
+					class="proof"
+					href="afterglow-icon.svg"
+					target="_blank"
+					rel="noopener"
+					aria-label="Open afterglow icon"
+					><img alt="" class="icon" src="afterglow-icon.svg" /><span class="link"
+						>Icon SVG ↗</span
+					></a
+				>
+				<div class="lockup"><img alt="" src="afterglow-symbol.svg" />frontendista</div>
+			</article>
+		</main>
+		<footer>
+			<span>Open an SVG in a new tab. Use Save As to keep a copy.</span
+			><span>frontendista / IBM Plex Sans</span>
+		</footer>
+		<script>
+			const theme = document.getElementById("theme");
+			theme.onclick = () => {
+				const light = document.documentElement.dataset.theme === "dark";
+				document.documentElement.dataset.theme = light ? "light" : "dark";
+				theme.textContent = light ? "Dark background" : "Light background";
+			};
+		</script>
+	</body>
+</html>

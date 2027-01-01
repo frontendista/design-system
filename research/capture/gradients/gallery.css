@@ -1,0 +1,167 @@
+* {
+	box-sizing: border-box;
+}
+:root {
+	--background: #000;
+	--surface: #0e0d0e;
+	--contentPrimary: #f7f1f6;
+	--contentSecondary: #b5abb3;
+	--divider: #3d383c;
+	--focusRing: #fb53e3;
+}
+:root[data-theme="light"] {
+	--background: #faf8fa;
+	--surface: white;
+	--contentPrimary: #1d191c;
+	--contentSecondary: #514950;
+	--divider: #ccc6cb;
+	--focusRing: #a60095;
+}
+body {
+	margin: 0 auto;
+	width: min(94%, 1280px);
+	background: var(--background);
+	color: var(--contentPrimary);
+	font:
+		16px/1.35 "IBM Plex Sans",
+		sans-serif;
+}
+header,
+footer,
+.row,
+nav,
+.lockup {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+header,
+footer {
+	margin: 24px 0;
+}
+h1,
+h2 {
+	margin: 0;
+	font-weight: 550;
+	letter-spacing: -0.04em;
+}
+h1 {
+	font-size: clamp(28px, 2.62vw, 36px);
+}
+h2 {
+	font-size: clamp(18px, 2vw, 25px);
+}
+small,
+footer,
+button,
+.link {
+	font:
+		500 12px/1.45 "IBM Plex Mono",
+		monospace;
+}
+small,
+footer {
+	color: var(--contentSecondary);
+}
+main {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	background: var(--divider);
+	gap: 1px;
+	border: 1px solid var(--divider);
+}
+article {
+	background: var(--surface);
+	padding: clamp(12px, 1.8vw, 26px);
+	display: grid;
+	gap: clamp(18px, 2vw, 32px);
+	min-width: 0;
+}
+a {
+	color: inherit;
+	text-underline-offset: 4px;
+}
+nav {
+	flex-wrap: wrap;
+}
+button {
+	color: inherit;
+	background: var(--surface);
+	border: 1px solid var(--contentSecondary);
+	border-radius: 6px;
+	cursor: pointer;
+	padding: 10px 12px;
+}
+:focus-visible {
+	outline: 2px solid var(--focusRing);
+	outline-offset: 3px;
+}
+a.proof {
+	display: grid;
+	justify-items: center;
+	gap: 12px;
+	text-decoration: none;
+}
+.proof:hover .link {
+	text-decoration: underline;
+}
+img {
+	display: block;
+	width: 100%;
+}
+.symbol {
+	width: 82%;
+}
+.icon {
+	width: 63%;
+	margin: 5% auto;
+}
+.lockup {
+	border-top: 1px solid var(--divider);
+	padding-top: 22px;
+	gap: 0.12em;
+	justify-content: center;
+	font-size: min(2.62vw, 36px);
+	font-weight: 700;
+	letter-spacing: -0.055em;
+}
+.lockup img {
+	width: 1.66667em;
+}
+footer {
+	flex-wrap: wrap;
+}
+@media (max-width: 850px) {
+	main {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.lockup {
+		font-size: 5.1vw;
+	}
+}
+@media (max-width: 560px) {
+	header {
+		flex-wrap: wrap;
+		margin: 16px 0;
+	}
+	article .row {
+		flex-direction: column-reverse;
+		align-items: start;
+		gap: 0;
+	}
+	nav {
+		width: 100%;
+	}
+	.link {
+		font-size: 11px;
+	}
+}
+@media (max-width: 740px) {
+	header {
+		flex-wrap: wrap;
+	}
+	nav {
+		width: 100%;
+	}
+}

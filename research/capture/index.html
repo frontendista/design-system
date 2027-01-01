@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Capture · frontendista</title>
+		<link rel="stylesheet" href="../../src/styles/fonts.css" />
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0 auto;
+				width: min(94%, 1200px);
+				background: #faf8fa;
+				color: #1d191c;
+				font:
+					16px/1.35 "IBM Plex Sans",
+					sans-serif;
+			}
+			header,
+			footer,
+			.word {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+			}
+			header,
+			footer {
+				margin: 24px 0;
+				gap: 12px;
+			}
+			h1 {
+				font-size: clamp(22px, 3vw, 34px);
+				font-weight: 550;
+				letter-spacing: -0.05em;
+				margin: 0;
+			}
+			small,
+			footer,
+			span {
+				font:
+					500 12px/1.45 "IBM Plex Mono",
+					monospace;
+			}
+			main {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 1px;
+				background: #ccc6cb;
+				border: 1px solid #ccc6cb;
+			}
+			a {
+				background: white;
+				color: black;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				text-decoration: none;
+				padding: 18px 12px;
+				gap: 14px;
+			}
+			a:hover span {
+				text-decoration: underline;
+			}
+			a:focus-visible {
+				outline: 3px solid #ff24e5;
+				outline-offset: -4px;
+			}
+			a img {
+				width: 53%;
+			}
+			a.dark {
+				background: black;
+				color: white;
+			}
+			.word {
+				grid-column: span 3;
+				justify-content: center;
+				flex-direction: row;
+				gap: 0.12em;
+				font-size: clamp(36px, 6.6vw, 84px);
+				font-weight: 700;
+				letter-spacing: -0.055em;
+			}
+			.word img {
+				width: 1.66667em;
+			}
+			.grid img {
+				width: 85%;
+			}
+			footer {
+				flex-wrap: wrap;
+			}
+			@media (max-width: 740px) {
+				main {
+					grid-template-columns: repeat(2, 1fr);
+				}
+				.word {
+					grid-column: span 2;
+					padding: 30px 0;
+					font-size: 10vw;
+				}
+				.grid {
+					grid-column: span 2;
+				}
+				.grid img {
+					width: 38%;
+				}
+				a {
+					padding: 14px 6px;
+				}
+				span {
+					font-size: 11px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>Capture</h1>
+			<small
+				><a style="display: inline; background: transparent; padding: 0" href="gradients/index.html"
+					>Neon studies ↗</a
+				></small
+			>
+		</header>
+		<main>
+			<a href="black.svg" download class="word" aria-label="Download black symbol"
+				><img alt="" src="black.svg" />frontendista</a
+			>
+			<a href="grid.svg" download class="grid"
+				><img src="grid.svg" alt="" /><span>Construction ↓</span></a
+			><a class="light" href="black.svg" download
+				><img src="black.svg" alt="" /><span>A · Mono ↓</span></a
+			><a class="light" href="point-black.svg" download
+				><img src="point-black.svg" alt="" /><span>B · Point ↓</span></a
+			><a class="light" href="magenta.svg" download
+				><img src="magenta.svg" alt="" /><span>C · Magenta ↓</span></a
+			><a class="light" href="spectrum.svg" download
+				><img src="spectrum.svg" alt="" /><span>D · Spectrum ↓</span></a
+			><a class="dark" href="white.svg" download
+				><img src="white.svg" alt="" /><span>A · Mono ↓</span></a
+			><a class="dark" href="point-white.svg" download
+				><img src="point-white.svg" alt="" /><span>B · Point ↓</span></a
+			><a class="dark" href="magenta.svg" download
+				><img src="magenta.svg" alt="" /><span>C · Magenta ↓</span></a
+			><a class="dark" href="spectrum.svg" download
+				><img src="spectrum.svg" alt="" /><span>D · Spectrum ↓</span></a
+			>
+		</main>
+		<footer>Select a symbol to download its SVG.<small>120 × 120 units / 35°</small></footer>
+	</body>
+</html>

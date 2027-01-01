@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Gravity studies · frontendista</title>
+		<link rel="stylesheet" href="../src/styles/fonts.css" />
+		<style>
+			/* Standalone proofs use the design system's sRGB roles. The artwork uses pure black and white. */
+			:root {
+				--background: #faf8fa;
+				--surface: #fff;
+				--surfaceHover: #f5f1f4;
+				--surfaceActive: #eae5e9;
+				--divider: #ccc6cb;
+				--border: #837e82;
+				--contentPrimary: #1d191c;
+				--contentSecondary: #514950;
+				--focusRing: #a60095;
+				--ink: black;
+				--reverse: white;
+			}
+			:root[data-theme="dark"] {
+				--background: #000;
+				--surface: #0e0d0e;
+				--surfaceHover: #1a1719;
+				--surfaceActive: #262326;
+				--divider: #3d383c;
+				--border: #757074;
+				--contentPrimary: #f7f1f6;
+				--contentSecondary: #b5abb3;
+				--focusRing: #fb53e3;
+				--ink: white;
+				--reverse: black;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body,
+			dialog {
+				font:
+					16px/1.45 "IBM Plex Sans",
+					sans-serif;
+				color: var(--contentPrimary);
+				background: var(--background);
+				margin: 0;
+			}
+			main {
+				width: min(94%, 1460px);
+				margin: auto;
+				padding-bottom: 3rem;
+			}
+			header,
+			nav,
+			.row,
+			.tools,
+			.lockup,
+			.sizes,
+			.buttons {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+			}
+			header,
+			.row {
+				justify-content: space-between;
+			}
+			header {
+				height: 74px;
+				border-bottom: 1px solid var(--divider);
+			}
+			.word {
+				font-weight: 700;
+				font-size: 25px;
+				letter-spacing: -0.055em;
+				line-height: 1;
+			}
+			small,
+			.id,
+			figcaption,
+			.meta {
+				font:
+					500 12px/1.4 "IBM Plex Mono",
+					monospace;
+				letter-spacing: 0.025em;
+			}
+			.meta,
+			small,
+			figcaption {
+				color: var(--contentSecondary);
+			}
+			.meta {
+				text-transform: uppercase;
+			}
+			h1,
+			h2,
+			p,
+			figure {
+				margin: 0;
+			}
+			h1,
+			h2 {
+				font-weight: 550;
+				letter-spacing: -0.055em;
+				line-height: 1.04;
+				text-wrap: balance;
+			}
+			h1 {
+				font-size: clamp(38px, 4.2vw, 68px);
+			}
+			h2 {
+				font-size: clamp(30px, 3vw, 48px);
+			}
+			p {
+				color: var(--contentSecondary);
+				max-width: 60ch;
+			}
+			.hero {
+				padding: 36px 0 28px;
+				align-items: end;
+				flex-wrap: wrap;
+			}
+			.hero p {
+				margin-top: 10px;
+			}
+			button {
+				color: inherit;
+				font:
+					500 14px/1.2 "IBM Plex Sans",
+					sans-serif;
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 6px;
+				cursor: pointer;
+				padding: 10px 14px;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 8px;
+				min-height: 40px;
+			}
+			button:hover {
+				background: var(--surfaceHover);
+			}
+			button:active {
+				background: var(--surfaceActive);
+			}
+			button:focus-visible {
+				outline: 2px solid var(--focusRing);
+				outline-offset: 3px;
+			}
+			button[aria-pressed="true"]:not(.pin),
+			.primary {
+				background: var(--ink);
+				color: var(--reverse);
+				border-color: var(--ink);
+			}
+			button:disabled {
+				color: var(--contentSecondary);
+				cursor: default;
+				border-color: var(--divider);
+			}
+			.tools,
+			nav,
+			.buttons {
+				flex-wrap: wrap;
+				gap: 8px;
+			}
+			#gallery {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 1px;
+				border: 1px solid var(--divider);
+				background: var(--divider);
+			}
+			article {
+				position: relative;
+				background: var(--reverse);
+				min-width: 0;
+			}
+			.inspect {
+				width: 100%;
+				height: 100%;
+				padding: 18px 20px;
+				display: grid;
+				grid-template-columns: 1fr;
+				justify-items: center;
+				gap: 10px;
+				border: none;
+				border-radius: 0;
+				background: transparent;
+				color: var(--ink);
+			}
+			.inspect:focus-visible {
+				outline-offset: -4px;
+			}
+			.inspect .id {
+				justify-self: start;
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				height: 24px;
+			}
+			.inspect .id:after {
+				content: attr(data-family);
+				color: var(--contentSecondary);
+				font-size: 11px;
+				font-weight: 400;
+			}
+			.inspect .art {
+				width: 57%;
+				margin: 2% 0 5%;
+			}
+			.inspect .row {
+				width: 100%;
+				font-size: 16px;
+				letter-spacing: -0.02em;
+			}
+			.arrow {
+				font-size: 20px;
+				line-height: 1;
+			}
+			.pin {
+				position: absolute;
+				right: 9px;
+				top: 9px;
+				padding: 10px;
+				background: transparent;
+				border: 0;
+				color: var(--contentSecondary);
+			}
+			.pin[aria-pressed="true"] {
+				color: var(--focusRing);
+			}
+			.pin[aria-pressed="true"] svg {
+				fill: currentColor;
+			}
+			svg {
+				display: block;
+				flex-shrink: 0;
+			}
+			footer {
+				padding-top: 22px;
+			}
+			dialog {
+				position: fixed;
+				inset: 0;
+				margin: auto;
+				padding: 0;
+				border: 1px solid var(--divider);
+				border-radius: 10px;
+				width: min(1100px, 96%);
+				max-width: none;
+				max-height: 94dvh;
+				overscroll-behavior: contain;
+			}
+			dialog::backdrop {
+				background: #0009;
+			}
+			body:has(dialog[open]) {
+				overflow: hidden;
+			}
+			dialog > .row {
+				padding: 14px 20px;
+				border-bottom: 1px solid var(--divider);
+			}
+			.proof {
+				display: grid;
+				grid-template-columns: 1.18fr 1fr;
+			}
+			.stage {
+				display: grid;
+				place-items: center;
+				position: relative;
+				background: var(--reverse);
+				color: var(--ink);
+				min-height: 490px;
+			}
+			.stage .art {
+				width: min(87%, 56vh);
+			}
+
+			aside {
+				padding: clamp(20px, 3vw, 44px);
+				display: grid;
+				gap: 24px;
+				align-content: center;
+				min-width: 0;
+			}
+			aside p {
+				margin-top: 12px;
+			}
+			.lockup {
+				justify-content: center;
+				padding: 24px 0;
+				color: var(--ink);
+				background: var(--reverse);
+				gap: 8px;
+			}
+			.lockup.inverse {
+				color: var(--reverse);
+				background: var(--ink);
+			}
+			.lockup .word {
+				font-size: clamp(26px, 3vw, 36px);
+			}
+			.lockup svg {
+				width: clamp(44px, 5vw, 60px);
+			}
+			.sizes {
+				justify-content: space-around;
+				align-items: baseline;
+				color: var(--ink);
+			}
+			figure {
+				display: grid;
+				justify-items: center;
+				gap: 8px;
+			}
+
+			@media (min-width: 1000px) {
+				#gallery:has(article:nth-child(2):last-child) {
+					grid-template-columns: 1fr 1fr;
+				}
+				#gallery:has(article:nth-child(3):last-child) {
+					grid-template-columns: repeat(3, 1fr);
+				}
+				.inspect .art {
+					max-width: 340px;
+				}
+			}
+			@media (max-width: 999px) {
+				#gallery {
+					grid-template-columns: repeat(2, 1fr);
+				}
+				.hero {
+					gap: 20px;
+				}
+				.inspect .art {
+					width: 65%;
+				}
+			}
+			@media (max-width: 760px) {
+				nav {
+					gap: 4px;
+					flex-wrap: nowrap;
+				}
+				nav button {
+					min-width: 36px;
+					padding: 8px;
+				}
+				#label {
+					font-size: 10px;
+				}
+				.proof {
+					grid-template-columns: 1fr;
+				}
+				.stage {
+					min-height: 0;
+				}
+				.stage .art {
+					width: min(80%, 38vh);
+					margin: 20px 0;
+				}
+
+				dialog > .row {
+					position: sticky;
+					top: 0;
+					z-index: 1;
+					background: var(--background);
+					padding: 10px;
+				}
+				.inspect {
+					padding: 10px;
+					gap: 16px;
+				}
+				.inspect .id {
+					height: 38px;
+					display: grid;
+					gap: 2px;
+					text-align: left;
+				}
+				.pin {
+					top: 2px;
+					right: 2px;
+				}
+				.inspect .row {
+					font-size: 14px;
+				}
+				.inspect .art {
+					width: 82%;
+				}
+				header {
+					height: 60px;
+				}
+				.hero {
+					padding: 24px 0 20px;
+				}
+				.tools button,
+				nav button {
+					padding: 8px 10px;
+				}
+				.tools {
+					gap: 6px;
+				}
+				.meta {
+					font-size: 11px;
+				}
+				.word {
+					font-size: 21px;
+				}
+				footer {
+					flex-wrap: wrap;
+				}
+				aside {
+					gap: 16px;
+				}
+				.arrow {
+					font-size: 16px;
+				}
+			}
+			@media (max-width: 380px) {
+				header nav button {
+					padding: 6px;
+					font-size: 12px;
+				}
+				.inspect .id:after {
+					font-size: 10px;
+				}
+				.inspect .row {
+					font-size: 13px;
+				}
+			}
+			#gallery:has(article:nth-child(5):last-child),
+			#gallery:has(article:nth-child(6):last-child),
+			#gallery:has(article:nth-child(7):last-child) {
+				background: var(--background);
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>
+				<span class="word">frontendista</span>
+				<nav aria-label="Logo studies">
+					<button id="first">Round 01</button><button id="second">Round 02</button>
+				</nav>
+			</header>
+			<div class="row hero">
+				<div>
+					<h1>Gravity studies</h1>
+					<p id="intro"></p>
+				</div>
+				<div class="tools">
+					<button id="grid" aria-pressed="false">
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor">
+							<path d="M3.5 0v16m9-16v16M0 3.5h16M0 12.5h16" /></svg
+						>Grid
+					</button>
+					<button id="invert" aria-pressed="false">
+						<svg width="16" height="16" viewBox="0 0 16 16">
+							<circle cx="8" cy="8" r="7" stroke="currentColor" fill="none" />
+							<path fill="currentColor" d="M8 1a7 7 0 0 0 0 14Z" /></svg
+						>Invert
+					</button>
+					<button id="compare" aria-pressed="false" disabled>Compare (0)</button>
+				</div>
+			</div>
+			<section aria-label="Logo concepts" id="gallery"></section>
+			<footer class="row">
+				<small
+					>Open a mark for sizes and SVG files. Use bookmarks to compare marks across both
+					rounds.</small
+				><small>120 × 120 units</small>
+			</footer>
+		</main>
+		<dialog aria-labelledby="name">
+			<div class="row">
+				<span id="label" class="meta"></span>
+				<nav>
+					<button id="guides" aria-pressed="false">Grid</button>
+					<button id="prev" aria-label="Previous mark">←</button
+					><button id="next" aria-label="Next mark">→</button><button id="close">Close</button>
+				</nav>
+			</div>
+			<div class="proof">
+				<div class="stage">
+					<div id="large" style="display: contents"></div>
+				</div>
+				<aside>
+					<div>
+						<h2 id="name"></h2>
+						<p id="description"></p>
+					</div>
+					<div id="signatures"></div>
+					<div class="sizes" id="sizes"></div>
+					<div>
+						<div class="buttons">
+							<button id="save" class="primary">Black SVG</button
+							><button id="white">White SVG</button><button id="construction">Grid SVG</button>
+						</div>
+					</div>
+				</aside>
+			</div>
+		</dialog>
+		<script>
+			const path = (d) => `<path d="${d}"/>`;
+			const circle = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+			const line = (d, w) =>
+				`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}"/>`;
+			const rotate = (a, shape, x = 60, y = 60) =>
+				`<g transform="rotate(${a} ${x} ${y})">${shape}</g>`;
+
+			const axes = (xx, yy) =>
+				path(
+					xx.map((x) => "M" + x + " 0v120").join("") + yy.map((y) => "M0 " + y + "h120").join(""),
+				);
+			const radial = (x, y, ...radii) =>
+				radii.map((r) => circle(x, y, r)).join("") + path(`M${x - 4} ${y}h8m-4 -4v8`);
+			const disc = radial(60, 60, 48);
+			const concepts = [
+				[
+					"B01",
+					"Lensing",
+					"A long arc turns into the stem. A second, tighter arc bends under it to suggest the middle bar.",
+					path(
+						"M12 108A96 96 0 0 1 108 12V36A96 96 0 0 0 12 108Z M32 108A76 76 0 0 1 90 54L84 78Q52 78 32 108Z",
+					),
+					radial(108, 108, 96) +
+						radial(104.964, 131.952, 96) +
+						radial(105.193, 128.466, 76) +
+						axes([12, 32, 90, 108], [12, 36, 54, 78, 108]) +
+						path("M84 78H52L32 108"),
+				],
+				[
+					"C01",
+					"Lensing",
+					"Two unequal arcs bend around a small body. Turn the lens by 30° and the two ends seem to pull in opposite directions.",
+					rotate(
+						-30,
+						path("M8 60Q60 -30 112 60Q60 8 8 60Z M8 60Q60 150 112 60Q60 110 8 60Z") +
+							circle(60, 60, 18),
+					),
+					rotate(
+						-30,
+						axes([8, 60, 112], [15, 34, 60, 85, 105]) +
+							radial(60, 60, 18) +
+							path("M8 60L60 8 112 60 60 110Z"),
+					),
+				],
+				[
+					"B02",
+					"Event horizon",
+					"Two slots open the right edge of a disc. Follow the flat ends of the slots down to find the stem.",
+					path("M60 12A48 48 0 0 1 104.497 42H54V54H92V74H54V107.624A48 48 0 0 1 60 12Z"),
+					disc + axes([54, 92], [42, 54, 74]),
+				],
+				[
+					"C02",
+					"Event horizon",
+					"A low horizon cuts through two concentric circles. A narrow bridge of space separates the arch from the solid lower half.",
+					path(
+						"M12 60A48 48 0 0 1 108 60H85A25 25 0 0 0 35 60Z M12.671 68H107.329A48 48 0 0 1 12.671 68Z",
+					) + path("M44 60A16 16 0 0 1 76 60Z"),
+					disc + radial(60, 60, 25, 16) + axes([35, 85], [60, 68]),
+				],
+				[
+					"B03",
+					"Equilibrium",
+					"A single path turns through two half circles. The outer loop holds a small mass directly above the crossbar.",
+					line("M16 103H24A22 22 0 0 0 46 81V44A28 28 0 0 1 102 44M20 63H88", 10) +
+						circle(74, 44, 11),
+					radial(74, 44, 11, 23, 28, 33) +
+						radial(24, 81, 17, 22, 27) +
+						axes([46, 74], [44, 63, 81, 103]),
+				],
+				[
+					"C03",
+					"Equilibrium",
+					"One closed line follows two unequal loops. The line crosses at the balance point between the two masses.",
+					rotate(
+						-38,
+						line("M52 60C32 20 8 34 8 60S32 100 52 60C76 8 112 20 112 60S76 112 52 60Z", 8) +
+							circle(29, 60, 8) +
+							circle(84, 60, 14),
+					),
+					rotate(
+						-38,
+						radial(29, 60, 8) +
+							radial(84, 60, 14) +
+							axes([8, 52, 112], [60]) +
+							path("M52 60L32 20 8 34V86L32 100 52 60 76 8 112 20V100L76 112Z"),
+					),
+				],
+				[
+					"B04",
+					"Curvature",
+					"Four cells share a curved seam. The upper cell stretches to the right while the lower cell narrows into the stem.",
+					path(
+						"M16 16H108Q92 24 90 42H56Q34 42 16 58Z M16 66Q32 50 54 50Q47 67 46 78Q28 78 16 86Z M62 50H90L84 72Q68 72 54 78Q56 62 62 50Z M16 94Q29 86 46 86L44 108H16Z",
+					),
+					axes([16, 46, 54, 90], [16, 42, 50, 78, 86, 108]) +
+						path(
+							"M108 16H92L90 42M56 42H34L16 58M16 66L32 50H54L47 67 46 78H28L16 86M84 72H68L54 78 56 62 62 50M16 94L29 86H46",
+						),
+				],
+				[
+					"C04",
+					"Curvature",
+					"Three parallel strips bend under the same load. The lower edges dip further as they approach the right side.",
+					path(
+						"M12 12H108V30Q48 30 12 50Z M12 60Q48 38 108 38V58Q52 58 12 88Z M12 98Q52 66 108 66V108H12Z",
+					),
+					axes([12, 48, 52, 108], [12, 30, 38, 58, 66, 108]) +
+						path("M12 50L48 30H108M12 60L48 38H108M12 88L52 58H108M12 98L52 66H108"),
+				],
+				[
+					"B05",
+					"Collapse",
+					"Three sectors close toward the lower left. Read the vertical edge as the stem and the upper sectors as the arms of a folded F.",
+					path(
+						"M16 104V14A90 90 0 0 1 61 26.058Z M26 104L69 29.522A86 86 0 0 1 100.478 61Z M36 104L56.785 92A24 24 0 0 1 60 104Z",
+					),
+					radial(16, 104, 90) +
+						radial(26, 104, 86) +
+						radial(36, 104, 24) +
+						axes([16, 26, 36], [104]) +
+						path("M16 104L76 .077M26 104L86 .077M26 104L120 49.729M36 104L120 55.503"),
+				],
+				[
+					"C05",
+					"Collapse",
+					"A single band curls inward. Its edge turns through a sequence of smaller half circles until it ends in a round tip.",
+					path(
+						"M110 60A50 50 0 1 1 10 60A44 44 0 1 1 98 60A32 32 0 1 1 34 60A20 20 0 1 1 74 60A9 9 0 1 1 56 60A5 5 0 1 0 46 60A16 16 0 1 0 78 60A28 28 0 1 0 22 60A44 44 0 0 0 110 60Z",
+					),
+					axes([], [60]) +
+						radial(60, 60, 50) +
+						radial(54, 60, 44, 20) +
+						radial(66, 60, 32, 44) +
+						radial(65, 60, 9) +
+						radial(51, 60, 5) +
+						radial(62, 60, 16) +
+						radial(50, 60, 28),
+				],
+				[
+					"B06",
+					"The void",
+					"The letter is the gap. A curved channel passes through the square and opens onto its right edge.",
+					path(
+						"M14 14H106V32H76A30 30 0 0 0 46 62H14Z M14 76H46V106H14Z M60 62A16 16 0 0 1 76 46H106V62Z M60 76H90V62H106V106H60Z",
+					),
+					axes([14, 46, 60, 90, 106], [14, 32, 46, 62, 76, 106]) + radial(76, 62, 16, 30),
+				],
+				[
+					"C06",
+					"The void",
+					"The dot stays at the exact center of the outer disc. Only the hollow moves. The shift makes the dot appear to drift.",
+					`<path fill-rule="evenodd" d="M60 12a48 48 0 1 1 0 96a48 48 0 1 1 0 -96M68 22a30 30 0 1 1 0 60a30 30 0 1 1 0 -60"/>` +
+						circle(60, 60, 8),
+					disc +
+						radial(60, 60, 8) +
+						radial(68, 52, 30) +
+						axes([60, 68], [52, 60]) +
+						path("M0 120L120 0"),
+				],
+			];
+			const originals = concepts.slice();
+			const families = ["B02", "C02", "C06", "C05", "C04"];
+			const cut = (d) => `<path fill-rule="evenodd" d="${d}"/>`;
+			const diskPath = (x, y, r) =>
+				`M${x} ${y - r}a${r} ${r} 0 1 1 0 ${2 * r}a${r} ${r} 0 1 1 0 ${-2 * r}Z`;
+			const outer = diskPath(60, 60, 48);
+			const lower = path("M12.671 68H107.329A48 48 0 0 1 12.671 68Z");
+			const variations = [
+				[
+					"B02a",
+					"Soft cut",
+					"A rounded slot turns the upper cut into a long shadow. The middle arm ends on a smaller circle.",
+					path(
+						"M54 107.624A48 48 0 1 1 103.635 40H55A7 7 0 0 0 55 54H93.467A34 34 0 0 1 90 76H54Z",
+					),
+					disc + radial(55, 47, 7) + radial(60, 60, 34) + axes([54], [40, 54, 76]),
+				],
+				[
+					"B02b",
+					"Afterimage",
+					"The F changes from ink to empty space. A curved channel opens at the bottom and leaves the outer edge almost whole.",
+					path(
+						"M42 104.497A48 48 0 1 1 93.882 26H78A36 36 0 0 0 42 62Z M104.497 42A48 48 0 0 1 58 107.958V76H86V62H58A20 20 0 0 1 78 42Z",
+					),
+					disc + radial(78, 62, 20, 36) + axes([42, 58, 86], [26, 42, 62, 76]),
+				],
+				[
+					"B02c",
+					"Bent arm",
+					"The arch comes from C02. A second arc starts at the same center, then turns back into a flat crossbar.",
+					path(
+						"M40 103.635A48 48 0 1 1 108 60H86A26 26 0 0 0 34 60Z M44 60A16 16 0 0 1 76 60V74H46Z",
+					),
+					disc +
+						radial(60, 60, 16, 26) +
+						axes([34, 86], [60, 74]) +
+						path("M34 60L40 103.635M44 60L46 74"),
+				],
+				[
+					"C02a",
+					"Occultation",
+					"The horizon moves through the center of the inner disc. Half of the disc disappears into the lower plane.",
+					path(
+						"M12 60A48 48 0 0 1 108 60H90A30 30 0 0 0 30 60Z M12.671 68H41.67A20 20 0 0 1 78.33 68H107.329A48 48 0 0 1 12.671 68Z",
+					),
+					disc + radial(60, 60, 30) + radial(60, 76, 20) + axes([30, 90], [60, 68, 76]),
+				],
+				[
+					"C02b",
+					"Transit",
+					"A small body clears a low horizon. The point and the opening both move to the right, at different distances.",
+					path("M12 60A48 48 0 0 1 108 60H94A27 27 0 0 0 40 60Z") + circle(70, 50, 9) + lower,
+					disc + radial(67, 60, 27) + radial(70, 50, 9) + axes([40, 67, 70, 94], [50, 60, 68]),
+				],
+				[
+					"C02c",
+					"Refraction",
+					"The upper and lower halves share a horizon. One side compresses the opening into a shallow reflection.",
+					path(
+						"M12.167 56A48 48 0 0 1 107.833 56H86A26 26 0 0 0 34 56Z M12.167 64H34Q60 96 86 64H107.833A48 48 0 0 1 12.167 64Z M44 56A16 16 0 0 1 76 56Z",
+					),
+					disc +
+						radial(60, 56, 16, 26) +
+						axes([34, 60, 86], [56, 64, 80]) +
+						path("M34 64L60 96 86 64"),
+				],
+				[
+					"C06a",
+					"Drift",
+					"The hollow moves six units to the right. The point travels further along the same axis. The wide space on the left makes the shift visible.",
+					cut(outer + diskPath(66, 60, 32)) + circle(78, 60, 10),
+					disc + radial(66, 60, 32) + radial(78, 60, 10) + axes([60, 66, 78], [60]),
+				],
+				[
+					"C06b",
+					"Escape",
+					"The hollow breaks through the edge. A single body sits in the opening, on the line between the two centers.",
+					rotate(
+						-35,
+						path("M98.7 31.603A48 48 0 1 0 98.7 88.397A34 34 0 1 1 96.3 28.594Z") +
+							circle(82, 60, 13),
+					),
+					disc + rotate(-35, radial(80, 60, 34) + radial(82, 60, 13) + axes([60, 80, 82], [60])),
+				],
+				[
+					"C06c",
+					"Tidal pull",
+					"The hollow starts as a circle, then stretches toward the lower edge. The point stays on the vertical axis.",
+					cut(outer + "M60 96C60 72 26 76 26 48A30 30 0 0 1 86 48C86 74 68 90 60 96Z") +
+						circle(60, 48, 12),
+					disc +
+						radial(56, 48, 30) +
+						radial(60, 48, 12) +
+						axes([26, 60, 86], [48, 96]) +
+						path("M60 96V72L26 76V48M86 48V74L68 90 60 96"),
+				],
+				[
+					"C05a",
+					"Periapsis",
+					"The spiral ends in a blunt edge. A wider gap between turns keeps the center open at small sizes.",
+					rotate(
+						-40,
+						path(
+							"M108 60A48 48 0 1 1 12 60A42 42 0 1 1 96 60A30 30 0 1 1 36 60A18 18 0 1 1 72 60H60A6 6 0 1 0 48 60A16 16 0 1 0 80 60A26 26 0 1 0 28 60A36 36 0 1 0 100 60Z",
+						),
+					),
+					rotate(
+						-40,
+						axes([], [60]) +
+							disc +
+							radial(54, 60, 42, 26, 18, 6) +
+							radial(66, 60, 30) +
+							radial(64, 60, 36, 16),
+					),
+				],
+				[
+					"C05b",
+					"Capture",
+					"The round tip of C05 separates from the band. It becomes a free point inside a single sweeping turn.",
+					rotate(
+						35,
+						path(
+							"M110 60A50 50 0 1 1 10 60A43 43 0 1 1 96 60A30 30 0 0 1 36 60A23 23 0 1 0 82 60A28 28 0 1 0 26 60A42 42 0 1 0 110 60Z",
+						) + circle(59, 60, 12),
+					),
+					rotate(
+						35,
+						axes([], [60]) +
+							radial(60, 60, 50) +
+							radial(53, 60, 43) +
+							radial(66, 60, 30) +
+							radial(59, 60, 23, 12) +
+							radial(54, 60, 28) +
+							radial(68, 60, 42),
+					),
+				],
+				[
+					"C05c",
+					"Twin currents",
+					"A second curl enters from the opposite side. Each turn narrows as it reaches the other half of the disc.",
+					rotate(
+						-32,
+						path(
+							"M12 60A48 48 0 0 1 108 60A35 35 0 0 0 38 60A10 10 0 0 0 58 60A23 23 0 0 1 12 60Z M108 60A48 48 0 0 1 12 60A35 35 0 0 0 82 60A10 10 0 0 0 62 60A23 23 0 0 1 108 60Z",
+						),
+					),
+					disc +
+						rotate(
+							-32,
+							axes([], [60]) +
+								radial(73, 60, 35) +
+								radial(47, 60, 35) +
+								radial(48, 60, 10) +
+								radial(72, 60, 10) +
+								radial(35, 60, 23) +
+								radial(85, 60, 23),
+						),
+				],
+				[
+					"C04a",
+					"Shear",
+					"The middle strip follows a shallow S. The other strips exchange their thickness across the square.",
+					path(
+						"M12 12H108V26C56 26 60 54 12 54Z M12 64C60 64 56 36 108 36V56C60 56 64 84 12 84Z M12 94C64 94 60 66 108 66V108H12Z",
+					),
+					axes([12, 60, 108], [12, 26, 54, 66, 94, 108]) +
+						path("M108 26H56L60 54H12M12 64H60L56 36H108M108 56H60L64 84H12M12 94H64L60 66H108"),
+				],
+				[
+					"C04b",
+					"Local mass",
+					"The upper strip opens around the dot from C06. Two smooth curves pass below it at different depths.",
+					cut("M12 12H108V34H98A26 26 0 0 1 46 34H12Z" + diskPath(72, 34, 14)) +
+						path("M12 44H38Q62 99 108 50V74Q56 116 12 67Z M12 80Q56 126 108 86V108H12Z"),
+					axes([12, 46, 72, 98, 108], [12, 34, 44, 108]) +
+						radial(72, 34, 14, 26) +
+						path("M38 44L62 99 108 50M108 74L56 116 12 67M12 80L56 126 108 86"),
+				],
+				[
+					"C04c",
+					"Tidal field",
+					"The three planes of C04 meet the circular edge of C02. The cuts rise in parallel and flatten on the right.",
+					path(
+						"M12 60A48 48 0 0 1 101.569 36Q48 36 12 60Z M13.053 70Q48 45 105.914 46A48 48 0 0 1 107.833 64Q54 62 22.53 90A48 48 0 0 1 13.053 70Z M29 96.647Q60 72 105.914 74A48 48 0 0 1 29 96.647Z",
+					),
+					disc +
+						axes([60], [36, 60, 64, 74]) +
+						path(
+							"M101.569 36H48L12 60M13.053 70L48 45 105.914 46M107.833 64L54 62 22.53 90M29 96.647L60 72 105.914 74",
+						),
+				],
+			];
+			concepts.push(...variations);
+			const second = families.flatMap((parent) => concepts.filter(([id]) => id.startsWith(parent)));
+
+			const el = (id) => document.getElementById(id);
+			const ids = concepts.map(([id]) => id);
+			const selected = new Set();
+			let comparing = false;
+			let grid = false;
+			let current = 0;
+			const roundOne = () => location.hash === "#round-1";
+			const family = (id) =>
+				id.length > 3
+					? "Variation"
+					: !roundOne() && families.includes(id)
+						? "Original"
+						: id.startsWith("B")
+							? "Hidden F"
+							: "Abstract";
+
+			const ticks = Array.from({ length: 11 }, (_, i) => 12 * i);
+			function svg(index, guides = false, ink = "currentColor", title = false) {
+				const [id, name, , shape, geometry] = concepts[index];
+				const gridlines = guides
+					? `<g stroke="gray" fill="none"><g stroke-width=".15">${axes(ticks, ticks)}</g><g stroke-width=".4">${geometry}</g></g>`
+					: "";
+				return `<svg xmlns="http://www.w3.org/2000/svg" ${title ? 'width="480" height="480"' : 'class="art"'} viewBox="0 0 120 120" color="${ink}" fill="currentColor">${title ? `<title>frontendista · ${id} · ${name}</title>` : ""}${shape}${gridlines}</svg>`;
+			}
+			const visible = () =>
+				comparing
+					? [...selected].map((id) => ids.indexOf(id))
+					: (roundOne() ? originals : second).map(([id]) => ids.indexOf(id));
+			function render() {
+				el("first").ariaPressed = String(roundOne());
+				el("second").ariaPressed = String(!roundOne());
+				el("intro").textContent = comparing
+					? "Your selection from both rounds."
+					: roundOne()
+						? "Six ideas, each drawn as a hidden F and an abstract mark."
+						: "Five favorites. Each original leads a group of three variations.";
+				el("compare").disabled = selected.size < 2;
+				el("compare").ariaPressed = String(comparing);
+				el("compare").textContent = comparing ? "Show all" : `Compare (${selected.size})`;
+				el("grid").ariaPressed = String(grid);
+				el("gallery").innerHTML = visible()
+					.map((i) => {
+						const [id, name] = concepts[i];
+						return `<article>
+ <button class="inspect" data-index="${i}" aria-label="Inspect ${id}, ${family(id)}, ${name}">
+ <span class="id" data-family="${family(id)}">${id}</span>${svg(i, grid)}
+ <span class="row">${name}<span class="arrow">↗</span></span></button>
+ <button class="pin" id="pin${id}" data-pin="${id}" title="Compare ${id}" aria-label="Select ${id} for comparison" aria-pressed="${selected.has(id)}">
+ <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 3H16V18L10 14L4 18Z"/></svg></button>
+ </article>`;
+					})
+					.join("");
+			}
+			const dialog = document.querySelector("dialog");
+			function stage() {
+				el("large").innerHTML = svg(current, el("guides").ariaPressed === "true");
+			}
+			function inspect(i) {
+				current = i;
+				const [id, name, description] = concepts[i];
+				el("label").textContent = id + " / " + family(id);
+				el("name").textContent = name;
+				el("description").textContent = description;
+				stage();
+				el("signatures").innerHTML = ["", "inverse"]
+					.map(
+						(cls) =>
+							`<div class="lockup ${cls}">${svg(i)}<span class="word">frontendista</span></div>`,
+					)
+					.join("");
+				el("sizes").innerHTML = [16, 24, 32, 64]
+					.map(
+						(size) =>
+							`<figure><div style="width:${size}px">${svg(i)}</div><figcaption>${size} px</figcaption></figure>`,
+					)
+					.join("");
+				if (!dialog.open) dialog.showModal();
+				dialog.scrollTop = 0;
+			}
+			function move(delta) {
+				const list = visible();
+				inspect(list[(list.indexOf(current) + delta + list.length) % list.length]);
+			}
+			function download(variant) {
+				const link = document.createElement("a");
+				link.href = URL.createObjectURL(
+					new Blob(
+						[svg(current, variant === "grid", variant === "white" ? "white" : "black", true)],
+						{ type: "image/svg+xml" },
+					),
+				);
+				link.download = `frontendista-${ids[current]}-${variant}.svg`;
+				link.click();
+				setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+			}
+			el("gallery").onclick = (event) => {
+				const button = event.target.closest("button");
+				if (!button) return;
+				const id = button.dataset.pin;
+				if (id) {
+					if (selected.has(id)) selected.delete(id);
+					else selected.add(id);
+					if (selected.size < 2) comparing = false;
+					render();
+					(el("pin" + id) ?? el("compare")).focus({ preventScroll: true });
+				} else {
+					el("guides").ariaPressed = String(grid);
+					inspect(Number(button.dataset.index));
+				}
+			};
+			function switchRound(hash) {
+				if (location.hash !== hash) location.hash = hash;
+				else showRound();
+			}
+			function showRound() {
+				dialog.close();
+				comparing = false;
+				render();
+			}
+			window.addEventListener("hashchange", showRound);
+			el("first").onclick = () => switchRound("#round-1");
+			el("second").onclick = () => switchRound("#round-2");
+			el("compare").onclick = () => {
+				comparing = !comparing;
+				render();
+			};
+			el("invert").onclick = () => {
+				const dark = document.documentElement.dataset.theme === "light";
+				document.documentElement.dataset.theme = dark ? "dark" : "light";
+				el("invert").ariaPressed = String(dark);
+			};
+			el("grid").onclick = () => {
+				grid = !grid;
+				render();
+			};
+			el("guides").onclick = () => {
+				el("guides").ariaPressed = String(el("guides").ariaPressed !== "true");
+				stage();
+			};
+			el("prev").onclick = () => move(-1);
+			el("next").onclick = () => move(1);
+			el("close").onclick = () => dialog.close();
+			dialog.onkeydown = (event) => {
+				if (event.key === "ArrowRight") move(1);
+				if (event.key === "ArrowLeft") move(-1);
+			};
+			el("save").onclick = () => download("black");
+			el("white").onclick = () => download("white");
+			el("construction").onclick = () => download("grid");
+			render();
+		</script>
+	</body>
+</html>
