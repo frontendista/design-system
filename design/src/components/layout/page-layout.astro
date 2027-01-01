@@ -52,7 +52,19 @@ const tool = [control.reset, styles.tool, focus.ring];
 		{(!isIndexable || !page) && <meta name="robots" content="noindex" />}
 		{page && <meta property="og:url" content={canonical} />}
 		{page && <link rel="canonical" href={canonical} />}
-		<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+		{/* The tab follows the browser color scheme, independent of the saved page theme. */}
+		<link
+			rel="icon"
+			href="/brand/favicon-black.svg"
+			type="image/svg+xml"
+			media="(prefers-color-scheme: light)"
+		/>
+		<link
+			rel="icon"
+			href="/brand/favicon-white.svg"
+			type="image/svg+xml"
+			media="(prefers-color-scheme: dark)"
+		/>
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		{/* StyleX CSS in `dev`. The build adds it to the CSS file (`src/integrations/stylex.ts`). */}
@@ -97,13 +109,9 @@ const tool = [control.reset, styles.tool, focus.ring];
 					<span {...stylex.attrs(styles.brandLogo)}>
 						<Logo />
 					</span>
-					<img
-						src="/brand/symbol.svg"
-						width="28"
-						height="28"
-						alt=""
-						{...stylex.attrs(styles.brandSymbol)}
-					/>
+					<span {...stylex.attrs(styles.brandSymbol)}>
+						<Logo asset="symbol" size={28} />
+					</span>
 				</a>
 				<span {...stylex.attrs(styles.slash)}></span>
 				<a href="/" {...stylex.attrs(control.plainLink, styles.product, focus.ring)}>

@@ -22,6 +22,13 @@ export const styles = stylex.create({
 		gap: spacing.s20,
 	},
 	logo: { width: "min(76%, 440px)" },
+	// Keep the edge of a monochrome tile visible on a matching surface.
+	tile: {
+		borderRadius: "23.333%",
+		outlineColor: colors.divider,
+		outlineStyle: "solid",
+		outlineWidth: "1px",
+	},
 	caption: {
 		display: "flex",
 		flexDirection: "column",

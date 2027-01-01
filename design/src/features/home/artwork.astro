@@ -1,6 +1,7 @@
 ---
 import * as stylex from "@stylexjs/stylex";
 
+import Logo from "$/components/layout/logo.astro";
 import { getRoleVariable } from "$/lib/colors";
 import { styles } from "./artwork.styles";
 
@@ -123,13 +124,5 @@ const spectrum = [
 			</div>
 		</div>
 	)}
-	{kind === "brand" && (
-		<img
-			src="/brand/construction-color.svg"
-			width="200"
-			height="200"
-			alt=""
-			{...stylex.attrs(styles.construction)}
-		/>
-	)}
+	{kind === "brand" && <Logo asset="construction" size={200} imageStyle={styles.construction} />}
 </div>

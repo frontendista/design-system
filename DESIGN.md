@@ -62,12 +62,12 @@ _How the brand writes: word choice, formality, and capitalization._
 ### Primary logo
 
 Use the **Gravity Well** symbol with the lowercase **frontendista** wordmark.
-Keep the same gradient in both themes. Use the [black wordmark on light surfaces](brand/logo-on-light.svg)
-and the [white wordmark on dark surfaces](brand/logo-on-dark.svg).
+Use the [black logo](brand/logo-black.svg) on light surfaces and the
+[white logo](brand/logo-white.svg) on dark surfaces. The gradient is an optional variant.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-on-dark.svg" />
-  <img src="brand/logo-on-light.svg" alt="frontendista" width="384" />
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-white.svg" />
+  <img src="brand/logo-black.svg" alt="frontendista" width="384" />
 </picture>
 
 The wordmark uses IBM Plex Sans at weight 700 with letter spacing of -0.055 em.
@@ -79,8 +79,11 @@ Measure from the edge of the SVG box. On the original grid, this distance is abo
 
 ### Logomark / symbol
 
-The [Gravity Well symbol](brand/symbol.svg) has a violet and magenta band that curls
-around a small sun. Both ends are round. The gradients belong to the artwork.
+The Gravity Well symbol has a band that curls around a small sun. Both ends are round.
+Use the [black symbol](brand/symbol-black.svg) on light surfaces and the
+[white symbol](brand/symbol-white.svg) on dark surfaces.
+The [gradient symbol](brand/symbol.svg) uses violet, magenta and warm colors.
+These colors belong to the artwork.
 Use the [semantic color roles](#choose-a-color-for-new-ui) for interface elements.
 
 Use the symbol at 24 px or larger. The [construction grid](brand/construction.svg)
@@ -89,26 +92,28 @@ the band. The same geometry applies at every size.
 
 ### Favicon
 
-Use the [favicon](brand/favicon.svg) for browser tabs at 16 px, 32 px and 48 px.
+Use the [black favicon](brand/favicon-black.svg) on light browser tabs and the
+[white favicon](brand/favicon-white.svg) on dark browser tabs. Match the browser
+color scheme even when the page uses a different theme. Check at 16 px, 32 px and 48 px.
 
 ### App icon
 
-Use the [app icon](brand/app-icon.svg) for a rounded tile on a dark violet background.
-The tile includes its own spacing.
+Use the [black symbol on a white tile](brand/app-icon-black.svg) or the
+[white symbol on a black tile](brand/app-icon-white.svg). The rounded tile includes
+its own spacing. The design site uses the white symbol on black for the Apple touch icon.
 
 ### Logo variants
 
-Use the color version by default. For a single ink, use black on light surfaces or white on dark surfaces.
-The variant name gives the color of the symbol. The black app icon has a white tile.
-The white app icon has a black tile. All three favicons have transparent backgrounds.
+Use black and white by default. Keep the gradient versions available for uses that call for color.
+The variant name gives the color of the symbol. All three favicons have transparent backgrounds.
 
-| Asset             | Color                                                                             | Black                             | White                                 |
-| ----------------- | --------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------- |
-| Full logo         | [Light surface](brand/logo-on-light.svg) · [Dark surface](brand/logo-on-dark.svg) | [Black](brand/logo-black.svg)     | [White](brand/logo-white.svg)         |
-| Symbol            | [Color](brand/symbol.svg)                                                         | [Black](brand/symbol-black.svg)   | [White](brand/symbol-white.svg)       |
-| Favicon           | [Color](brand/favicon.svg)                                                        | [Black](brand/favicon-black.svg)  | [White](brand/favicon-white.svg)      |
-| App icon          | [Color](brand/app-icon.svg)                                                       | [Black](brand/app-icon-black.svg) | [White](brand/app-icon-white.svg)     |
-| Construction grid | [Color](brand/construction-color.svg)                                             | [Black](brand/construction.svg)   | [White](brand/construction-white.svg) |
+| Asset             | Black                             | White                                 | Gradient                                                                          |
+| ----------------- | --------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------- |
+| Full logo         | [Black](brand/logo-black.svg)     | [White](brand/logo-white.svg)         | [Light surface](brand/logo-on-light.svg) · [Dark surface](brand/logo-on-dark.svg) |
+| Symbol            | [Black](brand/symbol-black.svg)   | [White](brand/symbol-white.svg)       | [Gradient](brand/symbol.svg)                                                      |
+| Favicon           | [Black](brand/favicon-black.svg)  | [White](brand/favicon-white.svg)      | [Gradient](brand/favicon.svg)                                                     |
+| App icon          | [Black](brand/app-icon-black.svg) | [White](brand/app-icon-white.svg)     | [Gradient](brand/app-icon.svg)                                                    |
+| Construction grid | [Black](brand/construction.svg)   | [White](brand/construction-white.svg) | [Gradient](brand/construction-color.svg)                                          |
 
 ## Design aesthetic
 

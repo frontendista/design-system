@@ -43,7 +43,7 @@ export const sections = [
 				name: "Brand assets",
 				showDescription: true,
 				description:
-					"Download the Gravity Well logo and its variants as SVG files. Use the color version by default.",
+					"Use Gravity Well in black on light surfaces and white on dark surfaces. Download monochrome and gradient SVGs.",
 			},
 		],
 	},

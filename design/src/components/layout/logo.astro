@@ -1,19 +1,31 @@
 ---
 import * as stylex from "@stylexjs/stylex";
 import { theme } from "$/styles/shared.styles";
+
+interface Props {
+	asset?: "logo" | "symbol" | "favicon" | "app-icon" | "construction";
+	size?: number;
+	imageStyle?: stylex.StyleXStyles;
+}
+
+const { asset = "logo", size = 128, imageStyle } = Astro.props;
+const width = asset === "logo" ? 511 : size;
+const height = asset === "logo" ? 120 : size;
+const alt = asset === "logo" ? "frontendista" : "";
+const black = asset === "construction" ? asset : asset + "-black";
 ---
 
 <img
-	src="/brand/logo-on-light.svg"
-	alt="frontendista"
-	width="511"
-	height="120"
-	{...stylex.attrs(theme.light)}
+	src={`/brand/${black}.svg`}
+	alt={alt}
+	width={width}
+	height={height}
+	{...stylex.attrs(imageStyle, theme.light)}
 />
 <img
-	src="/brand/logo-on-dark.svg"
-	alt="frontendista"
-	width="511"
-	height="120"
-	{...stylex.attrs(theme.dark)}
+	src={`/brand/${asset}-white.svg`}
+	alt={alt}
+	width={width}
+	height={height}
+	{...stylex.attrs(imageStyle, theme.dark)}
 />

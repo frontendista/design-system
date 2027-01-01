@@ -179,62 +179,94 @@ test("navigate to the component index and try the tabs", async ({ page, isMobile
 
 test("the header and brand page follow the selected theme", async ({ page }) => {
 	await page.goto("/");
-	await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/brand/favicon.svg");
+	for (const scheme of ["light", "dark"] as const) {
+		await page.emulateMedia({ colorScheme: scheme });
+		const ink = scheme === "light" ? "black" : "white";
+		const icons = await page
+			.locator('link[rel="icon"]')
+			.evaluateAll((links) =>
+				links
+					.filter((link) => link instanceof HTMLLinkElement && matchMedia(link.media).matches)
+					.map((link) => link.getAttribute("href")),
+			);
+		expect(icons).toEqual([`/brand/favicon-${ink}.svg`]);
+		await expect(
+			page.locator(`main img[src="/brand/construction${scheme === "light" ? "" : "-white"}.svg"]`),
+		).toBeVisible();
+	}
 	await page.getByRole("link", { name: /^Brand assets The frontendista/ }).click();
 	await expect(page).toHaveURL("/brand");
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brand assets");
 	for (const theme of ["light", "dark"]) {
 		if ((await page.locator("html").getAttribute("data-theme")) !== theme)
 			await page.locator("#theme").click();
-		const logo = page.locator(`img[src="/brand/logo-on-${theme}.svg"]:visible`);
+		const ink = theme === "light" ? "black" : "white";
+		const logo = page.locator(`img[src="/brand/logo-${ink}.svg"]:visible`);
 		await expect(logo).toHaveCount(2);
+		for (const asset of ["symbol", "app-icon", "favicon", "construction"]) {
+			const file = asset === "construction" && ink === "black" ? asset : asset + "-" + ink;
+			await expect(page.locator(`main img[src="/brand/${file}.svg"]:visible`)).toHaveCount(
+				asset === "favicon" ? 3 : 1,
+			);
+		}
 		await expectNoAxeViolations(page);
 	}
 	await page.setViewportSize({
 		width: 320,
 		height: 640,
 	});
-	await expect(page.locator('header img[src="/brand/symbol.svg"]')).toBeVisible();
+	await expect(page.locator('header img[src="/brand/symbol-white.svg"]')).toBeVisible();
+	await page.locator("#theme").click();
+	await expect(page.locator('header img[src="/brand/symbol-black.svg"]')).toBeVisible();
 	await expect(page.locator('header img[alt="frontendista"]:visible')).toHaveCount(0);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
 test("the favicon keeps the sun separate from the band at small sizes", async ({ page }) => {
 	await page.goto("/brand");
-	const samples = await page
-		.locator('main img[src="/brand/favicon.svg"]')
-		.evaluateAll(async (images) =>
+	const sizes = await page
+		.locator('main img[src^="/brand/favicon-"]:visible')
+		.evaluateAll((images) => images.map((image) => image.clientWidth));
+	expect(sizes).toEqual([16, 32, 48]);
+
+	// Check both monochrome variants and the optional gradient download.
+	const samples = await page.locator('main a[download][href^="/brand/favicon"]').evaluateAll(
+		async (links, widths) =>
 			Promise.all(
-				images.map(async (image) => {
-					if (!(image instanceof HTMLImageElement)) throw new Error("Expected a favicon image");
-					await image.decode();
-					const canvas = document.createElement("canvas");
-					const size = image.width;
-					canvas.width = canvas.height = size;
-					const context = canvas.getContext("2d");
-					if (!context) throw new Error("Cannot measure the favicon");
-					context.drawImage(image, 0, 0, size, size);
-					// The middle row crosses the band on both sides of the sun.
-					const row = size / 2;
-					const pixels = context.getImageData(0, row, size, 1).data;
-					const runs: number[] = [];
-					let width = 0;
-					for (let i = 3; i < pixels.length; i += 4) {
-						if ((pixels[i] ?? 0) >= 128) width += 1;
-						else if (width > 0) {
-							runs.push(width);
-							width = 0;
+				links.flatMap((link) =>
+					widths.map(async (size) => {
+						if (!(link instanceof HTMLAnchorElement)) throw new Error("Expected a favicon link");
+						const image = new Image(size, size);
+						image.src = link.href;
+						await image.decode();
+						const canvas = document.createElement("canvas");
+						canvas.width = canvas.height = size;
+						const context = canvas.getContext("2d");
+						if (!context) throw new Error("Cannot measure the favicon");
+						context.drawImage(image, 0, 0, size, size);
+						// The middle row crosses the band on both sides of the sun.
+						const row = size / 2;
+						const pixels = context.getImageData(0, row, size, 1).data;
+						const runs: number[] = [];
+						let width = 0;
+						for (let i = 3; i < pixels.length; i += 4) {
+							if ((pixels[i] ?? 0) >= 128) width += 1;
+							else if (width > 0) {
+								runs.push(width);
+								width = 0;
+							}
 						}
-					}
-					if (width > 0) runs.push(width);
-					return {
-						size,
-						runs,
-					};
-				}),
+						if (width > 0) runs.push(width);
+						return {
+							size,
+							runs,
+						};
+					}),
+				),
 			),
-		);
-	expect(samples.map(({ size }) => size)).toEqual([16, 32, 48]);
+		sizes,
+	);
+	expect(samples).toHaveLength(3 * sizes.length);
 	for (const { size, runs } of samples) {
 		expect(runs).toHaveLength(3);
 		// The sun and band are 24 units wide. The angled arm spans 28 units horizontally.
@@ -264,7 +296,7 @@ test("download the Gravity Well symbol and continue to the component index", asy
 	await page.goto("/brand");
 	await expectNoAxeViolations(page);
 	const download = page.waitForEvent("download");
-	await page.getByRole("link", { name: "Color – Download symbol SVG" }).click();
+	await page.getByRole("link", { name: "Gradient – Download symbol SVG" }).click();
 	expect((await download).suggestedFilename()).toBe("frontendista-symbol.svg");
 	await page
 		.getByRole("navigation", { name: "Adjacent pages" })

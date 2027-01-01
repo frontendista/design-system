@@ -39,16 +39,16 @@ const assets = [
 <div {...stylex.attrs(styles.grid)}>
 	{assets.map(({ id, name, description }) => {
 		const full = id === "logo";
-		const color = id === "construction" ? "construction-color" : id;
+		const gradient = id === "construction" ? "construction-color" : id;
 		const downloads = [
-			...(full
-				? [
-						["On light", "logo-on-light"],
-						["On dark", "logo-on-dark"],
-					]
-				: [["Color", color]]),
 			["Black", id === "construction" ? id : id + "-black"],
 			["White", id + "-white"],
+			...(full
+				? [
+						["Gradient on light", "logo-on-light"],
+						["Gradient on dark", "logo-on-dark"],
+					]
+				: [["Gradient", gradient]]),
 		] as const;
 		return (
 			<section {...stylex.attrs(guide.card, styles.asset, full && styles.full)}>
@@ -58,15 +58,12 @@ const assets = [
 							<Logo />
 						</div>
 					) : id === "favicon" ? (
-						[16, 32, 48].map((size) => (
-							<img src="/brand/favicon.svg" width={size} height={size} alt="" />
-						))
+						[16, 32, 48].map((size) => <Logo asset="favicon" size={size} />)
 					) : (
-						<img
-							src={`/brand/${color}.svg`}
-							alt=""
-							width={id === "app-icon" ? 100 : 128}
-							height={id === "app-icon" ? 100 : 128}
+						<Logo
+							asset={id}
+							size={id === "app-icon" ? 100 : 128}
+							imageStyle={id === "app-icon" && styles.tile}
 						/>
 					)}
 				</div>
